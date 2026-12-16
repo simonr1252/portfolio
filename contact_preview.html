@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Simon M. Rhode</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+    :root {
+      --paper: #F8F6F0;
+      --paper-wash: #F2EFE8;
+      --paper-deep: #ECE8E0;
+      --ink: #181715;
+      --ink-muted: #5A5751;
+      --ink-faint: #8C887F;
+      --border: #E5E1D8;
+      --border-strong: #D5D0C5;
+      --border-subtle: #ECE8E0;
+      --accent: #C2410C;
+      --accent-soft: rgba(194, 65, 12, 0.08);
+      --card: #FFFFFF;
+
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-accent-line {
+      height: 3px;
+      background: var(--accent);
+      width: 100%;
+    }
+
+    /* Masthead Navigation */
+    .masthead-wrapper {
+      border-bottom: 1px solid var(--border);
+      background: var(--paper);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .masthead {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .brand-slash {
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 14px;
+    }
+    .brand-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-item {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      text-decoration: none;
+      color: var(--ink-muted);
+      transition: color 0.15s ease;
+      letter-spacing: 0.02em;
+    }
+    .nav-item:hover, .nav-item.active {
+      color: var(--accent);
+    }
+    .resume-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink);
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      padding: 6px 14px;
+      border-radius: 4px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .resume-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Main Container */
+    .contact-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 56px 24px 96px 24px;
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+
+    /* Header Section */
+    .contact-header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .page-title {
+      font-family: var(--font-serif);
+      font-size: 46px;
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .page-intro {
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      max-width: 100%;
+    }
+
+    /* Channels Ledger (Open, Un-Boxed, Top Focus) */
+    .channels-ledger {
+      display: flex;
+      flex-direction: column;
+      border-top: 1.5px solid var(--ink);
+    }
+    .channel-row {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .channel-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .channel-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .channel-link {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      transition: color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      word-break: break-all;
+    }
+    .channel-link:hover {
+      color: var(--accent);
+    }
+    .channel-sub {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .channel-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .action-btn-primary {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--ink);
+      border: 1px solid var(--ink);
+      padding: 8px 14px;
+      border-radius: 4px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .action-btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .action-btn-secondary {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      padding: 8px 12px;
+      border-radius: 4px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+    .action-btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .action-btn-secondary.copied {
+      background: #15803d !important;
+      color: #ffffff !important;
+      border-color: #15803d !important;
+    }
+
+    /* Bottom Grounding Strip (Location & Scope Context) */
+    .grounding-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      padding-top: 16px;
+    }
+    .grounding-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      border-left: 2px solid var(--border-strong);
+      padding-left: 16px;
+      transition: border-color 0.15s ease;
+    }
+    .grounding-item:hover {
+      border-left-color: var(--accent);
+    }
+    .grounding-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .grounding-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .grounding-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .grounding-val {
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .grounding-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+        /* ======================================================== */
+    /* STANDARDIZED CANONICAL FOOTER (HOMEPAGE LEDGER)          */
+    /* ======================================================== */
+    .site-footer {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 48px 24px 64px 24px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink-faint);
+      width: 100%;
+      box-sizing: border-box;
+      position: relative;
+      z-index: 2;
+    }
+    .footer-unified-ledger {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-col-identity {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-name {
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12.5px;
+      letter-spacing: -0.01em;
+    }
+    .footer-sep {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .footer-loc {
+      color: var(--ink-muted);
+      font-size: 12px;
+    }
+    .footer-col-contact,
+    .footer-col-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .footer-link {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.15s ease;
+    }
+    .footer-link:hover {
+      color: var(--accent);
+    }
+    .footer-link .link-icon {
+      color: var(--accent);
+      font-size: 12px;
+    }
+    .footer-dot {
+      color: var(--border-strong);
+      font-size: 12px;
+      user-select: none;
+    }
+    .back-to-top {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: opacity 0.15s ease;
+    }
+    .back-to-top:hover {
+      opacity: 0.75;
+    }
+    @media (max-width: 860px) {
+      .footer-unified-ledger {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .contact-container {
+        padding: 48px 20px 64px 20px;
+        gap: 36px;
+      }
+      .page-title {
+        font-size: 36px;
+      }
+      .grounding-strip {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .footer-ledger-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+    @media (max-width: 600px) {
+      .channel-row {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .channel-actions {
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-accent-line"></div>
+
+  <!-- Masthead Navigation -->
+  <header class="masthead-wrapper">
+    <div class="masthead">
+      <a href="home_preview.html" class="brand-group">
+        <span class="brand-name">Simon M. Rhode</span>
+        <span class="brand-slash">/</span>
+        <span class="brand-meta">Design & Systems Engineer</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="home_preview.html#work" class="nav-item">Work</a>
+        <a href="about_preview.html" class="nav-item">About & Systems Advocacy</a>
+        <a href="contact_preview.html" class="nav-item active">Contact</a>
+        <a href="assets/Simon_Rhode_Resume.pdf" class="resume-pill" target="_blank">
+          <span>Resume (PDF)</span>
+          <span>↓</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="contact-container">
+    
+    <!-- Header -->
+    <header class="contact-header">
+      <div class="section-eyebrow">
+        <span>Contact // Direct Channels</span>
+      </div>
+      <h1 class="page-title">Let's Connect</h1>
+      <p class="page-intro">
+        If you are looking for a systems-minded product collaborator, evaluating new initiatives, or want to connect in Evanston or Chicago, my inbox is open.
+      </p>
+    </header>
+
+    <!-- Top Focus: The 3 Direct Channels -->
+    <section class="channels-ledger">
+
+      <!-- Email -->
+      <div class="channel-row">
+        <div class="channel-info">
+          <span class="channel-tag">Primary Inbox</span>
+          <a href="mailto:simonrhode2027@u.northwestern.edu" class="channel-link">simonrhode2027@u.northwestern.edu</a>
+          <span class="channel-sub">Direct inbox for recruiting, engineering leads, and project collaboration.</span>
+        </div>
+        <div class="channel-actions">
+          <button class="action-btn-secondary" onclick="copyToClipboard('simonrhode2027@u.northwestern.edu', this)">
+            <span>Copy</span>
+            <span>📋</span>
+          </button>
+          <a href="mailto:simonrhode2027@u.northwestern.edu" class="action-btn-primary">
+            <span>Send Email</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- LinkedIn -->
+      <div class="channel-row">
+        <div class="channel-info">
+          <span class="channel-tag">Professional Network</span>
+          <a href="https://www.linkedin.com/in/simon-rhode" target="_blank" rel="noopener" class="channel-link">linkedin.com/in/simon-rhode</a>
+          <span class="channel-sub">Quick direct messaging, professional history, and ongoing project updates.</span>
+        </div>
+        <div class="channel-actions">
+          <a href="https://www.linkedin.com/in/simon-rhode" target="_blank" rel="noopener" class="action-btn-primary">
+            <span>View Profile</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Resume -->
+      <div class="channel-row">
+        <div class="channel-info">
+          <span class="channel-tag">Curriculum Vitae</span>
+          <a href="assets/Simon_Rhode_Resume.pdf" target="_blank" class="channel-link">Simon_Rhode_Resume.pdf</a>
+          <span class="channel-sub">Executive 1-page summary covering Northwestern EDI, Michigan Tech BME, and technical projects.</span>
+        </div>
+        <div class="channel-actions">
+          <a href="assets/Simon_Rhode_Resume.pdf" target="_blank" class="action-btn-primary">
+            <span>Download PDF</span>
+            <span>↓</span>
+          </a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Bottom Grounding Strip: Context at the Base -->
+    <section class="grounding-strip">
+      <div class="grounding-item">
+        <div class="grounding-header">
+          <span class="grounding-num">01</span>
+          <span class="grounding-label">Location Anchor</span>
+        </div>
+        <div class="grounding-val">Chicago &amp; Evanston, IL</div>
+        <p class="grounding-sub">Based in the Chicago area. Available for in-person studio, clinical, and bench collaboration.</p>
+      </div>
+
+      <div class="grounding-item">
+        <div class="grounding-header">
+          <span class="grounding-num">02</span>
+          <span class="grounding-label">Foundations</span>
+        </div>
+        <div class="grounding-val">Northwestern University</div>
+        <p class="grounding-sub">M.S. Engineering Design Innovation · Farley Entrepreneurship · Michigan Tech BME.</p>
+      </div>
+
+      <div class="grounding-item">
+        <div class="grounding-header">
+          <span class="grounding-num">03</span>
+          <span class="grounding-label">Core Focus</span>
+        </div>
+        <div class="grounding-val">Strategic PM &amp; Systems Architecture</div>
+        <p class="grounding-sub">Connecting Voice of Customer research to commercial viability: de-risking clinical workflows, local AI architectures, and constraint-tested hardware.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Unified Footer Ledger -->
+    <!-- ============================================== -->
+  <!-- FOOTER ARCHITECTURAL LEDGER (STANDARDIZED)     -->
+  <!-- ============================================== -->
+  <footer id="contact" class="site-footer">
+    <div class="footer-unified-ledger">
+      <!-- Left: Identity & Location Anchor -->
+      <div class="footer-col-identity">
+        <span class="footer-name">Simon M. Rhode</span>
+        <span class="footer-sep">/</span>
+        <span class="footer-loc">Active in Chicago &amp; Evanston, IL</span>
+      </div>
+
+      <!-- Center: Direct Line & Outlets -->
+      <div class="footer-col-contact">
+        <a href="mailto:simonrhode2027@u.northwestern.edu" class="footer-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>simonrhode2027@u.northwestern.edu</span>
+        </a>
+        <span class="footer-dot">&middot;</span>
+        <a href="tel:6518953832" class="footer-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>(651) 895-3832</span>
+        </a>
+        <span class="footer-dot">&middot;</span>
+        <a href="https://www.linkedin.com/in/simon-rhode" target="_blank" rel="noopener" class="footer-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+
+      <!-- Right: Documents & Navigation -->
+      <div class="footer-col-actions">
+        <a href="assets/Simon_Rhode_Resume.pdf" target="_blank" class="footer-link" id="footer-resume-link">
+          <span>Resume (PDF)</span>
+          <span class="link-icon">&darr;</span>
+        </a>
+        <span class="footer-dot">&middot;</span>
+        <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="back-to-top">
+          <span>Back to Top</span>
+          <span>&uarr;</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function copyToClipboard(text, btnElement) {
+      navigator.clipboard.writeText(text).then(function() {
+        const originalText = btnElement.innerHTML;
+        btnElement.classList.add('copied');
+        btnElement.innerHTML = '<span>Copied!</span> <span>✓</span>';
+        setTimeout(function() {
+          btnElement.classList.remove('copied');
+          btnElement.innerHTML = originalText;
+        }, 1800);
+      }).catch(function(err) {
+        console.error('Failed to copy: ', err);
+      });
+    }
+  </script>
+
+</body>
+</html>

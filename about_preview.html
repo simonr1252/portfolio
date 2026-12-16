@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About & Systems Advocacy | Simon M. Rhode</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    :root {
+      --canvas: #f2eee9;
+      --card: #f8f5ef;
+      --card-accent: #fcfbf9;
+      --border: #ded6ca;
+      --border-strong: #cfc5b5;
+      --ink: #1c1917;         /* Deep high-contrast espresso */
+      --ink-muted: #57534e;   /* Warm charcoal body text */
+      --ink-faint: #78716c;   /* Subtle metadata */
+      --accent: #c2410c;      /* Terracotta Rust */
+      --accent-hover: #9a3412;
+      --accent-subtle: #fbeee5;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    body {
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* Top Accent Line */
+    .top-accent-line {
+      height: 3px;
+      background: var(--accent);
+      width: 100%;
+    }
+
+    /* Masthead Navigation */
+    .masthead-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(248, 245, 239, 0.94);
+      border-bottom: 1.5px solid var(--border-strong);
+    }
+    .masthead {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+    .brand-slash {
+      color: var(--accent);
+      font-weight: 400;
+      font-size: 14px;
+    }
+    .brand-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-faint);
+      letter-spacing: 0.02em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-item {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 2px;
+      transition: color 0.15s ease;
+    }
+    .nav-item:hover {
+      color: var(--ink);
+    }
+    .nav-item.active {
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .nav-item.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 1px;
+    }
+
+    .resume-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--ink);
+      border: 1px solid var(--ink);
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .resume-pill:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Page Layout Container */
+    .page-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 40px 24px 100px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 72px;
+    }
+
+    .opener-section {
+      display: block;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    /* ======================================================== */
+    /* VARIANT 3: ASYMMETRIC PHILOSOPHY & VISUAL PROOF SPLIT    */
+    /* ======================================================== */
+    .v3-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .v3-left {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .v3-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(23px, 2.3vw, 29px);
+      line-height: 1.28;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+    .v3-text {
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--ink-muted);
+    }
+    .v3-meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .v3-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      background: var(--canvas);
+      border: 1px solid var(--border-strong);
+      padding: 4px 10px;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .v3-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .v3-image-card {
+      background: var(--card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      transition: border-color 0.2s ease;
+    }
+    .v3-image-card:hover {
+      border-color: var(--accent);
+    }
+    .v3-image-header {
+      background: var(--canvas);
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .v3-image-badge {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .v3-image-wrapper {
+      width: 100%;
+      height: 390px;
+      background: #e2ded5;
+      position: relative;
+      box-sizing: border-box;
+    }
+    .v3-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .v3-image-wrapper img:hover {
+      transform: scale(1.015);
+    }
+    .v3-image-caption {
+      padding: 10px 14px;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .v3-caption-title {
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .v3-caption-sub {
+      color: var(--ink-muted);
+    }
+    .v3-caption-meta {
+      color: var(--ink-faint);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ======================================================== */
+    /* ACT 2: CHARACTER IN ACTION                               */
+    /* ======================================================== */
+    .act-header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+    .act-title {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 3.2vw, 34px);
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .act-subtitle {
+      font-size: 15px;
+      color: var(--ink-muted);
+      max-width: 100%;
+      line-height: 1.55;
+    }
+
+    .crucibles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .crucible-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 28px 24px;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+    .crucible-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    }
+    .crucible-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .crucible-num {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .crucible-domain {
+      color: var(--ink-faint);
+    }
+    .crucible-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      line-height: 1.3;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 14px;
+      letter-spacing: -0.015em;
+    }
+    .crucible-narrative {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      margin-bottom: 20px;
+    }
+    .crucible-narrative strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .crucible-lesson {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-faint);
+    }
+    .crucible-lesson strong {
+      color: var(--accent);
+      display: block;
+      margin-bottom: 2px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Interactive Crucible Mode Switcher Bar */
+    .crucible-mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 10px 16px;
+      background: var(--card-accent);
+      border: 1px dashed var(--accent);
+      border-radius: 6px;
+      margin-bottom: 28px;
+    }
+    .crucible-mode-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .crucible-mode-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .mode-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mode-btn:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+    .mode-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    /* VARIANT 1: Archival Tab Stage */
+    .tab-stage-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--card);
+      box-sizing: border-box;
+    }
+    .stage-tabs-header {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--canvas);
+      border-bottom: 1.5px solid var(--border-strong);
+    }
+    .stage-tab {
+      padding: 16px 20px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+      transition: all 0.15s ease;
+      position: relative;
+    }
+    .stage-tab:last-child {
+      border-right: none;
+    }
+    .stage-tab:hover {
+      background: rgba(255,255,255,0.4);
+      color: var(--ink);
+    }
+    .stage-tab.active {
+      background: var(--card);
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .stage-tab.active::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent);
+    }
+    .stage-tab-tag {
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+    .stage-body-split {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 36px;
+      padding: 40px 36px;
+      align-items: start;
+    }
+    .stage-content-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .stage-title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.25;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+    .stage-pullquote {
+      font-family: var(--font-serif);
+      font-size: 17.5px;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.45;
+      border-left: 3px solid var(--accent);
+      padding-left: 16px;
+      margin: 4px 0 8px 0;
+    }
+    .stage-text {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+    .stage-resolution-bar {
+      margin-top: auto;
+      padding: 12px 16px;
+      background: var(--canvas);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 4px 4px 0;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+    .stage-resolution-bar strong {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    /* Artifact Box on Right */
+    .stage-artifact-box {
+      background: var(--canvas);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+    }
+    .artifact-box-stamp {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px dashed var(--accent);
+      padding: 4px 8px;
+      border-radius: 3px;
+      display: inline-block;
+      width: fit-content;
+    }
+    .artifact-box-title {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .artifact-box-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .artifact-data-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .artifact-data-key {
+      color: var(--ink-faint);
+    }
+    .artifact-data-val {
+      font-weight: 600;
+      color: var(--ink);
+      text-align: right;
+    }
+
+
+
+            /* Master-Detail Ledger (Strict Locked Height Across All Selections) */
+    .master-detail-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 24px;
+      align-items: stretch;
+      height: 560px !important;
+      min-height: 560px !important;
+      max-height: 560px !important;
+    }
+    .master-list-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 560px !important;
+      min-height: 560px !important;
+      max-height: 560px !important;
+    }
+    .master-item-card {
+      flex: 1 1 0;
+      min-height: 0;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 16px 20px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      position: relative;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+    .master-item-card:hover {
+      border-color: var(--border-strong);
+      background: #ffffff;
+    }
+    .master-item-card.active {
+      border-color: var(--accent);
+      background: #ffffff;
+      box-shadow: 0 2px 12px rgba(194, 65, 12, 0.08);
+    }
+    .master-item-card.active::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--accent);
+    }
+    .master-item-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .master-item-meta .crucible-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+    .master-item-meta .crucible-domain {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-faint);
+    }
+    .master-item-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .master-item-teaser {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* Right Detail Stage (Un-Crowded & Strictly Fixed Height) */
+    .detail-stage-pane {
+      background: var(--card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 30px 34px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+      position: relative;
+      height: 560px !important;
+      min-height: 560px !important;
+      max-height: 560px !important;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+    .detail-pane-content {
+      animation: fadeInPane 0.2s ease forwards;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    @keyframes fadeInPane {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .detail-stage-pane .crucible-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .detail-stage-pane .crucible-num {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .detail-stage-pane .crucible-domain {
+      color: var(--ink-faint);
+    }
+    .detail-stage-pane .stage-title {
+      font-family: var(--font-serif);
+      font-size: 25px;
+      line-height: 1.25;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+    }
+    .detail-stage-pane .stage-pullquote {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.45;
+      border-left: 3px solid var(--accent);
+      padding: 7px 16px;
+      margin: 0 0 14px 0;
+      background: rgba(194, 65, 12, 0.035);
+      border-radius: 0 4px 4px 0;
+    }
+    .detail-stage-pane .stage-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+    .detail-stage-pane .stage-resolution-bar {
+      margin-top: auto;
+      padding: 11px 16px;
+      background: rgba(28, 25, 23, 0.03);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 4px 4px 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+    .detail-stage-pane .stage-resolution-bar strong {
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: inline-block;
+      margin-right: 6px;
+    }
+  /* ======================================================== */
+    /* ACT 3: FIELD DISPATCHES WITH PULL-QUOTES (LINKEDIN)      */
+    /* ======================================================== */
+    .dispatches-section {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .dispatches-ledger {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .dispatch-row {
+      display: grid;
+      grid-template-columns: 220px 1fr 200px;
+      gap: 28px;
+      padding: 28px 32px;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+      transition: background-color 0.15s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+    .dispatch-row:last-child {
+      border-bottom: none;
+    }
+    .dispatch-row:hover {
+      background-color: var(--card-accent);
+    }
+    .dispatch-meta-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .dispatch-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .dispatch-theme {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-faint);
+    }
+    .dispatch-content-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .dispatch-quote {
+      font-family: var(--font-serif);
+      font-size: 17.5px;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.45;
+      border-left: 2.5px solid var(--accent);
+      padding-left: 14px;
+      margin: 0;
+    }
+    .dispatch-synopsis {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+    .dispatch-synopsis strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .dispatch-action-col {
+      display: flex;
+      justify-content: flex-end;
+    }
+    .dispatch-link-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--canvas);
+      border: 1.5px solid var(--border-strong);
+      padding: 9px 16px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .dispatch-row:hover .dispatch-link-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      transform: translateX(2px);
+    }
+
+    /* ======================================================== */
+    /* ACT 4: CONDITIONS FOR GOOD WORK (COMPACT BOXED LEDGER)   */
+    /* ======================================================== */
+    .operating-standards-section {
+      padding: 36px 0 52px 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .standards-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 22px 26px;
+    }
+    .shelf-header,
+    .standards-box-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .shelf-label,
+    .standards-box-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .shelf-meta,
+    .standards-box-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-faint);
+    }
+    .standards-box-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px 30px;
+    }
+    .standard-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .standard-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      padding-top: 1px;
+      flex-shrink: 0;
+    }
+    .standard-body {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .standard-name {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .standard-desc {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* ======================================================== */
+    /* FOOTER (MATCHING HOME_PREVIEW)                           */
+    /* ======================================================== */
+        /* ======================================================== */
+    /* STANDARDIZED CANONICAL FOOTER (HOMEPAGE LEDGER)          */
+    /* ======================================================== */
+    .site-footer {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 48px 24px 64px 24px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink-faint);
+      width: 100%;
+      box-sizing: border-box;
+      position: relative;
+      z-index: 2;
+    }
+    .footer-unified-ledger {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-col-identity {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-name {
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12.5px;
+      letter-spacing: -0.01em;
+    }
+    .footer-sep {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .footer-loc {
+      color: var(--ink-muted);
+      font-size: 12px;
+    }
+    .footer-col-contact,
+    .footer-col-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .footer-link {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.15s ease;
+    }
+    .footer-link:hover {
+      color: var(--accent);
+    }
+    .footer-link .link-icon {
+      color: var(--accent);
+      font-size: 12px;
+    }
+    .footer-dot {
+      color: var(--border-strong);
+      font-size: 12px;
+      user-select: none;
+    }
+    .back-to-top {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: opacity 0.15s ease;
+    }
+    .back-to-top:hover {
+      opacity: 0.75;
+    }
+    @media (max-width: 860px) {
+      .footer-unified-ledger {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 980px) {
+      .v3-grid { grid-template-columns: 1fr; gap: 28px; }
+      .v3-image-wrapper { height: 320px; }
+      .master-detail-grid { grid-template-columns: 1fr; gap: 20px; height: auto !important; min-height: auto !important; max-height: none !important; }
+      .master-list-col { height: auto !important; min-height: auto !important; max-height: none !important; }
+      .master-item-card { min-height: 80px; flex: auto; }
+      .detail-stage-pane { height: auto !important; min-height: auto !important; max-height: none !important; }
+      .dispatch-row { grid-template-columns: 1fr; gap: 14px; }
+      .dispatch-action-col { justify-content: flex-start; }
+      .standards-box-grid { grid-template-columns: 1fr; }
+      .footer-ledger-row { flex-direction: column; align-items: flex-start; }
+    }
+
+    
+
+
+    /* Locked Production Framing for About Hero Image */
+    #about-hero-wrapper {
+      width: 100%;
+      height: 315px !important;
+      background: #e2ded5;
+      position: relative;
+      box-sizing: border-box;
+    }
+    #about-hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover !important;
+      object-position: 0% 0% !important;
+      display: block;
+    }
+
+
+    /* Refined Editorial Spacing & Metadata Line */
+    .section-eyebrow {
+      margin-bottom: 22px !important;
+    }
+    .v3-heading {
+      margin-bottom: 2px !important;
+    }
+    .v3-metadata-line {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      margin-top: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .v3-metadata-line .meta-sep {
+      color: var(--border-strong);
+      user-select: none;
+    }
+
+    /* Clean Hero Photo Figure & Caption (Zero Chrome, Zero Hover Zoom) */
+    .hero-photo-figure {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .hero-photo-frame {
+      width: 100%;
+      height: 350px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #ede8df;
+      box-shadow: 0 6px 24px rgba(28, 25, 23, 0.06);
+    }
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover !important;
+      object-position: 0% 0% !important;
+      display: block;
+      transform: none !important;
+      transition: none !important;
+    }
+    .hero-photo-frame:hover img {
+      transform: none !important;
+    }
+    .hero-photo-caption {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+      padding: 0 2px;
+    }
+    .hero-photo-caption strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .v3-metadata-line {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      white-space: nowrap;
+      overflow-x: auto;
+    }
+    .v3-metadata-line .meta-sep {
+      color: var(--border-strong);
+      user-select: none;
+    }
+
+  
+
+</style>
+</head>
+<body>
+
+  <div class="top-accent-line"></div>
+
+  <!-- Masthead Navigation -->
+  <header class="masthead-wrapper">
+    <div class="masthead">
+      <a href="home_preview.html" class="brand-group">
+        <span class="brand-name">Simon M. Rhode</span>
+        <span class="brand-slash">/</span>
+        <span class="brand-meta">Design & Systems Engineer</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="home_preview.html#work" class="nav-item">Work</a>
+        <a href="about_preview.html" class="nav-item active">About & Systems Advocacy</a>
+        <a href="contact_preview.html" class="nav-item">Contact</a>
+        <a href="assets/Simon_Rhode_Resume.pdf" class="resume-pill" target="_blank">
+          <span>Resume (PDF)</span>
+          <span>↓</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Body -->
+  <main class="page-container">
+
+    <!-- ============================================== -->
+    <!-- ACT 1: OPERATING STANCE & IDENTITY             -->
+    <!-- ============================================== -->
+    <section class="opener-section" id="about-hero">
+      <div class="section-eyebrow">
+        <span>About & Systems Advocacy</span>
+        <span style="color: var(--border-strong); user-select: none;">/</span>
+        <span>Operating Stance & Physical Rig</span>
+      </div>
+      <div class="v3-grid">
+        <div class="v3-left">
+          <h1 class="v3-heading">
+            Breakthroughs rarely come from pushing harder on flawed assumptions. They come from the discipline to reframe the problem.
+          </h1>
+          <p class="v3-text">
+            When complex engineering challenges stall, the default instinct is often brute force: running another simulation cycle, defending entrenched positions, or adding features. But in multidisciplinary systems, solving the wrong problem faster just wastes engineering resources.
+          </p>
+          <p class="v3-text">
+            Real momentum comes from the discipline to pause, examine the operational constraints, and listen for the non-obvious insight. My focus across any initiative is establishing that shared clarity: uniting engineering rigor, commercial viability, and human factors to build systems that hold up under real pressure.
+          </p>
+          <div class="v3-metadata-line">
+            <span>Northwestern EDI (M.S.)</span>
+            <span class="meta-sep">/</span>
+            <span>Michigan Tech (B.S. BME)</span>
+            <span class="meta-sep">/</span>
+            <span>Chicago &amp; Evanston, IL</span>
+          </div>
+        </div>
+
+        <!-- Visual Presentation on the Right -->
+        <figure class="hero-photo-figure">
+          <div class="hero-photo-frame" id="about-hero-wrapper">
+            <img id="about-hero-img" src="assets/simon_whiteboard_collaboration.jpg" alt="Simon M. Rhode collaborating with teammate on bio-electromagnetic anatomical modeling" />
+          </div>
+          <figcaption class="hero-photo-caption">
+            <strong>Simon M. Rhode</strong> · Anatomical Multiphysics &amp; Systems Modeling
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- ACT 2: CHARACTER IN ACTION                     -->
+    <!-- ============================================== -->
+    <section class="crucibles-section" id="crucibles">
+      <div class="act-header">
+        <div class="section-eyebrow">
+          <span>02 // Character in Action</span>
+        </div>
+        <h2 class="act-title">Three Moments Behind the Work</h2>
+        <p class="act-subtitle">
+          Resumes capture milestones; they don't show how someone handles pressure, facilitates a room, or responds when things go sideways. These three scenes anchor how I work.
+        </p>
+      </div>
+
+            <div id="crucible-master-detail" class="crucible-variant-container">
+        <div class="master-detail-grid">
+          <!-- Left Column: Master Ledger of 3 Scenes -->
+          <div class="master-list-col">
+            <div class="master-item-card active" id="master-card-0" onclick="switchMasterDetailStory(0)">
+              <div class="master-item-meta">
+                <span class="crucible-num">SCENE 01</span>
+                <span class="crucible-domain">Proxica</span>
+              </div>
+              <div class="master-item-title">The Beaker, Not the Probe</div>
+              <p class="master-item-teaser">
+                Saline calibration rig · Making deliberate space for quiet, cross-disciplinary analogies under pressure.
+              </p>
+            </div>
+
+            <div class="master-item-card" id="master-card-1" onclick="switchMasterDetailStory(1)">
+              <div class="master-item-meta">
+                <span class="crucible-num">SCENE 02</span>
+                <span class="crucible-domain">Aquatics Life-Safety</span>
+              </div>
+              <div class="master-item-title">Calling the Drill</div>
+              <p class="master-item-teaser">
+                Team accountability · Stepping in against peer harassment and turning public panic into private competence.
+              </p>
+            </div>
+
+            <div class="master-item-card" id="master-card-2" onclick="switchMasterDetailStory(2)">
+              <div class="master-item-meta">
+                <span class="crucible-num">SCENE 03</span>
+                <span class="crucible-domain">Institutional Governance</span>
+              </div>
+              <div class="master-item-title">500 Signatures Across the Desk</div>
+              <p class="master-item-teaser">
+                Civic advocacy · Mobilizing 500 verified student signatures and learning the hard operational constraints of institutional change.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Column: Dedicated Deep Narrative Pane -->
+          <div class="detail-stage-pane">
+            <!-- Story 0 Detail -->
+            <div id="master-detail-story-0" class="detail-pane-content" style="display: flex;">
+              <div class="crucible-meta" style="margin-bottom: 10px;">
+                <span class="crucible-num">SCENE 01</span>
+                <span class="crucible-domain">Proxica · Saline Rig Validation</span>
+              </div>
+              <h3 class="stage-title" style="margin-bottom: 12px;">The Beaker, Not the Probe</h3>
+              <blockquote class="stage-pullquote">
+                "What if we tape a coordinate grid to the table and move the beaker beneath a fixed sensor?"
+              </blockquote>
+              <p class="stage-text" style="margin-bottom: 10px;">
+                Staging physical saline measurements for our FDA validation, the team stalled trying to align a delicate probe in 3D space. It was slow, frustrating, and prone to drift.
+              </p>
+              <p class="stage-text" style="margin-bottom: 10px;">
+                Emily was a quieter teammate with a background in theater tech. Instead of fighting the probe, she suggested fixing the sensor in place and taping a coordinate grid on the table to move the beaker beneath it.
+              </p>
+              <p class="stage-text">
+                In a rushed room, that quiet analogy gets drowned out. Making deliberate space for non-obvious perspectives is what unlocked our measurement precision.
+              </p>
+              <div class="stage-resolution-bar">
+                <strong>Resolution</strong>
+                Cross-disciplinary empathy replaced brute force, securing the spatial repeatability needed for physical validation.
+              </div>
+            </div>
+
+            <!-- Story 1 Detail -->
+            <div id="master-detail-story-1" class="detail-pane-content" style="display: none;">
+              <div class="crucible-meta" style="margin-bottom: 10px;">
+                <span class="crucible-num">SCENE 02</span>
+                <span class="crucible-domain">Aquatics Life-Safety · Team Accountability</span>
+              </div>
+              <h3 class="stage-title" style="margin-bottom: 12px;">Calling the Drill</h3>
+              <blockquote class="stage-pullquote">
+                "If he doesn't know the protocol, that is a failure in our training, not an excuse to tear him down."
+              </blockquote>
+              <p class="stage-text" style="margin-bottom: 10px;">
+                During an in-service rotation, two supervisors called a first-year guard to the center and ran an infant-choking scenario. When he froze under the spotlight, they didn't correct his technique; they mocked his hesitation and let him visibly tremble while twenty peers stared silently at the floor.
+              </p>
+              <p class="stage-text" style="margin-bottom: 10px;">
+                Sitting there watching him get torn down wasn't something I could just ignore. In emergency response, breaking someone's nerve doesn't build resilience; it guarantees they will panic when a real family needs help. I stepped in, called a stop to the drill, and addressed the room: if a guard doesn't know the protocol, that is a failure in our training, not an excuse to tear him down.
+              </p>
+              <p class="stage-text">
+                Once the room cleared, I pulled him aside in private. We took the panic out of the room and drilled the airway sequence step-by-step until the protocol became calm, instinctive muscle memory.
+              </p>
+              <div class="stage-resolution-bar">
+                <strong>Resolution</strong>
+                Stepped in when dignity was on the line, turning public humiliation into private competence.
+              </div>
+            </div>
+
+            <!-- Story 2 Detail -->
+            <div id="master-detail-story-2" class="detail-pane-content" style="display: none;">
+              <div class="crucible-meta" style="margin-bottom: 10px;">
+                <span class="crucible-num">SCENE 03</span>
+                <span class="crucible-domain">Institutional Governance</span>
+              </div>
+              <h3 class="stage-title" style="margin-bottom: 12px;">500 Signatures Across the Desk</h3>
+              <blockquote class="stage-pullquote">
+                Advocating for human dignity inside large institutions requires mastering the operational and legal constraints that govern their decisions.
+              </blockquote>
+              <p class="stage-text" style="margin-bottom: 12px;">
+                When a demonstration outside our campus diversity center targeted marginalized peers, I consulted center staff to ask how to help without co-opting their voice, then drafted a concrete policy amendment and mobilized 500 verified student signatures.
+              </p>
+              <p class="stage-text" style="margin-bottom: 12px;">
+                Across the desk from the Dean of Students with 500 names on the table, the meeting lasted barely twenty minutes before the administration dismissed the petition on legal grounds. I didn't deliver a movie monologue; I sat there feeling powerless against the institution's walls.
+              </p>
+              <p class="stage-text">
+                The public ledger served its true purpose: proving to targeted peers that their campus community stood with them. For me, that room permanently demystified institutional power: defending human dignity requires more than moral outrage; you have to understand the practical machinery governing decisions.
+              </p>
+              <div class="stage-resolution-bar">
+                <strong>Resolution</strong>
+                Proved campus solidarity for targeted peers while learning the hard operational constraints that govern institutional change.
+              </div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      function switchMasterDetailStory(idx) {
+        document.querySelectorAll('.master-item-card').forEach((card, i) => {
+          card.classList.toggle('active', i === idx);
+        });
+        document.querySelectorAll('.detail-pane-content').forEach((pane, i) => {
+          pane.style.display = (i === idx) ? 'flex' : 'none';
+        });
+      }
+    </script>
+
+    <!-- ACT 3: PUBLISHED WRITING -->
+    <!-- ============================================== -->
+    <section class="dispatches-section" style="margin-top: 56px; padding-top: 44px; border-top: 1px solid var(--border);">
+      <div class="act-header">
+        <div class="section-eyebrow">
+          <span>03 / Published Writing</span>
+        </div>
+        <h2 class="act-title">Writing &amp; Core Principles</h2>
+        <p class="act-subtitle">
+          Short reflections on team dynamics, human factors in medtech, and systems ethics. Click through to read the complete posts on LinkedIn.
+        </p>
+      </div>
+
+      <div class="dispatches-ledger">
+
+        <!-- Post 01: Allophilia & Sustainable Leadership -->
+        <div class="dispatch-row">
+          <div class="dispatch-meta-col">
+            <span class="dispatch-tag">Post 01</span>
+            <span class="dispatch-theme">Team Culture &amp; Sustainable Leadership</span>
+          </div>
+          <div class="dispatch-content-col">
+            <blockquote class="dispatch-quote">
+              "Leadership isn't just about what happens while you're there. Sometimes the real measure is what something becomes after you leave."
+            </blockquote>
+            <p class="dispatch-synopsis">
+              Reflecting on passing team captaincy to <strong>Chase Streu</strong>, and why environments built on genuine appreciation consistently outperform those that merely coexist.
+            </p>
+          </div>
+          <div class="dispatch-action-col">
+            <a href="https://lnkd.in/p/gU6P2_ZP" target="_blank" rel="noopener" class="dispatch-link-btn">
+              <span>Read on LinkedIn</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Post 02: Designing for Belonging -->
+        <div class="dispatch-row">
+          <div class="dispatch-meta-col">
+            <span class="dispatch-tag">Post 02</span>
+            <span class="dispatch-theme">Human Factors &amp; Clinical Wear Adherence</span>
+          </div>
+          <div class="dispatch-content-col">
+            <blockquote class="dispatch-quote">
+              "We spend years engineering clinical accuracy into medical hardware, yet spend almost no time asking how it feels to wear in public. When we design for dignity and belonging, we solve device abandonment at the root cause."
+            </blockquote>
+            <p class="dispatch-synopsis">
+              Looking beyond the technical specs of pediatric biosensors with collaborator <strong>William Ryan</strong>, exploring why emotional friction and peer stigma are the primary drivers of technology abandonment.
+            </p>
+          </div>
+          <div class="dispatch-action-col">
+            <a href="https://lnkd.in/p/gh9cvNn6" target="_blank" rel="noopener" class="dispatch-link-btn">
+              <span>Read on LinkedIn</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Post 03: Systems Ethics & The "So What?" Filter -->
+        <div class="dispatch-row">
+          <div class="dispatch-meta-col">
+            <span class="dispatch-tag">Post 03</span>
+            <span class="dispatch-theme">Systems Ethics &amp; Scientific Rigor</span>
+          </div>
+          <div class="dispatch-content-col">
+            <blockquote class="dispatch-quote">
+              "Stepping outside our immediate bubble takes way more than good intentions. It demands genuine humility and scientific rigor: treating our ideas like hypotheses, actually listening to the environments we want to serve, and accepting that well-meaning assumptions can easily cause more harm than good."
+            </blockquote>
+            <p class="dispatch-synopsis">
+              Rejecting the designer savior complex to apply a strict "so what?" filter, demanding accountability for who benefits and grounding human advocacy in empirical evidence.
+            </p>
+          </div>
+          <div class="dispatch-action-col">
+            <a href="https://lnkd.in/p/gGnEEUkk" target="_blank" rel="noopener" class="dispatch-link-btn">
+              <span>Read on LinkedIn</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- ACT 4: CONDITIONS FOR GOOD WORK                -->
+    <!-- ============================================== -->
+            <!-- ============================================== -->
+    <!-- 4. OPERATING STANDARDS & TEAM FIT (INTERACTIVE) -->
+    <!-- ============================================== -->
+        <!-- ============================================== -->
+    <!-- 4. OPERATING STANDARDS & TEAM FIT             -->
+    <!-- ============================================== -->
+    <section class="operating-standards-section" style="padding: 36px 0 56px 0; border-top: 1px solid var(--border);">
+      <h2 class="act-title" style="margin-bottom: 14px;">What I Look for in a Team</h2>
+
+      <div class="standards-box" style="padding: 28px 32px; border-radius: 6px;">
+        <div class="standards-box-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 44px;">
+          <div class="standard-item">
+            <span class="standard-num">01</span>
+            <div class="standard-body">
+              <span class="standard-name">Intellectual Humility &amp; Field Truth</span>
+              <p class="standard-desc">Teams where assumptions are tested with real evidence, ego is checked, and ground-truth insights from operators and clinicians take precedence over organizational politics.</p>
+            </div>
+          </div>
+
+          <div class="standard-item">
+            <span class="standard-num">02</span>
+            <div class="standard-body">
+              <span class="standard-name">Empirical De-Risking Over Speculation</span>
+              <p class="standard-desc">A shared bias toward bench experiments, physical prototypes, and quantitative models that expose technical and commercial constraints early.</p>
+            </div>
+          </div>
+
+          <div class="standard-item">
+            <span class="standard-num">03</span>
+            <div class="standard-body">
+              <span class="standard-name">Cross-Functional Respect &amp; Alignment</span>
+              <p class="standard-desc">Collaborating openly with engineering, clinical, regulatory, and commercial partners who respect each other's domain constraints and prize clear trade-offs.</p>
+            </div>
+          </div>
+
+          <div class="standard-item">
+            <span class="standard-num">04</span>
+            <div class="standard-body">
+              <span class="standard-name">High Human Stakes</span>
+              <p class="standard-desc">Directing technical effort toward problems that genuinely matter: protecting patient dignity, solving operational fatigue, and building systems that endure.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================== -->
+  <!-- UNIFIED BOTTOM LEDGER (FOOTER)                -->
+  <!-- ============================================== -->
+    <!-- ============================================== -->
+  <!-- FOOTER ARCHITECTURAL LEDGER (STANDARDIZED)     -->
+  <!-- ============================================== -->
+  <footer id="contact" class="site-footer">
+    <div class="footer-unified-ledger">
+      <!-- Left: Identity & Location Anchor -->
+      <div class="footer-col-identity">
+        <span class="footer-name">Simon M. Rhode</span>
+        <span class="footer-sep">/</span>
+        <span class="footer-loc">Active in Chicago &amp; Evanston, IL</span>
+      </div>
+
+      <!-- Center: Direct Line & Outlets -->
+      <div class="footer-col-contact">
+        <a href="mailto:simonrhode2027@u.northwestern.edu" class="footer-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>simonrhode2027@u.northwestern.edu</span>
+        </a>
+        <span class="footer-dot">&middot;</span>
+        <a href="tel:6518953832" class="footer-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>(651) 895-3832</span>
+        </a>
+        <span class="footer-dot">&middot;</span>
+        <a href="https://www.linkedin.com/in/simon-rhode" target="_blank" rel="noopener" class="footer-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+
+      <!-- Right: Documents & Navigation -->
+      <div class="footer-col-actions">
+        <a href="assets/Simon_Rhode_Resume.pdf" target="_blank" class="footer-link" id="footer-resume-link">
+          <span>Resume (PDF)</span>
+          <span class="link-icon">&darr;</span>
+        </a>
+        <span class="footer-dot">&middot;</span>
+        <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="back-to-top">
+          <span>Back to Top</span>
+          <span>&uarr;</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+
+    
+
+</body>
+</html>

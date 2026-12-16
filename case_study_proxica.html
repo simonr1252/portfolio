@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proxica: Wearable Compliance Architecture | Simon M. Rhode</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --canvas: #f2eee9;
+      --card: #f8f5ef;
+      --card-accent: #fcfbf9;
+      --border: #ded6ca;
+      --border-strong: #cfc5b5;
+      --ink: #1c1917;         /* Deep espresso */
+      --ink-muted: #57534e;   /* Charcoal body */
+      --ink-faint: #78716c;   /* Metadata */
+      --accent: #2563eb;      /* Blueprint Cobalt */
+      --accent-hover: #1d4ed8;
+      --accent-subtle: #dbeafe;
+      --accent-glow: rgba(37, 99, 235, 0.12);
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    body {
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* Top Accent Line */
+    .top-accent-line {
+      height: 3px;
+      background: var(--accent);
+      width: 100%;
+    }
+
+    /* Masthead Navigation */
+    .masthead-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(248, 245, 239, 0.94);
+      border-bottom: 1.5px solid var(--border-strong);
+    }
+    .masthead {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+    .brand-slash {
+      color: var(--accent);
+      font-weight: 400;
+      font-size: 14px;
+    }
+    .brand-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-faint);
+      letter-spacing: 0.02em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-item {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 2px;
+      transition: color 0.15s ease;
+    }
+    .nav-item:hover { color: var(--ink); }
+    .nav-item.active { color: var(--ink); font-weight: 700; }
+    .nav-item.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 1px;
+    }
+    .resume-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--ink);
+      border: 1px solid var(--ink);
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .resume-pill:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Layout Container */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+    }
+
+    /* Section 1: Hero & Header */
+    .hero-section {
+      margin-bottom: 48px;
+    }
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .domain-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-subtle);
+      border: 1px solid rgba(37, 99, 235, 0.25);
+      padding: 4px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .setting-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-faint);
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 44px;
+      line-height: 1.15;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .hero-subhead {
+      font-size: 20px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+      max-width: 880px;
+      margin-bottom: 24px;
+    }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+      padding: 16px 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 24px;
+    }
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .meta-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-faint);
+    }
+    .meta-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .meta-val a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 3px;
+      transition: color 0.15s ease;
+    }
+    .meta-val a:hover {
+      color: var(--accent);
+    }
+
+    /* Monospace Metric Badges Strip */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .metric-card {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      padding: 18px 20px;
+      border-radius: 4px;
+    }
+    .metric-card.stat-split {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 22px 24px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+    .metric-card.stat-split .metric-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .metric-card.stat-split .stat-value {
+      font-family: var(--font-sans);
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .metric-card.stat-split .stat-unit {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .metric-card.stat-split .stat-desc {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.48;
+      font-family: var(--font-sans);
+    }
+    .metric-number {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+      letter-spacing: -0.02em;
+    }
+    .metric-desc {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    /* Visual Artifact Containers & Placeholders */
+    .artifact-wrapper {
+      margin-bottom: 56px;
+    }
+    .artifact-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+    .artifact-title {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .artifact-title::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 1px;
+    }
+    .artifact-ref {
+      display: none !important;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-faint);
+    }
+
+    .visual-slot {
+      background: #e9e4dc;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 36px 24px;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .visual-slot.macro {
+      min-height: 420px;
+      background: linear-gradient(180deg, #ede8e0 0%, #e3ddd3 100%);
+    }
+    .visual-slot.split {
+      min-height: 340px;
+      background: linear-gradient(180deg, #ede8e0 0%, #e3ddd3 100%);
+    }
+    .visual-slot.gallery {
+      min-height: 240px;
+      background: #ebe6de;
+    }
+
+    .slot-icon {
+      width: 44px;
+      height: 44px;
+      color: var(--accent);
+      margin-bottom: 12px;
+      opacity: 0.85;
+    }
+    .slot-label {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .slot-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      max-width: 560px;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+    .slot-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 3px;
+      background: rgba(28, 25, 23, 0.08);
+      color: var(--ink-muted);
+      border: 1px dashed var(--border-strong);
+    }
+
+    /* Interactive Comparison Slider */
+    .compare-container {
+      position: relative;
+      width: 100%;
+      user-select: none;
+      -webkit-user-select: none;
+      overflow: hidden;
+      line-height: 0;
+      background: #FCFAF7;
+      cursor: ew-resize;
+    }
+    .compare-img-bottom {
+      width: 100%;
+      height: auto;
+      display: block;
+      pointer-events: none;
+    }
+    .compare-top-wrapper {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .compare-img-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .compare-handle-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #2563EB;
+      box-shadow: 0 0 10px rgba(37, 99, 235, 0.45);
+      z-index: 10;
+      pointer-events: none;
+      transform: translateX(-50%);
+    }
+    .compare-handle-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 44px;
+      height: 44px;
+      margin-left: -22px;
+      margin-top: -22px;
+      border-radius: 50%;
+      background: #1C1917;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 14px;
+      letter-spacing: 2px;
+      pointer-events: none;
+      z-index: 12;
+      transition: transform 0.1s ease;
+    }
+    .compare-container:hover .compare-handle-knob {
+      transform: scale(1.08);
+      background: #2563EB;
+    }
+    .compare-pill-tag {
+      position: absolute;
+      bottom: 20px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      z-index: 15;
+      letter-spacing: 0.04em;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .compare-pill-tag:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    }
+    .compare-pill-left {
+      left: 24px;
+      background: rgba(255, 255, 255, 0.96);
+      color: #334155;
+      border: 1px solid rgba(168, 162, 158, 0.5);
+    }
+    .compare-pill-left:hover {
+      border-color: #334155;
+      color: #0f172a;
+    }
+    .compare-pill-right {
+      right: 24px;
+      background: rgba(255, 255, 255, 0.96);
+      color: #2563EB;
+      border: 1px solid rgba(37, 99, 235, 0.45);
+      backdrop-filter: blur(6px);
+    }
+    .compare-pill-right:hover {
+      background: #2563EB;
+      color: #ffffff;
+      border-color: #2563EB;
+    }
+    .slider-quick-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .slider-quick-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .slider-quick-btn:hover {
+      color: var(--ink);
+      border-color: var(--ink-muted);
+    }
+    .slider-quick-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* 3-Line Technical Caption Standard */
+    .caption-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: none;
+      padding: 16px 22px;
+      border-radius: 0 0 6px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .caption-row {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      align-items: baseline;
+      font-size: 13.5px;
+      line-height: 1.5;
+      padding: 4px 8px;
+      border-radius: 4px;
+      transition: all 0.18s ease;
+      cursor: default;
+    }
+    .caption-row:hover {
+      background: rgba(37, 99, 235, 0.04);
+      transform: translateX(4px);
+    }
+    .caption-row:hover .caption-tag {
+      color: var(--ink);
+    }
+    .caption-row:hover .caption-text {
+      color: var(--ink);
+    }
+    .caption-tag {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      transition: color 0.15s ease;
+    }
+    .caption-text {
+      color: var(--ink-muted);
+      transition: color 0.15s ease;
+    }
+
+    /* Section 3: Split Layout */
+    .split-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: stretch;
+      margin-bottom: 56px;
+    }
+    .split-visual-col {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .split-visual-col .artifact-header {
+      margin-bottom: 10px;
+    }
+    .split-visual-col .visual-slot {
+      border-radius: 6px 6px 0 0;
+      border: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      display: block;
+      line-height: 0;
+      margin: 0;
+      padding: 0;
+    }
+    .split-visual-col .visual-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      margin: 0;
+      padding: 0;
+    }
+    .split-visual-col .caption-box {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 0 0 6px 6px;
+      padding: 16px 20px;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: none;
+      margin-top: 0;
+    }
+    .split-text-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+    .bullet-card-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-grow: 1;
+      justify-content: space-between;
+      margin-top: 12px;
+    }
+    .bullet-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 4px;
+      transition: border-left-color 0.15s ease, background 0.15s ease;
+    }
+    .bullet-card:hover {
+      background: #ffffff;
+    }
+    .bullet-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .bullet-card-body {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* Section 4: Multi-Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+      margin-bottom: 56px;
+      width: 100%;
+    }
+    .gallery-item {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      width: 100%;
+    }
+    .gallery-item .artifact-header {
+      margin-bottom: 8px;
+      height: 44px;
+      min-height: 44px;
+      max-height: 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .gallery-item .artifact-title {
+      font-size: 13px;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+    }
+    .gallery-item .artifact-ref {
+      display: none !important;
+      font-size: 12px;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .gallery-item .visual-slot {
+      border-radius: 6px 6px 0 0;
+      height: 285px;
+      min-height: 285px;
+      max-height: 285px;
+      width: 100%;
+      overflow: hidden;
+    }
+    #beaker-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover !important;
+      object-position: 45.6% 63.6% !important;
+      transform: scale(1.00) !important;
+      transform-origin: 45.6% 63.6% !important;
+      display: block;
+    }
+    #sim-view-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain !important;
+      object-position: center center !important;
+      transform: translate(13px, 5px) !important;
+      display: block;
+      transition: opacity 0.15s ease;
+    }
+    .gallery-item .caption-box {
+      border-radius: 0 0 6px 6px;
+      padding: 12px 14px;
+      flex-grow: 1;
+    }
+
+    /* Section 5: The Quantitative Intervention */
+    .intervention-section {
+      background: var(--card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 32px 32px 36px;
+      margin-bottom: 64px;
+    }
+    .intervention-header {
+      margin-bottom: 24px;
+    }
+    .intervention-text-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .intervention-column h4 {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .intervention-column p {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .delta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .delta-card {
+      background: var(--canvas);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .delta-card.highlight {
+      background: var(--card-accent);
+      border-color: var(--accent);
+      box-shadow: 0 2px 10px var(--accent-glow);
+    }
+    .delta-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .delta-card.highlight .delta-label {
+      color: var(--accent);
+    }
+    .delta-val {
+      font-family: var(--font-sans);
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .delta-card.highlight .delta-val {
+      color: var(--accent);
+    }
+    .delta-arrow {
+      color: var(--ink-faint);
+      font-weight: 400;
+      font-size: 20px;
+    }
+    .delta-unit {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .delta-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+    .delta-takeaway {
+      margin-top: 20px;
+      padding: 16px 20px;
+      background: rgba(37, 99, 235, 0.04);
+      border: 1px solid rgba(37, 99, 235, 0.2);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    /* ======================================================== */
+    /* SECTION 06: EDITORIAL SPLIT (LOCKED LAYOUT)              */
+    /* ======================================================== */
+    .v1-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 48px;
+      align-items: start;
+      margin-bottom: 56px;
+    }
+    .v1-takeaways-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .v1-takeaway-item {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .v1-takeaway-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .v1-takeaway-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .v1-takeaway-content {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .v1-takeaway-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+    .v1-takeaway-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .v1-takeaway-body {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+    .v1-colophon-rail {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .v1-rail-header {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .v1-rail-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .v1-rail-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-faint);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .v1-rail-name {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .v1-rail-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .meta-jump-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.15s;
+    }
+    .meta-jump-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Next Project Banner */
+    .next-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 32px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .next-banner:hover {
+      border-color: #059669;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    }
+    .next-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #059669;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    .next-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .next-arrow {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      color: #059669;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 24px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-faint);
+      background: var(--card);
+    }
+
+    @media (max-width: 860px) {
+      .hero-title { font-size: 32px; }
+      .metrics-strip { grid-template-columns: 1fr; }
+      .split-layout { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .v1-split-grid { grid-template-columns: 1fr; }
+      .intervention-text-block { grid-template-columns: 1fr; }
+    }
+
+    /* Ending uses the same typography tokens and hierarchy as the other case studies. */
+    .proxica-ending { margin: 0 0 64px; scroll-margin-top: 96px; }
+    .proxica-ending-intro { max-width: 840px; margin-bottom: 32px; }
+    .proxica-ending-intro .section-heading { margin-top: 8px; }
+    .proxica-ending-intro > p { font-family: var(--font-sans); font-size: 14px; font-weight: 400; line-height: 1.65; color: var(--ink-muted); margin: 16px 0 0; }
+    .proxica-ending-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 32px; align-items: start; }
+    .proxica-device-comparison { margin: 0; min-width: 0; }
+    .proxica-comparison-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; border-top: 1px solid var(--border-strong); padding-top: 24px; }
+    .proxica-device { min-width: 0; }
+    .proxica-device-stage { display: block; font-family: var(--font-mono); font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-faint); }
+    .proxica-device h3 { font-family: var(--font-serif); font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -.015em; margin: 8px 0 16px; }
+    .proxica-device svg { display: block; width: 100%; height: auto; }
+    .proxica-device-key { font-family: var(--font-sans); font-size: 14px; font-weight: 600; line-height: 1.5; margin: 16px 0 8px; }
+    .proxica-device-implant .proxica-device-stage, .proxica-device-implant .proxica-device-key { color: var(--accent-hover); }
+    .proxica-device-comparison figcaption { font-family: var(--font-sans); font-size: 12px; font-weight: 400; line-height: 1.6; color: var(--ink-muted); margin-top: 24px; }
+    .proxica-ending-finding { border-top: 1px solid var(--border-strong); padding: 24px 0; }
+    .proxica-ending-finding h3 { font-family: var(--font-serif); font-size: 20px; font-weight: 600; line-height: 1.3; margin: 8px 0 16px; }
+    .proxica-ending-finding p { font-family: var(--font-sans); font-size: 14px; font-weight: 400; line-height: 1.65; color: var(--ink-muted); margin: 0; }
+    .proxica-ending-insight { padding: 32px 0; margin-top: 24px; border-top: 1px solid var(--border-strong); }
+    .proxica-ending-insight p { max-width: 880px; font-family: var(--font-sans); font-size: 15px; font-weight: 400; line-height: 1.65; color: var(--ink); margin: 16px 0 0; }
+    .proxica-ending-status { display: grid; grid-template-columns: 192px minmax(0, 1fr); gap: 24px; padding: 24px 0; border-top: 1px solid var(--border); }
+    .proxica-ending-status p { font-family: var(--font-sans); font-size: 12.5px; font-weight: 400; line-height: 1.6; color: var(--ink-muted); margin: 0; }
+    @media (max-width: 760px) {
+      .proxica-ending { scroll-margin-top: 136px; }
+      .proxica-ending-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+      .proxica-ending-status { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      .proxica-comparison-pair { gap: 16px; }
+      .proxica-device h3 { min-height: 56px; }
+    }
+
+    /* View Mode Toggles & MacBook Legibility Scale */
+    . { display: block; }
+    . { display: flex; }
+    .baseline-block { display: none !important; }
+    .baseline-flex { display: none !important; }
+
+    body.view-decluttered .baseline-block,
+    body.view-decluttered .baseline-flex {
+      display: none !important;
+    }
+    body.view-decluttered . {
+      display: block !important;
+    }
+    body.view-decluttered . {
+      display: flex !important;
+    }
+    body.view-decluttered .artifact-ref {
+      display: none !important;
+      display: none !important;
+    }
+
+    /* High-DPI / MacBook Screen Legibility Upgrades (Decluttered Mode) */
+    body.view-decluttered .hero-title {
+      font-size: 46px;
+      line-height: 1.15;
+    }
+    body.view-decluttered .hero-subhead {
+      font-size: 20px !important;
+      line-height: 1.6 !important;
+      color: var(--ink-muted);
+    }
+    body.view-decluttered .section-heading {
+      font-size: 28px !important;
+      line-height: 1.25 !important;
+    }
+    body.view-decluttered .section-eyebrow {
+      font-size: 12px !important;
+      letter-spacing: 0.08em !important;
+    }
+    body.view-decluttered p {
+      font-size: 15.5px !important;
+      line-height: 1.65 !important;
+    }
+    body.view-decluttered .caption-box {
+      font-size: 13.5px !important;
+      line-height: 1.55 !important;
+    }
+    body.view-decluttered .caption-text {
+      font-size: 13.5px !important;
+      line-height: 1.55 !important;
+    }
+    body.view-decluttered .bullet-card-title {
+      font-size: 15.5px !important;
+      margin-bottom: 6px;
+    }
+    body.view-decluttered .bullet-card-body {
+      font-size: 14.5px !important;
+      line-height: 1.6 !important;
+    }
+    body.view-decluttered .intervention-card h4 {
+      font-size: 17px !important;
+      margin-bottom: 8px;
+    }
+    body.view-decluttered .intervention-card p {
+      font-size: 14.5px !important;
+      line-height: 1.6 !important;
+    }
+    body.view-decluttered .v1-takeaway-title {
+      font-size: 18px !important;
+    }
+    body.view-decluttered .v1-takeaway-body {
+      font-size: 14.5px !important;
+      line-height: 1.6 !important;
+    }
+    body.view-decluttered .v1-takeaway-tag {
+      font-size: 12px !important;
+    }
+    body.view-decluttered .v1-rail-label {
+      font-size: 12px !important;
+    }
+    body.view-decluttered .v1-rail-name {
+      font-size: 16px !important;
+    }
+    body.view-decluttered .v1-rail-sub {
+      font-size: 13.5px !important;
+      line-height: 1.5 !important;
+    }
+
+    @media (max-width: 860px) {
+      
+    }
+  
+
+    /* ======================================================== */
+    /* STANDARDIZED CANONICAL FOOTER (HOMEPAGE LEDGER)          */
+    /* ======================================================== */
+    .site-footer {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 48px 24px 64px 24px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink-faint);
+      width: 100%;
+      box-sizing: border-box;
+      position: relative;
+      z-index: 2;
+    }
+    .footer-unified-ledger {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-col-identity {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-name {
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12.5px;
+      letter-spacing: -0.01em;
+    }
+    .footer-sep {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .footer-loc {
+      color: var(--ink-muted);
+      font-size: 12px;
+    }
+    .footer-col-contact,
+    .footer-col-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .footer-link {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.15s ease;
+    }
+    .footer-link:hover {
+      color: var(--accent);
+    }
+    .footer-link .link-icon {
+      color: var(--accent);
+      font-size: 12px;
+    }
+    .footer-dot {
+      color: var(--border-strong);
+      font-size: 12px;
+      user-select: none;
+    }
+    .back-to-top {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: opacity 0.15s ease;
+    }
+    .back-to-top:hover {
+      opacity: 0.75;
+    }
+    @media (max-width: 860px) {
+      .footer-unified-ledger {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+    }
+      /* Masthead Breadcrumb Switcher */
+    .masthead-breadcrumb-switcher {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(28, 25, 23, 0.04);
+      padding: 3px 4px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      margin-left: 2px;
+    }
+    .masthead-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .masthead-pill:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.6);
+    }
+    .masthead-pill.active {
+      background: #ffffff;
+      color: var(--accent);
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    @media (max-width: 860px) {
+      .masthead-pill:not(.active) {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Accent Line -->
+  <div class="top-accent-line"></div>
+
+  <!-- Masthead Navigation -->
+  <header class="masthead-wrapper">
+    <div class="masthead">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <a href="home_preview.html" class="brand-group">
+          <span class="brand-name">Simon M. Rhode</span>
+          <span class="brand-slash">/</span>
+        </a>
+        <nav class="masthead-breadcrumb-switcher" aria-label="Flagship Project Switcher">
+          <a href="case_study_gi_needfinding.html" class="masthead-pill" title="01: Northwestern Medicine GI">01 GI</a>
+          <a href="case_study_under_armour.html" class="masthead-pill" title="02: Under Armour Day 1 Club">02 Under Armour</a>
+          <a href="case_study_proxica.html" class="masthead-pill active" title="03: Proxica">03 Proxica</a>
+          <a href="case_study_dexcom.html" class="masthead-pill" title="04: Dexcom">04 Dexcom</a>
+        </nav>
+      </div>
+      <nav class="nav-links">
+        <a href="home_preview.html" class="nav-item">Work</a>
+        <a href="about_preview.html" class="nav-item">About</a>
+        <a href="contact_preview.html" class="nav-item">Contact</a>
+        <a href="assets/Simon_Rhode_Resume.pdf" class="resume-pill" target="_blank">Resume (PDF) ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  
+
+  <main class="container">
+
+    <!-- Section 1: Hero & Audited Metrics Bar -->
+    <section class="hero-section">
+      
+
+      <div >
+        <div style="margin-bottom: 14px;">
+          <span style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase;">03 / Computational Multiphysics</span>
+          <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint); margin-left: 8px;">· Computational Multiphysics &amp; Physical Validation</span>
+        </div>
+        <h1 class="hero-title">Proxica: Wearable Compliance Architecture</h1>
+        <p class="hero-subhead">Proving how human anatomy physically dissipates high-voltage defibrillator pulses: challenging archaic IEC 60601-1 blanket standards that force needless over-engineering on peripheral medical wearables.</p>
+
+        <!-- Open Hairline Metadata Shelf (Zero Box Cages) -->
+        <div style="display: flex; flex-wrap: wrap; gap: 40px; padding: 20px 0; border-top: 1px solid var(--border-strong); border-bottom: 1px solid var(--border); margin-top: 24px; margin-bottom: 36px;">
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); margin-bottom: 4px;">My Role</div>
+            <div style="font-size: 15px; font-weight: 600; color: var(--ink);">Technical Lead &amp; Simulation Engineer</div>
+          </div>
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); margin-bottom: 4px;">Institutional Setting</div>
+            <div style="font-size: 15px; font-weight: 600; color: var(--ink);">FDA OSEL × Michigan Tech BME</div>
+          </div>
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); margin-bottom: 4px;">Recognition</div>
+            <div style="font-size: 15px; font-weight: 600; color: var(--ink);"><a href="#credits" class="meta-jump-link">3rd Place Overall (All Senior Design) ↓</a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audited Metric Badges Strip -->
+      <div class="metrics-strip">
+        <div class="metric-card stat-split">
+          <div class="metric-header">
+            <span class="stat-value">18</span>
+            <span class="stat-unit">ViP Models</span>
+          </div>
+          <div class="stat-desc">Virtual Population anatomical scans simulated across 10 BMI tiers (17.6 to 70) to map spatial tissue dissipation.</div>
+        </div>
+        <div class="metric-card stat-split">
+          <div class="metric-header">
+            <span class="stat-value">2.4<span style="font-size: 22px;">mm</span></span>
+            <span class="stat-unit">Mesh Convergence</span>
+          </div>
+          <div class="stat-desc">Finite element grid resolution resolving fine organic tissue layers without crashing solver memory.</div>
+        </div>
+        <div class="metric-card stat-split">
+          <div class="metric-header">
+            <span class="stat-value">3rd</span>
+            <span class="stat-unit">Place Overall</span>
+          </div>
+          <div class="stat-desc">Awarded across all university Senior Design projects at the MTU Expo, competing against dozens of multidisciplinary engineering teams.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: The Macro Visual Anchor -->
+    <section class="artifact-wrapper">
+      
+
+      <div  style="margin-bottom: 20px;">
+        <div style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px;">01 / The Physical Dissipation</div>
+        <h2 class="section-heading" style="font-size: 28px; line-height: 1.25; margin-bottom: 8px;">In-Silico 3D Defibrillation Field Attenuation</h2>
+        <p style="font-size: 15.5px; color: var(--ink-muted); max-width: 820px; line-height: 1.6;">
+          Heterogeneous human tissue geometry simulated in Sim4Life reveals that 5,000V cardiac pulses decay into safe sub-0.5V potentials before reaching the wrist.
+        </p>
+      </div>
+
+      <div class="visual-slot macro" style="padding: 0; background: #FCFAF7; border: 1px solid var(--border); border-radius: 6px 6px 0 0; overflow: hidden; position: relative;">
+        <div class="compare-container" id="hero-compare-container">
+          <!-- Bottom Layer: Sim4Life Simulation -->
+          <img class="compare-img-bottom" src="assets/proxica/hero_layer_simulation.png" alt="Sim4Life Electromagnetic Simulation Field Heatmap" draggable="false">
+
+          <!-- Top Layer: Duke VIP Anatomy (Clipped by width) -->
+          <div class="compare-top-wrapper" id="hero-compare-top" style="width: 50%;">
+            <img class="compare-img-top" id="hero-compare-top-img" src="assets/proxica/hero_layer_anatomy.png" alt="Duke VIP Anatomical Tissue Model" draggable="false">
+          </div>
+
+          <!-- Vertical Divider Handle Line -->
+          <div class="compare-handle-line" id="hero-compare-line" style="left: 50%;">
+            <div class="compare-handle-knob" title="Drag to slide across the model">↔</div>
+          </div>
+
+          <!-- Dynamic Side Badges -->
+          <div class="compare-pill-tag compare-pill-left" onclick="setSliderPercent(10)" title="Click to reveal Duke VIP Anatomy">◄ Duke VIP Anatomy</div>
+          <div class="compare-pill-tag compare-pill-right" onclick="setSliderPercent(90)" title="Click to reveal Electromagnetic Simulation">Electromagnetic Simulation ►</div>
+        </div>
+      </div>
+
+      
+
+      <div class="caption-box " style="padding: 10px 14px;">
+        <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint);">Interactive split: Duke ViP anatomical tissue model (left) compared against ASME V&amp;V 40 electromagnetic field decay (right).</span>
+      </div>
+    </section>
+
+    <!-- Section 3: The Systemic Bottleneck (Split Screen) -->
+    <section class="split-layout">
+      <div class="split-visual-col">
+        <div class="artifact-header">
+          <div class="artifact-title">The IEC 60601-1 Over-Engineering Tax</div>
+          <div class="artifact-ref" id="fig02-ref-tag">FIG. 02 : POTTING ENCAPSULATION</div>
+        </div>
+
+        <div class="visual-slot split" style="padding: 0; background: #FCFAF7; border: 1px solid var(--border); border-radius: 6px 6px 0 0; overflow: hidden;">
+          <img id="fig02-img" src="assets/proxica/tax_epoxy_potting.png" alt="Heavy epoxy potting compound encapsulation under IEC 60601-1" style="width: 100%; height: auto; display: block; margin: 0 auto;">
+        </div>
+
+        
+
+        <div class="caption-box " style="padding: 10px 14px;">
+          <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint);">A 4.0mm exclusion moat forces 30% to 55% board expansion and costly potting encapsulation for safe sub-0.5V wearables.</span>
+        </div>
+      </div>
+
+      <div class="split-text-col">
+        
+
+        <div >
+          <span class="section-eyebrow">02 / The Regulatory Bottleneck</span>
+          <h2 class="section-heading" style="margin-top: 4px; margin-bottom: 12px;">Why 50-Year-Old Standards Stifle Wearable Innovation</h2>
+          <p style="font-size: 15.5px; color: var(--ink-muted); line-height: 1.6; margin-bottom: 0;">
+            Blanket 5,000V bench blast tests force extreme potting and creepage moats onto low-voltage wearables that never experience trans-thoracic potentials.
+          </p>
+        </div>
+
+        <div class="bullet-card-group">
+          <div class="bullet-card">
+            <div class="bullet-card-title">1. The "Unplug" Blindspot &amp; Clinical Reality</div>
+            <div class="bullet-card-body">Engineers assume clinical staff will unplug wearables during cardiac arrest. Field interviews with hospital Code Blue responders proved the opposite: in resuscitation chaos, warning labels are ignored and devices stay on patients, exposing startups to catastrophic $100,000 to $500,000 testing failures.</div>
+          </div>
+          <div class="bullet-card">
+            <div class="bullet-card-title">2. The 4mm Spacing Tax &amp; Physical Brute Force</div>
+            <div class="bullet-card-body">Lacking tissue attenuation data, the standard mandates a massive 4mm PCB creepage barrier, perimeter resistor chains, and void-free epoxy potting. As ZOLL engineers confirmed, a single microscopic bubble compromises the barrier, adding severe packaging bloat micro-wearables cannot tolerate.</div>
+          </div>
+          <div class="bullet-card">
+            <div class="bullet-card-title">3. The Zero-Precedent Wall &amp; "Toaster" Mentality</div>
+            <div class="bullet-card-body">A senior TÜV auditor evaluating 5 to 6 medical devices daily revealed zero successful voltage exemptions in 15 years. Without proven anatomical dissipation, test houses default to rigid IECEE TRF checklists and treat delicate clinical electronics like kitchen toasters, forcing companies into bloated hardware.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: The Crucible & Technical Proof -->
+    <section>
+      
+
+      <div  style="margin-bottom: 24px;">
+        <span class="section-eyebrow">03 / The Crucible &amp; Proof</span>
+        <h2 class="section-heading" style="margin-top: 4px;">From Simulation to Physical Bench Proof</h2>
+        <p style="font-size: 15.5px; color: var(--ink-muted); max-width: 820px; line-height: 1.6; margin-top: 6px;">
+          Resolving 3D anatomical mesh failures in Sim4Life, mapping spatial electric field gradients in MATLAB, and validating tissue dissipation on a saline bench rig.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <div class="artifact-header">
+            <div class="artifact-title">3D Voxel Mesh Convergence</div>
+            <div class="artifact-ref">FIG. 03A : 3D MESH CONVERGENCE</div>
+          </div>
+          <div class="visual-slot gallery" style="padding: 0; background: #ffffff; display: flex; align-items: center; justify-content: center;">
+            <img src="assets/proxica/duke_mesh_convergence.svg" alt="Sim4Life 3D Anatomical Mesh Convergence (25mm vs 2.4mm Duke ViP Model)" style="width: 100%; height: 100%; object-fit: contain; display: block;">
+          </div>
+          
+          <div class="caption-box " style="padding: 10px 14px;">
+            <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint);">Resolving fine anatomical skin and organ boundaries by iterating voxel grid down to 2.4mm without crashing solver memory.</span>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <div class="artifact-header">
+            <div class="artifact-title">Discrete Field Gradient Math</div>
+            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+              <div class="artifact-ref" id="sim-view-ref">FIG. 03B : CORONAL SWEEP</div>
+              <div style="display: flex; gap: 4px; align-items: center;">
+                <button type="button" class="slider-quick-btn active" id="btn-sim-coronal" onclick="switchSimView('coronal', this)" style="padding: 2px 6px; font-size: 12px;">Coronal</button>
+                <button type="button" class="slider-quick-btn" id="btn-sim-axial" onclick="switchSimView('axial', this)" style="padding: 2px 6px; font-size: 12px;">Axial</button>
+              </div>
+            </div>
+          </div>
+          <div class="visual-slot gallery" id="sim-view-slot" style="padding: 8px; background: #f0f0f0; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; box-sizing: border-box;">
+            <img id="sim-view-img" src="assets/proxica/proxica_sim_coronal.webp" alt="MATLAB 3D Volumetric Defibrillation Simulation Sweep" style="width: 100%; height: 100%; object-fit: contain; object-position: center center; transform: translate(13px, 5px); display: block; transition: opacity 0.15s ease;">
+          </div>
+          
+          <div class="caption-box " style="padding: 10px 14px;">
+            <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint);">Custom MATLAB coordinate-alignment script resolving N-1 tensor offset to map spatial electric field decay.</span>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <div class="artifact-header">
+            <div class="artifact-title">Aqueous Fluid Bench Rig</div>
+            <div class="artifact-ref">FIG. 03C : SALINE BENCHTOP VALIDATION</div>
+          </div>
+          <div class="visual-slot gallery" id="beaker-slot" style="padding: 0; background: #111827; overflow: hidden; position: relative;">
+            <img id="beaker-img" src="assets/proxica/bench_rig_oscilloscope_v2.jpg" alt="Physical Saline Beaker Bench Verification Rig with Tektronix Oscilloscope and Siglent Generator" style="width: 100%; height: 100%; object-fit: cover; object-position: 45.6% 63.6%; transform: scale(1.00); transform-origin: 45.6% 63.6%; display: block;">
+          </div>
+          
+          <div class="caption-box " style="padding: 10px 14px;">
+            <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint);">Physical saline beaker validation with oscilloscope and signal generator proving 5.0000 linear correlation to simulation.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: From sponsor brief to customer discovery -->
+    <section class="proxica-ending" id="proxica-ending">
+      
+
+      <header class="proxica-ending-intro ">
+        <span class="section-eyebrow">04 / Research Transition</span>
+        <h2 class="section-heading">The Same Science, a Different Problem to Solve</h2>
+        <p style="font-size: 15.5px; color: var(--ink-muted); line-height: 1.6;">Translating computational attenuation findings from surface-wearable standards into implantable medical device constraints.</p>
+      </header>
+
+      <div class="proxica-ending-grid">
+        <figure class="proxica-device-comparison" aria-labelledby="comparison-caption">
+          <div class="proxica-comparison-pair">
+            <div class="proxica-device">
+              <span class="proxica-device-stage">Initial Target</span>
+              <h3>Surface Wearables</h3>
+              <svg viewBox="0 0 520 440" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="surface-skin" x1="0" y1="0" x2="1" y2=".15"><stop stop-color="#d4b29c"/><stop offset=".47" stop-color="#e4c8b5"/><stop offset="1" stop-color="#cfa98f"/></linearGradient>
+                  <radialGradient id="surface-shoulder"><stop stop-color="#f8f2e9" stop-opacity=".9"/><stop offset="1" stop-color="#ccb49b" stop-opacity="0"/></radialGradient>
+                  <linearGradient id="surface-fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".75" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+                  <mask id="surface-body-fade"><rect width="520" height="440" fill="url(#surface-fade)"/></mask>
+                  <filter id="surface-shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#44382b" flood-opacity=".18"/></filter>
+                </defs>
+                <g mask="url(#surface-body-fade)">
+                  <path d="M222 -20C224 12 225 43 213 57C199 72 177 77 153 85C128 93 108 106 98 131C86 161 82 196 77 229L50 405L45 455H104L115 384C121 339 133 294 146 245C147 286 145 332 140 370L132 455H389L381 370C376 332 374 286 375 245C389 294 401 339 407 384L418 455H477L471 405L444 229C439 196 435 161 423 131C413 106 393 93 368 85C344 77 322 72 308 57C296 43 297 12 299 -20" fill="url(#surface-skin)" stroke="#b99d88" stroke-width="1.3"/>
+                  <path d="M212 61C225 76 245 82 252 96M308 61C295 76 275 82 268 96" fill="none" stroke="#b89982" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M218 10C221 32 226 48 242 64M302 10C299 32 294 48 278 64" fill="none" stroke="#c29f86" stroke-opacity=".35" stroke-width="1.5"/>
+                  <path d="M149 106C163 143 159 197 146 245M371 106C357 143 362 197 375 245" fill="none" stroke="#b99a81" stroke-opacity=".4" stroke-width="2"/>
+                  <path d="M158 206C184 225 220 228 247 216M362 209C338 225 300 229 275 216" fill="none" stroke="#bfa087" stroke-opacity=".35" stroke-width="1.5"/>
+                  <path d="M260 114C258 159 260 211 260 251" fill="none" stroke="#c3a189" stroke-opacity=".25" stroke-width="1.5"/>
+                  <path d="M92 249Q104 255 118 252M402 253Q416 256 428 249" fill="none" stroke="#b5947c" stroke-opacity=".25" stroke-width="1.3"/>
+                </g>
+                <defs>
+                  <linearGradient id="surface-patch" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#eeeae2"/><stop offset=".5" stop-color="#fffefa"/><stop offset="1" stop-color="#e3ded3"/></linearGradient>
+                  <pattern id="surface-weave" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 1H5M1 0V5" stroke="#c1b9ab" stroke-width=".5" opacity=".4"/></pattern>
+                </defs>
+                <g transform="rotate(8 120 179)">
+                  <ellipse cx="120" cy="180" rx="28" ry="43" fill="#92755f" opacity=".09"/>
+                  <ellipse cx="120" cy="179" rx="26" ry="40" fill="url(#surface-patch)" stroke="#b7ac9c" stroke-width="1.2"/>
+                  <ellipse cx="120" cy="179" rx="25" ry="39" fill="url(#surface-weave)"/>
+                  <rect x="102" y="153" width="36" height="52" rx="17" fill="#dbd7ce" stroke="#a9a69e" stroke-width="1.2"/>
+                  <rect x="104" y="151" width="32" height="50" rx="15" fill="#fdfcf8" stroke="#c7c4bc" stroke-width="1.2"/>
+                  <path d="M110 160Q120 155 130 160" fill="none" stroke="#e5e1d8" stroke-width="1.2"/>
+                  <circle cx="120" cy="178" r="3" fill="#b5b6af"/>
+                  <path d="M111 191H129" stroke="#e4e1d9" stroke-width="1.2" stroke-linecap="round"/>
+                </g>
+              </svg>
+              <p class="proxica-device-key">Removal Before Shock</p>
+            </div>
+            <div class="proxica-device proxica-device-implant">
+              <span class="proxica-device-stage">Stronger Need</span>
+              <h3>Implantable Devices</h3>
+              <svg viewBox="0 0 520 440" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="implant-v2-skin" x1="0" y1="0" x2="1" y2=".15"><stop stop-color="#d4b29c"/><stop offset=".47" stop-color="#e4c8b5"/><stop offset="1" stop-color="#cfa98f"/></linearGradient>
+                  <radialGradient id="implant-v2-shoulder"><stop stop-color="#f8f2e9" stop-opacity=".9"/><stop offset="1" stop-color="#ccb49b" stop-opacity="0"/></radialGradient>
+                  <linearGradient id="implant-v2-fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".75" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+                  <mask id="implant-v2-body-fade"><rect width="520" height="440" fill="url(#implant-v2-fade)"/></mask>
+                  <filter id="implant-v2-shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#44382b" flood-opacity=".18"/></filter>
+                </defs>
+                <g mask="url(#implant-v2-body-fade)">
+                  <path d="M222 -20C224 12 225 43 213 57C199 72 177 77 153 85C128 93 108 106 98 131C86 161 82 196 77 229L50 405L45 455H104L115 384C121 339 133 294 146 245C147 286 145 332 140 370L132 455H389L381 370C376 332 374 286 375 245C389 294 401 339 407 384L418 455H477L471 405L444 229C439 196 435 161 423 131C413 106 393 93 368 85C344 77 322 72 308 57C296 43 297 12 299 -20" fill="url(#implant-v2-skin)" stroke="#b99d88" stroke-width="1.3"/>
+                  <path d="M212 61C225 76 245 82 252 96M308 61C295 76 275 82 268 96" fill="none" stroke="#b89982" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M218 10C221 32 226 48 242 64M302 10C299 32 294 48 278 64" fill="none" stroke="#c29f86" stroke-opacity=".35" stroke-width="1.5"/>
+                  <path d="M149 106C163 143 159 197 146 245M371 106C357 143 362 197 375 245" fill="none" stroke="#b99a81" stroke-opacity=".4" stroke-width="2"/>
+                  <path d="M158 206C184 225 220 228 247 216M362 209C338 225 300 229 275 216" fill="none" stroke="#bfa087" stroke-opacity=".35" stroke-width="1.5"/>
+                  <path d="M260 114C258 159 260 211 260 251" fill="none" stroke="#c3a189" stroke-opacity=".25" stroke-width="1.5"/>
+                  <path d="M92 249Q104 255 118 252M402 253Q416 256 428 249" fill="none" stroke="#b5947c" stroke-opacity=".25" stroke-width="1.3"/>
+                </g>
+                <defs>
+                  <radialGradient id="implant-v2-pocket"><stop stop-color="#e3d5c6"/><stop offset=".8" stop-color="#d4bda7"/><stop offset="1" stop-color="#c1a68f"/></radialGradient>
+                  <linearGradient id="implant-v2-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dde4e8"/><stop offset=".45" stop-color="#a5b4bf"/><stop offset="1" stop-color="#738e9f"/></linearGradient>
+                  <linearGradient id="implant-v2-header" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#cbdcec" stop-opacity=".92"/><stop offset="1" stop-color="#829eb7" stop-opacity=".85"/></linearGradient>
+                </defs>
+<g opacity=".42" transform="translate(77 24) scale(.76)">                <path d="M291 127C264 112 247 120 241 145C231 184 242 221 264 252C276 270 281 285 278 304" fill="none" stroke="#a4a8a9" stroke-width="6" stroke-linecap="round"/>
+                <path d="M291 127C264 112 247 120 241 145C231 184 242 221 264 252C276 270 281 285 278 304" fill="none" stroke="#e8edf0" stroke-width="3" stroke-linecap="round"/>
+                <path d="M309 126C280 104 258 107 250 130C237 167 251 210 284 242" fill="none" stroke="#9ba4aa" stroke-width="5" stroke-linecap="round"/>
+                <path d="M309 126C280 104 258 107 250 130C237 167 251 210 284 242" fill="none" stroke="#dfe8ef" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M275 297L278 307M281 237L287 246" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+                <g transform="translate(-38 -19) scale(1.12)">
+                  <path d="M286 130H352V181C351 199 339 210 319 211C298 211 283 200 282 181V143Q282 133 286 130Z" fill="url(#implant-v2-metal)" stroke="#6e8293" stroke-width="1.5"/>
+                  <path d="M289 140H345V180C344 194 333 203 319 204C303 203 290 194 289 180Z" fill="none" stroke="#f9fbfb" stroke-width="1.5" stroke-opacity=".8"/>
+                  <path d="M288 130V117Q288 110 296 110H344Q352 110 352 118V130Z" fill="url(#implant-v2-header)" stroke="#6a8ca9" stroke-width="1.5"/>
+                  <path d="M295 116H344" stroke="#e6f1f9" stroke-width="2" stroke-opacity=".8"/>
+                  <circle cx="300" cy="122" r="4.5" fill="#f2f5f4" stroke="#6e8293" stroke-width="1.2"/>
+                  <circle cx="319" cy="122" r="4.5" fill="#f2f5f4" stroke="#6e8293" stroke-width="1.2"/>
+                  <path d="M298 122H302M317 122H321" stroke="#71808b" stroke-width="1"/>
+                  <path d="M299 151H337M299 157H330" stroke="#8795a0" stroke-width="1" stroke-opacity=".65"/>
+                  <rect x="300" y="178" width="12" height="12" rx="1" fill="#7d8b96" fill-opacity=".4"/>
+                  <path d="M288 138Q317 131 347 139" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-opacity=".7"/>
+                </g></g></svg>
+              <p class="proxica-device-key">Remains in the Body</p>
+            </div>
+          </div>
+          <figcaption id="comparison-caption">Illustrative devices · Target shift identified through industry interviews</figcaption>
+        </figure>
+
+        <div class="proxica-ending-findings">
+          <div class="proxica-ending-finding">
+            <span class="section-eyebrow">The Initial Assumption</span>
+            <h3>Surface Devices Needed a Way Through</h3>
+            <p>We expected surface-device manufacturers to need our attenuation research. In industry conversations, companies described arguing that their devices would be removed before defibrillation. That workaround weakened the need we had anticipated.</p>
+          </div>
+          <div class="proxica-ending-finding">
+            <span class="section-eyebrow">What the Conversations Changed</span>
+            <h3>The Stronger Need Was in Implantables</h3>
+            <p>Implantable devices remain in the body. The science was still relevant, but applying it to their problems required a different approach, evidence format, and level of credibility than answering the original research brief.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="proxica-ending-insight">
+        <span class="section-eyebrow">The Shift in My Practice</span>
+        <p>I understood the physics before I understood the customer's problem. Proxica pushed me to connect the two: investigate the workarounds already in use, find where the need remained, and shape the application around the decision someone actually had to make.</p>
+      </div>
+
+      <aside class="proxica-ending-status" aria-label="Project status">
+        <span class="section-eyebrow">Where the Work Stands</span>
+        <p>I pursued an initial client search. Medtronic said it was developing the capability internally; school commitments then limited my time to identify another first client. Commercial exploration paused at that stage.</p>
+      </aside>
+    </section>
+
+    <!-- Section 6: Systems Takeaways & Project Stewardship -->
+    <section id="credits" style="border-top: 1px solid var(--border-strong); padding-top: 48px; margin-bottom: 56px;">
+      
+
+      <div  style="margin-bottom: 32px;">
+        <span class="section-eyebrow">05 / Systems Blueprint</span>
+        <h2 class="section-heading">Engineering Takeaways &amp; Project Stewardship</h2>
+      </div>
+
+      <div class="v1-split-grid">
+        <!-- Left: Editorial List of 3 Distinct Engineering Pillars -->
+        <div class="v1-takeaways-list">
+          <div class="v1-takeaway-item">
+            <div class="v1-takeaway-num">01 /</div>
+            <div class="v1-takeaway-content">
+              <span class="v1-takeaway-tag">First Principles · Physical Verification</span>
+              <h3 class="v1-takeaway-title">Know What Software Does Under the Hood</h3>
+              <p class="v1-takeaway-body">
+                Simulation tools are only as reliable as your grasp of their physical assumptions. Catching the 50mm skin-erasure bug and reconciling raw tensor offsets required first-principles physics and benchtop saline validation, not blind software trust.
+              </p>
+            </div>
+          </div>
+
+          <div class="v1-takeaway-item">
+            <div class="v1-takeaway-num">02 /</div>
+            <div class="v1-takeaway-content">
+              <span class="v1-takeaway-tag">Customer Discovery · Problem Definition</span>
+              <h3 class="v1-takeaway-title">Investigate the Workarounds</h3>
+              <p class="v1-takeaway-body">
+                Our anticipated customers had already found a way around the constraint. Understanding their current practice changed which applications we pursued and where we looked for a first client.
+              </p>
+            </div>
+          </div>
+
+          <div class="v1-takeaway-item">
+            <div class="v1-takeaway-num">03 /</div>
+            <div class="v1-takeaway-content">
+              <span class="v1-takeaway-tag">Evidence · Application &amp; Credibility</span>
+              <h3 class="v1-takeaway-title">Understand What the Evidence Must Do</h3>
+              <p class="v1-takeaway-body">
+                The sponsor and industry users needed the same science for different purposes. Its format, scope, and credibility had to fit the decision it would support.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Vertical Colophon & Stewardship Rail -->
+        <aside class="v1-colophon-rail">
+          <div class="v1-rail-header">Project Stewardship &amp; Collaborators</div>
+
+          <div class="v1-rail-block">
+            <span class="v1-rail-label">Technical Lead &amp; Simulation</span>
+            <div class="v1-rail-name">Simon Rhode</div>
+            <div class="v1-rail-sub">Michigan Tech BME · Northwestern EDI · Sim4Life multiphysics modeling, MATLAB tensor scripts, bench saline validation, and Proxica regulatory translation</div>
+          </div>
+
+          <div class="v1-rail-block">
+            <span class="v1-rail-label">Project Lead</span>
+            <div class="v1-rail-name">Cate Roelant</div>
+            <div class="v1-rail-sub">Michigan Tech Biomedical Engineering · Team coordination, clinical requirements documentation, and sponsor coordination dossier</div>
+          </div>
+
+          <div class="v1-rail-block">
+            <span class="v1-rail-label">Statistical Verification</span>
+            <div class="v1-rail-name">Emily Dowd</div>
+            <div class="v1-rail-sub">Michigan Tech Biomedical Engineering · Statistical data modeling, clinical protocol validation, and experimental analysis</div>
+          </div>
+
+          <div class="v1-rail-block" style="border-top: 1px solid var(--border); padding-top: 12px;">
+            <span class="v1-rail-label">Capstone Sponsor &amp; Origin</span>
+            <div class="v1-rail-name">FDA OSEL × Michigan Tech BME</div>
+            <div class="v1-rail-sub" style="font-family: var(--font-mono); font-size: 12px; color: var(--ink);">
+              Office of Science &amp; Engineering Laboratories · 3rd Place Overall (All Senior Design Projects, MTU Expo) · Continued into Proxica via Northwestern Farley &amp; Segal
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Next Project Banner -->
+    <a href="case_study_dexcom.html" class="next-banner">
+      <div>
+        <div class="next-label">Next Flagship · Project 04</div>
+        <div class="next-title">Dexcom × Pokémon Pediatric Brand Strategy</div>
+        <div style="font-size: 13px; color: var(--ink-muted); margin-top: 4px;">Behavioral Innovation, Chronic Disease De-Stigmatization & Pediatric Form Factors</div>
+      </div>
+      <div class="next-arrow">→</div>
+    </a>
+
+  </main>
+
+  <!-- Footer -->
+    <!-- ============================================== -->
+  <!-- FOOTER ARCHITECTURAL LEDGER (STANDARDIZED)     -->
+  <!-- ============================================== -->
+  <footer id="contact" class="site-footer">
+    <div class="footer-unified-ledger">
+      <!-- Left: Identity & Location Anchor -->
+      <div class="footer-col-identity">
+        <span class="footer-name">Simon M. Rhode</span>
+        <span class="footer-sep">/</span>
+        <span class="footer-loc">Active in Chicago &amp; Evanston, IL</span>
+      </div>
+
+      <!-- Center: Direct Line & Outlets -->
+      <div class="footer-col-contact">
+        <a href="mailto:simonrhode2027@u.northwestern.edu" class="footer-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>simonrhode2027@u.northwestern.edu</span>
+        </a>
+        <span class="footer-dot">&middot;</span>
+        <a href="tel:6518953832" class="footer-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>(651) 895-3832</span>
+        </a>
+        <span class="footer-dot">&middot;</span>
+        <a href="https://www.linkedin.com/in/simon-rhode" target="_blank" rel="noopener" class="footer-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+
+      <!-- Right: Documents & Navigation -->
+      <div class="footer-col-actions">
+        <a href="assets/Simon_Rhode_Resume.pdf" target="_blank" class="footer-link" id="footer-resume-link">
+          <span>Resume (PDF)</span>
+          <span class="link-icon">&darr;</span>
+        </a>
+        <span class="footer-dot">&middot;</span>
+        <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="back-to-top">
+          <span>Back to Top</span>
+          <span>&uarr;</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Interactive Comparison Slider Logic
+    (function initComparisonSlider() {
+      const container = document.getElementById('hero-compare-container');
+      const topWrapper = document.getElementById('hero-compare-top');
+      const topImg = document.getElementById('hero-compare-top-img');
+      const line = document.getElementById('hero-compare-line');
+      if (!container || !topWrapper || !topImg || !line) return;
+
+      let isDragging = false;
+
+      function syncImageWidth() {
+        // Keep top image exactly matched to container's total width
+        const width = container.offsetWidth;
+        topImg.style.width = width + 'px';
+      }
+
+      window.addEventListener('resize', syncImageWidth);
+      syncImageWidth();
+
+      function updateSliderPosition(clientX) {
+        const rect = container.getBoundingClientRect();
+        let x = clientX - rect.left;
+        let pct = (x / rect.width) * 100;
+        if (pct < 3) pct = 3;
+        if (pct > 97) pct = 97;
+
+        topWrapper.style.width = pct + '%';
+        line.style.left = pct + '%';
+
+        // Clear quick button active states if manually dragging
+        document.querySelectorAll('.slider-quick-btn').forEach(btn => btn.classList.remove('active'));
+      }
+
+      window.setSliderPercent = function(pct) {
+        topWrapper.style.transition = 'width 0.25s ease';
+        line.style.transition = 'left 0.25s cubic-bezier(0.16, 1, 0.3, 1)';
+
+        topWrapper.style.width = pct + '%';
+        line.style.left = pct + '%';
+
+        const heroNav = document.getElementById('hero-quick-nav');
+        if (heroNav) {
+          heroNav.querySelectorAll('.slider-quick-btn').forEach(btn => btn.classList.remove('active'));
+          if (pct === 10 && heroNav.children[1]) heroNav.children[1].classList.add('active');
+          if (pct === 50 && document.getElementById('btn-split-50')) document.getElementById('btn-split-50').classList.add('active');
+          if (pct === 90 && heroNav.children[3]) heroNav.children[3].classList.add('active');
+        }
+
+        setTimeout(() => {
+          topWrapper.style.transition = 'none';
+          line.style.transition = 'none';
+        }, 260);
+      };
+
+      // FIG. 02 is locked into the single documentary potting hero photo (tax_epoxy_potting.png)
+
+      container.addEventListener('mousedown', function(e) {
+        isDragging = true;
+        topWrapper.style.transition = 'none';
+        line.style.transition = 'none';
+        updateSliderPosition(e.clientX);
+      });
+
+      window.addEventListener('mousemove', function(e) {
+        if (!isDragging) return;
+        updateSliderPosition(e.clientX);
+      });
+
+      window.addEventListener('mouseup', function() {
+        isDragging = false;
+      });
+
+      // Touch support for mobile / tablets
+      container.addEventListener('touchstart', function(e) {
+        isDragging = true;
+        topWrapper.style.transition = 'none';
+        line.style.transition = 'none';
+        if (e.touches && e.touches[0]) updateSliderPosition(e.touches[0].clientX);
+      }, { passive: true });
+
+      window.addEventListener('touchmove', function(e) {
+        if (!isDragging) return;
+        if (e.touches && e.touches[0]) updateSliderPosition(e.touches[0].clientX);
+      }, { passive: true });
+
+      // Switcher for FIG. 03B (Simulation View: Coronal vs Axial)
+      window.switchSimView = function(view, btnEl) {
+        const img = document.getElementById('sim-view-img');
+        const ref = document.getElementById('sim-view-ref');
+        if (!img) return;
+        document.querySelectorAll('#btn-sim-coronal, #btn-sim-axial').forEach(b => b.classList.remove('active'));
+        if (btnEl) btnEl.classList.add('active');
+        img.style.opacity = '0';
+        setTimeout(() => {
+          if (view === 'axial') {
+            img.src = 'assets/proxica/proxica_sim_axial.webp';
+            if (ref) ref.innerText = 'FIG. 03B : AXIAL SWEEP';
+          } else {
+            img.src = 'assets/proxica/proxica_sim_coronal.webp';
+            if (ref) ref.innerText = 'FIG. 03B : CORONAL SWEEP';
+          }
+          img.style.opacity = '1';
+          img.style.objectFit = 'contain';
+          img.style.objectPosition = 'center center';
+          img.style.transform = 'translate(13px, 5px)';
+        }, 100);
+      };
+
+      // Ensure locked positions across all window resize events
+      function lockPhotoPositions() {
+        const simImg = document.getElementById('sim-view-img');
+        if (simImg) {
+          simImg.style.objectFit = 'contain';
+          simImg.style.objectPosition = 'center center';
+          simImg.style.transform = 'translate(13px, 5px)';
+        }
+        const beakerImg = document.getElementById('beaker-img');
+        if (beakerImg) {
+          beakerImg.style.objectFit = 'cover';
+          beakerImg.style.objectPosition = '45.6% 63.6%';
+          beakerImg.style.transform = 'scale(1.00)';
+        }
+      }
+
+      window.addEventListener('resize', lockPhotoPositions, { passive: true });
+      window.addEventListener('orientationchange', lockPhotoPositions, { passive: true });
+      lockPhotoPositions();
+
+      // Clear any temporary position overrides in localStorage
+      try {
+        ['proxica_sim_pos_v2', 'proxica_sim_pos_v3', 'proxica_sim_pos_v4', 'proxica_sim_pos_v5'].forEach(k => localStorage.removeItem(k));
+      } catch (e) {}
+    })();
+  </script>
+
+  <script>
+    </script>
+
+</body>
+</html>

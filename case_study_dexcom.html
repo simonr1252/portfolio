@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dexcom × Pokémon Pediatric Brand Strategy | Simon M. Rhode</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --canvas: #f2eee9;
+      --card: #f8f5ef;
+      --card-accent: #fcfbf9;
+      --border: #ded6ca;
+      --border-strong: #cfc5b5;
+      --ink: #1c1917;         /* Deep espresso */
+      --ink-muted: #57534e;   /* Charcoal body */
+      --ink-faint: #78716c;   /* Metadata */
+      --accent: #059669;      /* Vital Forest Emerald */
+      --accent-hover: #047857;
+      --accent-subtle: #ecfdf5;
+      --accent-glow: rgba(5, 150, 105, 0.12);
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    body {
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* Top Accent Line */
+    .top-accent-line {
+      height: 3px;
+      background: var(--accent);
+      width: 100%;
+    }
+
+    /* Masthead Navigation */
+    .masthead-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(248, 245, 239, 0.94);
+      border-bottom: 1.5px solid var(--border-strong);
+    }
+    .masthead {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+    .brand-slash {
+      color: var(--accent);
+      font-weight: 400;
+      font-size: 14px;
+    }
+    .brand-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-faint);
+      letter-spacing: 0.02em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-item {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 2px;
+      transition: color 0.15s ease;
+    }
+    .nav-item:hover { color: var(--ink); }
+    .nav-item.active { color: var(--ink); font-weight: 700; }
+    .nav-item.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 1px;
+    }
+    .resume-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--ink);
+      border: 1px solid var(--ink);
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .resume-pill:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Layout Container */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+    }
+
+    /* Section 1: Hero & Header */
+    .hero-section {
+      margin-bottom: 48px;
+    }
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .domain-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-subtle);
+      border: 1px solid rgba(5, 150, 105, 0.25);
+      padding: 4px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .setting-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-faint);
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 44px;
+      line-height: 1.15;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .hero-subhead {
+      font-size: 20px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+      max-width: 880px;
+      margin-bottom: 24px;
+    }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+      padding: 16px 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 24px;
+    }
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .meta-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-faint);
+    }
+    .meta-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .meta-val a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 3px;
+      transition: color 0.15s ease;
+    }
+    .meta-val a:hover {
+      color: var(--accent);
+    }
+
+    /* Monospace Metric Badges Strip */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-bottom: 56px;
+    }
+    .metric-card {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      padding: 18px 20px;
+      border-radius: 4px;
+    }
+    .metric-card.stat-split {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .metric-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .stat-value {
+      font-family: var(--font-serif);
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .stat-unit {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+    }
+    .stat-desc {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+    .delta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .delta-card {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .delta-card.highlight {
+      background: var(--accent-subtle);
+      border-color: var(--accent);
+      border-width: 1.5px;
+    }
+    .delta-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-faint);
+    }
+    .delta-card.highlight .delta-label {
+      color: var(--accent);
+    }
+    .delta-val {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .delta-unit {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .delta-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+    .delta-takeaway {
+      margin-top: 16px;
+      padding: 14px 18px;
+      background: var(--bg);
+      border-left: 3px solid var(--accent);
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      border-radius: 0 4px 4px 0;
+    }
+    .delta-takeaway strong {
+      color: var(--ink);
+    }
+
+    /* Visual Artifact Containers & Assets */
+    .artifact-wrapper {
+      margin-bottom: 56px;
+    }
+    .artifact-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+    .artifact-title {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .artifact-title::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 1px;
+    }
+    .artifact-ref {
+      display: none !important;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-faint);
+    }
+    .slider-quick-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .slider-quick-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .slider-quick-btn:hover {
+      color: var(--ink);
+      border-color: var(--ink-muted);
+    }
+    .slider-quick-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+      font-weight: 600;
+    }
+
+    .visual-slot {
+      background: #e9e4dc;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px 6px 0 0;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .visual-slot.macro {
+      min-height: 440px;
+      background: #1c1917;
+      padding: 0;
+    }
+    .visual-slot.split {
+      min-height: 380px;
+      background: #fdfbf7;
+      padding: 16px;
+    }
+    .visual-slot.gallery {
+      aspect-ratio: 358 / 260;
+      height: auto;
+      background-color: #008542;
+      background-image: url('assets/dexcom/dexcom_suite_card_bg.png');
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: cover;
+      border: 1px solid rgba(0, 133, 66, 0.45);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.18);
+    }
+
+    .visual-slot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+    .visual-slot.macro img {
+      width: 100%;
+      height: auto;
+      max-height: none;
+      display: block;
+    }
+    .visual-slot.split img {
+      max-height: 360px;
+      border-radius: 4px;
+    }
+    .visual-slot.gallery img {
+      height: 68%;
+      max-height: 68%;
+      max-width: 82%;
+      width: auto;
+      object-fit: contain;
+      margin: 0 auto;
+      filter: drop-shadow(0 12px 24px rgba(0,0,0,0.32));
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
+    }
+    .visual-slot.gallery:hover img {
+      transform: translateY(-8px) scale(1.08);
+      filter: drop-shadow(0 20px 32px rgba(0,0,0,0.42));
+    }
+
+    /* 3-Line Technical Caption Standard */
+    .caption-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: none;
+      padding: 14px 18px;
+      border-radius: 0 0 6px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .caption-row {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      align-items: baseline;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .caption-tag {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+    }
+    .caption-text {
+      color: var(--ink-muted);
+    }
+
+    /* Section 3: Split Layout */
+    .split-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: stretch;
+      margin-bottom: 56px;
+    }
+    .split-visual-col {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .split-visual-col .artifact-header {
+      margin-bottom: 10px;
+    }
+    .split-visual-col .visual-slot {
+      border-radius: 6px 6px 0 0;
+      border: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      display: block;
+      line-height: 0;
+      margin: 0;
+      padding: 0;
+    }
+    .split-visual-col .visual-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      margin: 0;
+      padding: 0;
+    }
+    .split-visual-col .caption-box {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 0 0 6px 6px;
+      padding: 16px 20px;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: none;
+      margin-top: 0;
+    }
+    .split-text-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+    .bullet-card-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-grow: 1;
+      justify-content: space-between;
+      margin-top: 12px;
+    }
+    .bullet-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 4px;
+      transition: border-left-color 0.15s ease, background 0.15s ease;
+    }
+    .bullet-card:hover {
+      background: #ffffff;
+    }
+    .bullet-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .bullet-card-body {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* Section 4: Multi-Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 20px;
+      margin-bottom: 56px;
+    }
+    .gallery-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .gallery-item .visual-slot {
+      border-radius: 6px 6px 0 0;
+    }
+    .gallery-item .caption-box {
+      border-radius: 0 0 6px 6px;
+      padding: 12px 14px;
+    }
+
+    /* Section 5: The Quantitative Intervention */
+    .intervention-section {
+      background: var(--card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 32px 32px 36px;
+      margin-bottom: 64px;
+    }
+    .intervention-header {
+      margin-bottom: 24px;
+    }
+    .intervention-text-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .intervention-column h4 {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .intervention-column p {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* ======================================================== */
+    /* SECTION 06: EDITORIAL SPLIT (LOCKED LAYOUT)              */
+    /* ======================================================== */
+    .v1-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 48px;
+      align-items: start;
+      margin-bottom: 56px;
+    }
+    .v1-takeaways-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .v1-takeaway-item {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .v1-takeaway-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .v1-takeaway-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .v1-takeaway-content {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .v1-takeaway-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+    .v1-takeaway-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .v1-takeaway-body {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+    .v1-colophon-rail {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .v1-rail-header {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .v1-rail-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .v1-rail-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-faint);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .v1-rail-name {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .v1-rail-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .meta-jump-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.15s;
+    }
+    .meta-jump-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Next Project Banner */
+    .next-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 32px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .next-banner:hover {
+      border-color: #c2410c;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    }
+    .next-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #c2410c;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    .next-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .next-arrow {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      color: #c2410c;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 24px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-faint);
+      background: var(--card);
+    }
+
+    @media (max-width: 860px) {
+      .hero-title { font-size: 32px; }
+      .metrics-strip { grid-template-columns: 1fr; }
+      .split-layout { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .v1-split-grid { grid-template-columns: 1fr; }
+      .intervention-text-block { grid-template-columns: 1fr; }
+      
+    }
+
+    /* View Mode Toggles & MacBook Legibility Scale */
+    . { display: block; }
+    . { display: flex; }
+    .baseline-block { display: none !important; }
+    .baseline-flex { display: none !important; }
+
+    body.view-decluttered .baseline-block,
+    body.view-decluttered .baseline-flex {
+      display: none !important;
+    }
+    body.view-decluttered . {
+      display: block !important;
+    }
+    body.view-decluttered . {
+      display: flex !important;
+    }
+    body.view-decluttered .artifact-ref {
+      display: none !important;
+      display: none !important;
+    }
+
+    /* High-DPI / MacBook Screen Legibility Upgrades (Decluttered Mode) */
+    body.view-decluttered .hero-title {
+      font-size: 46px;
+      line-height: 1.15;
+    }
+    body.view-decluttered .hero-subhead {
+      font-size: 20px !important;
+      line-height: 1.6 !important;
+      color: var(--ink-muted);
+    }
+    body.view-decluttered .section-heading {
+      font-size: 28px !important;
+      line-height: 1.25 !important;
+    }
+    body.view-decluttered .section-eyebrow {
+      font-size: 12px !important;
+      letter-spacing: 0.08em !important;
+    }
+    body.view-decluttered p {
+      font-size: 15.5px !important;
+      line-height: 1.65 !important;
+    }
+    body.view-decluttered .caption-box {
+      font-size: 13.5px !important;
+      line-height: 1.55 !important;
+    }
+    body.view-decluttered .caption-text {
+      font-size: 13.5px !important;
+      line-height: 1.55 !important;
+    }
+    body.view-decluttered .bullet-card-title {
+      font-size: 15.5px !important;
+      margin-bottom: 6px;
+    }
+    body.view-decluttered .bullet-card-body {
+      font-size: 14.5px !important;
+      line-height: 1.6 !important;
+    }
+    body.view-decluttered .intervention-card h4 {
+      font-size: 17px !important;
+      margin-bottom: 8px;
+    }
+    body.view-decluttered .intervention-card p {
+      font-size: 14.5px !important;
+      line-height: 1.6 !important;
+    }
+    body.view-decluttered .v1-takeaway-title {
+      font-size: 18px !important;
+    }
+    body.view-decluttered .v1-takeaway-body {
+      font-size: 14.5px !important;
+      line-height: 1.6 !important;
+    }
+    body.view-decluttered .v1-takeaway-tag {
+      font-size: 12px !important;
+    }
+    body.view-decluttered .v1-rail-label {
+      font-size: 12px !important;
+    }
+    body.view-decluttered .v1-rail-name {
+      font-size: 16px !important;
+    }
+    body.view-decluttered .v1-rail-sub {
+      font-size: 13.5px !important;
+      line-height: 1.5 !important;
+    }
+  
+    /* Dexcom Hero Calibration Toolbar */
+    #dexcom-calib-panel {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-top: none;
+      padding: 18px 22px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      margin-bottom: 8px;
+    }
+    .calib-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .calib-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .calib-presets {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .calib-preset-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .calib-preset-btn:hover {
+      background: var(--accent-subtle);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .calib-preset-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+    .calib-toggle-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .calib-toggle-btn:hover {
+      background: #ffffff;
+      color: var(--ink);
+    }
+    .calib-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px 24px;
+      margin-bottom: 16px;
+    }
+    .calib-control-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .calib-control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .calib-val-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      background: rgba(0, 0, 0, 0.05);
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+    .calib-slider-input {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--border-strong);
+      outline: none;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .calib-slider-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(194, 65, 12, 0.35);
+      border: 2px solid #ffffff;
+      transition: transform 0.1s ease;
+    }
+    .calib-slider-input::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+    .calib-slider-input::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(194, 65, 12, 0.35);
+      border: 2px solid #ffffff;
+    }
+    .calib-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .calib-css-output {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: #18181b;
+      color: #34d399;
+      padding: 8px 12px;
+      border-radius: 4px;
+      flex: 1;
+      min-width: 280px;
+      white-space: nowrap;
+      overflow-x: auto;
+      border: 1px solid #27272a;
+    }
+    .calib-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .calib-act-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .calib-btn-copy {
+      background: var(--ink);
+      color: #ffffff;
+      border: 1px solid var(--ink);
+    }
+    .calib-btn-copy:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .calib-btn-copy.copied {
+      background: #059669;
+      border-color: #059669;
+    }
+    .calib-btn-reset {
+      background: transparent;
+      color: var(--ink-muted);
+      border: 1px solid var(--border-strong);
+    }
+    .calib-btn-reset:hover {
+      background: #ffffff;
+      color: var(--ink);
+    }
+    @media (max-width: 860px) {
+      .calib-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+  
+
+    /* ======================================================== */
+    /* STANDARDIZED CANONICAL FOOTER (HOMEPAGE LEDGER)          */
+    /* ======================================================== */
+    .site-footer {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 48px 24px 64px 24px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink-faint);
+      width: 100%;
+      box-sizing: border-box;
+      position: relative;
+      z-index: 2;
+    }
+    .footer-unified-ledger {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-col-identity {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-name {
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12.5px;
+      letter-spacing: -0.01em;
+    }
+    .footer-sep {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .footer-loc {
+      color: var(--ink-muted);
+      font-size: 12px;
+    }
+    .footer-col-contact,
+    .footer-col-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .footer-link {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.15s ease;
+    }
+    .footer-link:hover {
+      color: var(--accent);
+    }
+    .footer-link .link-icon {
+      color: var(--accent);
+      font-size: 12px;
+    }
+    .footer-dot {
+      color: var(--border-strong);
+      font-size: 12px;
+      user-select: none;
+    }
+    .back-to-top {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: opacity 0.15s ease;
+    }
+    .back-to-top:hover {
+      opacity: 0.75;
+    }
+    @media (max-width: 860px) {
+      .footer-unified-ledger {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+    }
+      /* Masthead Breadcrumb Switcher */
+    .masthead-breadcrumb-switcher {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(28, 25, 23, 0.04);
+      padding: 3px 4px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      margin-left: 2px;
+    }
+    .masthead-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .masthead-pill:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.6);
+    }
+    .masthead-pill.active {
+      background: #ffffff;
+      color: var(--accent);
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    @media (max-width: 860px) {
+      .masthead-pill:not(.active) {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Accent Line -->
+  <div class="top-accent-line"></div>
+
+  <!-- Masthead Navigation -->
+  <header class="masthead-wrapper">
+    <div class="masthead">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <a href="home_preview.html" class="brand-group">
+          <span class="brand-name">Simon M. Rhode</span>
+          <span class="brand-slash">/</span>
+        </a>
+        <nav class="masthead-breadcrumb-switcher" aria-label="Flagship Project Switcher">
+          <a href="case_study_gi_needfinding.html" class="masthead-pill" title="01: Northwestern Medicine GI">01 GI</a>
+          <a href="case_study_under_armour.html" class="masthead-pill" title="02: Under Armour Day 1 Club">02 Under Armour</a>
+          <a href="case_study_proxica.html" class="masthead-pill" title="03: Proxica">03 Proxica</a>
+          <a href="case_study_dexcom.html" class="masthead-pill active" title="04: Dexcom">04 Dexcom</a>
+        </nav>
+      </div>
+      <nav class="nav-links">
+        <a href="home_preview.html" class="nav-item">Work</a>
+        <a href="about_preview.html" class="nav-item">About</a>
+        <a href="contact_preview.html" class="nav-item">Contact</a>
+        <a href="assets/Simon_Rhode_Resume.pdf" class="resume-pill" target="_blank">Resume (PDF) ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  
+
+  <main class="container">
+
+    <!-- Section 1: Hero & Audited Metrics Bar -->
+    <section class="hero-section">
+      
+
+      <div >
+        <div style="margin-bottom: 14px;">
+          <span style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase;">04 / Pediatric Brand Strategy</span>
+          <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint); margin-left: 8px;">· Northwestern University</span>
+        </div>
+        <h1 class="hero-title">Dexcom × Pokémon Pediatric Brand Strategy</h1>
+        <p class="hero-subhead">Turning pediatric device abandonment into long-term brand loyalty: using cohesive brand identity and empathetic hardware design to drive both patient confidence and business retention.</p>
+
+        <!-- Open Hairline Metadata Shelf (Zero Box Cages) -->
+        <div style="display: flex; flex-wrap: wrap; gap: 40px; padding: 20px 0; border-top: 1px solid var(--border-strong); border-bottom: 1px solid var(--border); margin-top: 24px; margin-bottom: 36px;">
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); margin-bottom: 4px;">My Role</div>
+            <div style="font-size: 15px; font-weight: 600; color: var(--ink);">Brand Strategist &amp; Biomedical Design Lead</div>
+          </div>
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); margin-bottom: 4px;">Strategic Focus</div>
+            <div style="font-size: 15px; font-weight: 600; color: var(--ink);">Brand Identity · Customer Retention · Pediatric Form Factors</div>
+          </div>
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); margin-bottom: 4px;">Advising</div>
+            <div style="font-size: 15px; font-weight: 600; color: var(--ink);"><a href="#credits" class="meta-jump-link">Co-Creator &amp; Faculty Advisory ↓</a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audited Metric Badges Strip -->
+      <div class="metrics-strip">
+        <div class="metric-card stat-split">
+          <div class="metric-header">
+            <span class="stat-value">30%</span>
+            <span class="stat-unit">Concealment Rate</span>
+          </div>
+          <div class="stat-desc">Young patients hiding or ditching diabetes hardware due to playground stigma (PMC).</div>
+        </div>
+        <div class="metric-card stat-split">
+          <div class="metric-header">
+            <span class="stat-value">68%</span>
+            <span class="stat-unit">Support Lift</span>
+          </div>
+          <div class="stat-desc">Higher perceived support when health hardware connects to familiar characters (JMIR).</div>
+        </div>
+        <div class="metric-card stat-split">
+          <div class="metric-header">
+            <span class="stat-value">3-Part</span>
+            <span class="stat-unit">Product Ecosystem</span>
+          </div>
+          <div class="stat-desc">Cohesive hardware line uniting Dexcom's "Warrior" brand with Pokémon's health roadmap.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: The Macro Visual Anchor -->
+    <!-- Section 2: The Macro Visual Anchor -->
+    <section class="artifact-wrapper">
+      
+
+      <div  style="margin-bottom: 20px;">
+        <span class="section-eyebrow">01 / Pediatric Empowerment</span>
+        <h2 class="section-heading" style="margin-top: 4px; margin-bottom: 8px;">The Pediatric Empowerment Suite in Action</h2>
+        <p style="font-size: 15.5px; color: var(--ink-muted); max-width: 820px; line-height: 1.6;">Clinically approved triceps CGM placement transforming medical hardware into playground dignity and shared curiosity.</p>
+      </div>
+
+      <!-- Hero Visual Slot with Adjustable Calibration Frame -->
+      <div class="visual-slot macro" id="dexcom-hero-slot" style="background: #ffffff; padding: 0; overflow: hidden; border-radius: 6px 6px 0 0; position: relative; height: 540px; display: flex; align-items: center; justify-content: center;">
+        <img id="dexcom-hero-final-img" src="assets/dexcom/dexcom_hero_playground.png" alt="Young boy proudly showing Pokéball CGM sensor in natural playground field setting" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transform: scale(1.0) translate(0px, 0px); transform-origin: 50% 50%; display: block; margin: 0 auto; will-change: transform, object-position;">
+      </div>
+
+      <!-- Full Adjustable Positioning Calibration Controls -->
+      <div id="dexcom-calib-panel" aria-label="Hero Image Framing Controls">
+        <div class="calib-header">
+          <div class="calib-title">
+            <span>⚙ Hero Framing &amp; Positioning Controls</span>
+          </div>
+          <div class="calib-presets">
+            <span style="color: var(--ink-faint); font-size: 12px; margin-right: 2px;">Presets:</span>
+            <button type="button" class="calib-preset-btn active" onclick="applyCalibPreset('default', this)">Default Center</button>
+            <button type="button" class="calib-preset-btn" onclick="applyCalibPreset('sensor_focus', this)">Focus on Sensor</button>
+            <button type="button" class="calib-preset-btn" onclick="applyCalibPreset('cinematic', this)">Cinematic Wide</button>
+            <button type="button" class="calib-preset-btn" onclick="applyCalibPreset('tight_crop', this)">Close-Up Portrait</button>
+            <button type="button" class="calib-toggle-btn" id="btn-toggle-calib-body" onclick="toggleCalibBody()">Hide Controls ▲</button>
+          </div>
+        </div>
+
+        <div id="calib-body">
+          <div class="calib-grid">
+            <!-- 1. Height -->
+            <div class="calib-control-item">
+              <div class="calib-control-label">
+                <span>Frame Height</span>
+                <span class="calib-val-badge" id="val-height">540px</span>
+              </div>
+              <input type="range" class="calib-slider-input" id="slider-height" min="360" max="760" step="5" value="540" oninput="updateCalib()">
+            </div>
+
+            <!-- 2. Position X -->
+            <div class="calib-control-item">
+              <div class="calib-control-label">
+                <span>Horizontal Pan (X)</span>
+                <span class="calib-val-badge" id="val-pos-x">50%</span>
+              </div>
+              <input type="range" class="calib-slider-input" id="slider-pos-x" min="0" max="100" step="0.5" value="50" oninput="updateCalib()">
+            </div>
+
+            <!-- 3. Position Y -->
+            <div class="calib-control-item">
+              <div class="calib-control-label">
+                <span>Vertical Pan (Y)</span>
+                <span class="calib-val-badge" id="val-pos-y">50%</span>
+              </div>
+              <input type="range" class="calib-slider-input" id="slider-pos-y" min="0" max="100" step="0.5" value="50" oninput="updateCalib()">
+            </div>
+
+            <!-- 4. Zoom / Scale -->
+            <div class="calib-control-item">
+              <div class="calib-control-label">
+                <span>Zoom Scale</span>
+                <span class="calib-val-badge" id="val-scale">1.00x</span>
+              </div>
+              <input type="range" class="calib-slider-input" id="slider-scale" min="1.0" max="2.5" step="0.01" value="1.0" oninput="updateCalib()">
+            </div>
+
+            <!-- 5. Fine Shift X -->
+            <div class="calib-control-item">
+              <div class="calib-control-label">
+                <span>Fine Shift X (Offset)</span>
+                <span class="calib-val-badge" id="val-offset-x">0px</span>
+              </div>
+              <input type="range" class="calib-slider-input" id="slider-offset-x" min="-200" max="200" step="1" value="0" oninput="updateCalib()">
+            </div>
+
+            <!-- 6. Fine Shift Y -->
+            <div class="calib-control-item">
+              <div class="calib-control-label">
+                <span>Fine Shift Y (Offset)</span>
+                <span class="calib-val-badge" id="val-offset-y">0px</span>
+              </div>
+              <input type="range" class="calib-slider-input" id="slider-offset-y" min="-200" max="200" step="1" value="0" oninput="updateCalib()">
+            </div>
+          </div>
+
+          <div class="calib-footer">
+            <div class="calib-css-output" id="calib-css-code">
+              #dexcom-hero-slot { height: 540px; } #dexcom-hero-final-img { object-position: 50% 50%; transform: scale(1.00) translate(0px, 0px); }
+            </div>
+            <div class="calib-actions">
+              <button type="button" class="calib-act-btn calib-btn-reset" onclick="resetCalib()">Reset</button>
+              <button type="button" class="calib-act-btn calib-btn-copy" id="btn-copy-css" onclick="copyCalibCSS()">Copy CSS</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+
+      <div class="caption-box " style="padding: 10px 14px;">
+        <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint);">Replacing clinical alienation with peer curiosity and belonging to solve pediatric device concealment and abandonment.</span>
+      </div>
+    </section>
+
+    <!-- Section 3: The Systemic Bottleneck (Split Screen) -->
+    <section class="split-layout">
+      <div class="split-visual-col">
+        
+
+        <div class="artifact-header ">
+          <div class="artifact-title">The Concealment Trap in the Classroom</div>
+        </div>
+
+        <div class="visual-slot split" style="padding: 0; overflow: hidden; background: #ffffff;">
+          <img src="assets/dexcom/dexcom_classroom_concealment.png" alt="Young boy in classroom self-consciously pulling his sleeve over a clinical white CGM sensor" style="width: 100%; height: auto; display: block;">
+        </div>
+
+        
+
+        <div class="caption-box " style="padding: 10px 14px;">
+          <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint);">Over 30% of pediatric patients conceal clinical sensors under clothing to avoid classroom peer friction.</span>
+        </div>
+      </div>
+
+      <div class="split-text-col">
+        
+
+        <div >
+          <span class="section-eyebrow">02 / Behavioral Friction</span>
+          <h2 class="section-heading" style="margin-top: 4px; margin-bottom: 12px;">Why Pediatric Adherence Collapses on the Playground</h2>
+          <p style="font-size: 15.5px; color: var(--ink-muted); line-height: 1.6; margin-bottom: 0;">Social optics dictate wear adherence: when medical hardware signals illness, young patients resist daily use.</p>
+        </div>
+        
+        <div class="bullet-card-group">
+          <div class="bullet-card">
+            <div class="bullet-card-title">1. Classroom Friction &amp; Unfiltered Reactions</div>
+            <div class="bullet-card-body">
+              Young kids react bluntly to unfamiliar routines. A device beeping during silent reading and a classmate getting private snacks sparks peer jealousy, confusion, and playground isolation.
+            </div>
+          </div>
+
+          <div class="bullet-card">
+            <div class="bullet-card-title">2. The Concealment Trap</div>
+            <div class="bullet-card-body">
+              Over 30% of pediatric patients try to hide their medical hardware under long sleeves or resist wearing it, leading to device abandonment and dangerous glucose swings.
+            </div>
+          </div>
+
+          <div class="bullet-card">
+            <div class="bullet-card-title">3. The Engineering Blind Spot</div>
+            <div class="bullet-card-body">
+              Engineers optimize sensor accuracy and mechanical specs while ignoring social optics. For a seven-year-old, willingness to wear a device is driven by playground dignity, not lab performance.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Multi-Gallery -->
+    <section class="artifact-wrapper">
+      
+
+      <div  style="margin-bottom: 20px;">
+        <span class="section-eyebrow">03 / Modular Accessory Suite</span>
+        <h2 class="section-heading" style="margin-top: 4px; margin-bottom: 8px;">The Physical Hardware Prototyping Suite</h2>
+        <p style="font-size: 15.5px; color: var(--ink-muted); max-width: 820px; line-height: 1.6;">Cosmetic shells, hydrocolloid patches, and protective cases providing personal identity without touching medical internals.</p>
+      </div>
+
+      <div class="gallery-grid" id="product-suite-grid">
+        <!-- Gallery 1 -->
+        <div class="gallery-item">
+          <div class="visual-slot gallery" id="gallery-slot-1">
+            <img src="assets/dexcom/dexcom_pokeball_cgm_sensor.png" alt="Pokéball CGM Biosensor livery">
+          </div>
+          
+          <div class="caption-box " style="padding: 10px 14px;">
+            <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint);">Dual-color snap-on cosmetic shell fitting standard sensor geometry without modifying internal medical electronics.</span>
+          </div>
+        </div>
+
+        <!-- Gallery 2 -->
+        <div class="gallery-item">
+          <div class="visual-slot gallery" id="gallery-slot-2">
+            <img src="assets/dexcom/dexcom_trading_card_patch.png" alt="Trading Card Adhesive Over-Patch">
+          </div>
+          
+          <div class="caption-box " style="padding: 10px 14px;">
+            <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint);">Hypoallergenic hydrocolloid over-patches turning routine 10-day adhesive tape swaps into playful self-expression.</span>
+          </div>
+        </div>
+
+        <!-- Gallery 3 -->
+        <div class="gallery-item">
+          <div class="visual-slot gallery" id="gallery-slot-3">
+            <img src="assets/dexcom/dexcom_pokedex_pump_case.png" alt="Pokédex Insulin Pump Case Enclosure">
+          </div>
+          
+          <div class="caption-box " style="padding: 10px 14px;">
+            <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint);">Durable protective clamshell housing standard pump bodies, turning clinical hardware into an empowering badge.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Design review and strategic restraint -->
+    <section class="intervention-section" id="dexcom-design-review">
+      
+
+      <div class="intervention-header " style="margin-bottom: 24px;">
+        <span class="section-eyebrow">04 / Strategic Restraint</span>
+        <h2 class="section-heading" style="margin-top:4px">The Gamification Trap</h2>
+        <p style="font-size:15.5px;color:var(--ink-muted);max-width:820px;line-height:1.6;margin-top:6px">Rejecting in-app virtual pets to protect pediatric patients from metabolic guilt and avoid FDA regulatory re-clearance.</p>
+      </div>
+<style id="dexcom-visual-review-style">
+#dexcom-visual-review{scroll-margin-top:85px;background:var(--card);border-top:1px solid var(--border-strong);border-bottom:1px solid var(--border-strong);margin-bottom:24px}
+#dexcom-visual-review .dv-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;border-bottom:1px solid var(--border)}
+#dexcom-visual-review button{background:transparent;color:var(--ink);border:1px solid var(--border-strong);border-radius:4px;padding:8px 12px;font:500 12px var(--font-sans);cursor:pointer}
+#dexcom-visual-review button:hover{background:var(--accent-subtle)}
+#dexcom-visual-review .dv-controls{display:flex;gap:8px;flex-wrap:wrap}
+#dexcom-visual-review .dv-panel{padding:32px 38px;min-height:590px}
+#dexcom-visual-review [hidden]{display:none!important}
+#dexcom-visual-review .dv-label{font:600 10px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+#dexcom-visual-review h3{font:500 30px/1.12 var(--font-serif);letter-spacing:-.02em;margin:0 0 14px}
+#dexcom-visual-review h4{font:600 20px/1.15 var(--font-serif);margin:10px 0}
+#dexcom-visual-review p{font:400 13px/1.65 var(--font-sans);color:var(--ink-muted);margin:0}
+#dexcom-visual-review .dv-two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+#dexcom-visual-review .dv-three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin-top:32px}
+#dexcom-visual-review .dv-three h3{font-size:25px}
+#dexcom-visual-review .dv-product{display:block;width:100%;height:280px;object-fit:contain;margin:20px auto 0;mix-blend-mode:multiply}
+#dexcom-visual-review .dv-phone{width:220px;max-width:100%;margin:24px auto 0;padding:18px 16px;background:#fcfbf9;border:2px solid #aaa294;border-radius:22px;text-align:center;box-shadow:0 8px 15px #40382d0a}
+#dexcom-visual-review .dv-speaker{height:4px;width:40px;background:var(--border-strong);border-radius:3px;margin:0 auto 20px}
+#dexcom-visual-review .dv-phone .dv-label{font-size: 12px}
+#dexcom-visual-review .dv-character{width:52px;height:52px;line-height:48px;font-size:35px;background:#f2ded8;color:#9a5b52;border-radius:50%;margin:auto}
+#dexcom-visual-review .dv-phone p{font-size: 12px}
+#dexcom-visual-review .dv-app-row{font:400 10px/1.5 var(--font-sans);padding:10px 0;border-top:1px solid var(--border);margin-top:12px}
+#dexcom-visual-review .dv-risk{color:#9b4f39;border-color:#c99a88}
+#dexcom-visual-review small{display:block;font:400 8px/1.5 var(--font-sans);color:var(--ink-faint);margin-top:12px}
+#dexcom-visual-review .dv-bottom{border-top:1px solid var(--border);padding-top:18px;margin-top:24px;font:500 19px/1.4 var(--font-serif)}
+#dexcom-visual-review .dv-question{font:500 24px/1.3 var(--font-serif);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:36px 0;margin-top:45px}
+#dexcom-visual-review .dv-row{padding:20px 0;border-top:1px solid var(--border)}
+#dexcom-visual-review b{font-weight:600}
+#dexcom-visual-review .dv-row b{display:block;font:600 20px var(--font-serif);margin-bottom:7px}
+#dexcom-visual-review .dv-choice{display:flex;align-items:center;gap:16px;border-top:1px solid var(--border);padding-top:16px}
+#dexcom-visual-review .dv-choice img{width:120px;height:130px;margin:0}
+#dexcom-visual-review .dv-choice b{font:600 18px var(--font-serif)}
+#dexcom-visual-review .dv-choice p{font-size: 12px;margin-top:8px}
+#dexcom-visual-review .dv-boundary{display:grid;grid-template-columns:1fr 200px 1fr;gap:24px;align-items:center}
+#dexcom-visual-review .dv-center{text-align:center;font:500 18px/1.4 var(--font-serif)}
+#dexcom-visual-review .dv-center span{font:500 10px var(--font-mono);color:var(--ink-faint)}
+#dexcom-visual-review .dv-line{height:35px;width:1px;background:var(--border-strong);margin:14px auto}
+#dexcom-visual-review .dv-foot{margin-top:28px;border-top:1px solid var(--border);padding-top:18px}
+#dexcom-visual-review .dv-filter{margin-top:30px;padding:22px 0;border-top:1px solid var(--border)}
+#dexcom-visual-review .dv-filter span{font:500 18px var(--font-serif)}
+#dexcom-visual-review .dv-filter b{display:block;border-bottom:1px solid var(--border);padding:14px 0;font:400 13px var(--font-sans);color:#915540}
+#dexcom-visual-review .dv-stop{font:600 10px var(--font-mono);text-transform:uppercase;margin-top:20px;color:var(--ink-faint)}
+@media(max-width:700px){#dexcom-visual-review .dv-panel{padding:24px 20px}#dexcom-visual-review .dv-two,#dexcom-visual-review .dv-three,#dexcom-visual-review .dv-boundary{grid-template-columns:1fr;gap:24px}#dexcom-visual-review .dv-toolbar{align-items:flex-start;flex-direction:column}#dexcom-visual-review .dv-product{height:220px}}
+
+#dexcom-visual-review .dv-pokecenter{width:246px;padding:16px 12px 13px;background:#fffdf8;border-color:#c1b6a8;overflow:hidden}
+#dexcom-visual-review .dv-app-brand{font:700 10px var(--font-mono);letter-spacing:.05em;color:#946071;line-height:1.5}
+#dexcom-visual-review .dv-app-brand span{color:#c57486}
+#dexcom-visual-review .dv-app-brand em{display:block;font:400 8px var(--font-sans);font-style:normal;letter-spacing:0;color:var(--ink-faint)}
+#dexcom-visual-review .dv-joy-scene{background:#f7e5e3;margin:12px -12px 14px;line-height:0}
+#dexcom-visual-review .dv-joy-scene svg{width:100%;height:140px;display:block}
+#dexcom-visual-review .dv-pokecenter h4{font-size:21px;margin:0 0 7px}
+#dexcom-visual-review .dv-greeting{font-size: 12px;line-height:1.5}
+#dexcom-visual-review .dv-team{border-top:1px solid #ddc7bc;border-bottom:1px solid #ddc7bc;margin-top:14px;padding:12px 0;text-align:left}
+#dexcom-visual-review .dv-team-head{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#dexcom-visual-review .dv-team-head b{font:600 10px var(--font-sans)}
+#dexcom-visual-review .dv-team-head span{font:500 7px var(--font-mono);color:#9a6553}
+#dexcom-visual-review .dv-team-body{display:flex;gap:10px;align-items:center;margin-top:12px}
+#dexcom-visual-review .dv-team-body svg{width:49px;flex-shrink:0}
+#dexcom-visual-review .dv-team-body b{font:500 9px var(--font-sans)}
+#dexcom-visual-review .dv-team-body p{font:400 8px/1.5 var(--font-sans)}
+#dexcom-visual-review .dv-recovery-track{height:5px;background:#ece3d6;margin:7px 0;border-radius:2px}
+#dexcom-visual-review .dv-recovery-track span{display:block;width:57%;height:100%;background:#98ad92;border-radius:2px}
+#dexcom-visual-review .dv-reminder{display:flex;text-align:left;gap:9px;margin:12px 0 0;align-items:center}
+#dexcom-visual-review .dv-reminder>span{font-size:23px;color:#9a8b79}
+#dexcom-visual-review .dv-reminder b{font:500 9px var(--font-sans)}
+#dexcom-visual-review .dv-reminder p{font-size: 12px}
+#dexcom-visual-review .dv-pokecenter small{font-size: 12px;margin-top:12px}
+
+/* Selected design review ledger */
+#dexcom-visual-review{border:0;background:transparent;scroll-margin-top:96px;margin:0}
+#dexcom-visual-review .dl-main{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(0,1.1fr);gap:48px;padding:32px 0;align-items:start;border-top:1px solid var(--border-strong)}
+#dexcom-visual-review .dl-artifact{padding:24px 16px;background:#efe8df;border-radius:4px}
+#dexcom-visual-review .dv-pokecenter{width:272px;margin:0 auto;box-shadow:0 12px 24px #40382d0c}
+#dexcom-visual-review .dv-joy-scene svg{height:152px}
+#dexcom-visual-review .dl-artifact-note{font:400 11px/1.6 var(--font-sans);color:var(--ink-muted);max-width:272px;margin:16px auto 0}
+#dexcom-visual-review .dl-artifact-note strong{color:var(--ink);font-weight:600}
+#dexcom-visual-review .dl-review-title{font:500 26px/1.2 var(--font-serif);margin:0 0 24px}
+#dexcom-visual-review .dl-item{display:grid;grid-template-columns:24px 1fr;gap:16px;border-top:1px solid var(--border);padding:24px 0}
+#dexcom-visual-review .dl-num{font:500 11px/1.6 var(--font-mono);color:var(--ink-faint);padding-top:3px}
+#dexcom-visual-review .dl-item h4{font:600 21px/1.2 var(--font-serif);margin:0 0 8px}
+#dexcom-visual-review .dl-item p{font:400 14px/1.65 var(--font-sans);max-width:47ch}
+#dexcom-visual-review .dl-anchor{display:block;font:500 10px/1.5 var(--font-mono);color:#996457;margin-top:12px}
+#dexcom-visual-review .dl-decision{display:grid;grid-template-columns:1fr 192px;gap:32px;align-items:center;padding:24px 0;border-top:1px solid var(--accent);border-bottom:1px solid var(--border-strong)}
+#dexcom-visual-review .dl-decision h3{font:500 28px/1.2 var(--font-serif);margin:0 0 12px;max-width:26ch}
+#dexcom-visual-review .dl-decision p{font-size:14px;max-width:64ch}
+#dexcom-visual-review .dl-decision img{width:176px;height:176px;object-fit:contain;mix-blend-mode:multiply}
+#dexcom-visual-review .dl-caption{font:400 11px/1.6 var(--font-sans);color:var(--ink-faint);margin-top:16px;max-width:92ch}
+@media(max-width:760px){#dexcom-visual-review .dl-main{grid-template-columns:1fr;gap:32px}#dexcom-visual-review .dl-decision{grid-template-columns:1fr 112px;gap:16px}#dexcom-visual-review .dl-decision img{width:112px;height:128px}#dexcom-visual-review .dl-decision h3{font-size:25px}}
+@media(max-width:420px){#dexcom-visual-review .dl-decision{grid-template-columns:1fr}#dexcom-visual-review .dl-decision img{justify-self:center}}
+
+    /* Dexcom Hero Calibration Toolbar */
+    #dexcom-calib-panel {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-top: none;
+      padding: 18px 22px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      margin-bottom: 8px;
+    }
+    .calib-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .calib-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .calib-presets {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .calib-preset-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .calib-preset-btn:hover {
+      background: var(--accent-subtle);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .calib-preset-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+    .calib-toggle-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .calib-toggle-btn:hover {
+      background: #ffffff;
+      color: var(--ink);
+    }
+    .calib-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px 24px;
+      margin-bottom: 16px;
+    }
+    .calib-control-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .calib-control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .calib-val-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      background: rgba(0, 0, 0, 0.05);
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+    .calib-slider-input {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--border-strong);
+      outline: none;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .calib-slider-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(194, 65, 12, 0.35);
+      border: 2px solid #ffffff;
+      transition: transform 0.1s ease;
+    }
+    .calib-slider-input::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+    .calib-slider-input::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(194, 65, 12, 0.35);
+      border: 2px solid #ffffff;
+    }
+    .calib-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .calib-css-output {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: #18181b;
+      color: #34d399;
+      padding: 8px 12px;
+      border-radius: 4px;
+      flex: 1;
+      min-width: 280px;
+      white-space: nowrap;
+      overflow-x: auto;
+      border: 1px solid #27272a;
+    }
+    .calib-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .calib-act-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .calib-btn-copy {
+      background: var(--ink);
+      color: #ffffff;
+      border: 1px solid var(--ink);
+    }
+    .calib-btn-copy:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .calib-btn-copy.copied {
+      background: #059669;
+      border-color: #059669;
+    }
+    .calib-btn-reset {
+      background: transparent;
+      color: var(--ink-muted);
+      border: 1px solid var(--border-strong);
+    }
+    .calib-btn-reset:hover {
+      background: #ffffff;
+      color: var(--ink);
+    }
+    @media (max-width: 860px) {
+      .calib-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+      /* Masthead Breadcrumb Switcher */
+    .masthead-breadcrumb-switcher {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(28, 25, 23, 0.04);
+      padding: 3px 4px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      margin-left: 2px;
+    }
+    .masthead-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .masthead-pill:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.6);
+    }
+    .masthead-pill.active {
+      background: #ffffff;
+      color: var(--accent);
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    @media (max-width: 860px) {
+      .masthead-pill:not(.active) {
+        display: none;
+      }
+    }
+  </style><figure id="dexcom-visual-review">
+      <div class="dl-main">
+        <div><div class="dv-label">01 · The software exploration</div><div class="dl-artifact"><div class="dv-phone dv-pokecenter"><div class="dv-speaker"></div><div class="dv-app-brand"><span>✚</span> POKÉCENTER <em>Dexcom × Pokémon</em></div><div class="dv-joy-scene"><svg viewBox="0 0 220 150" role="img" aria-label="Stylized Nurse Joy concept illustration"><path d="M0 115H220V150H0Z" fill="#e9dfd2"/><path d="M17 22H55V90H17Z M166 22H204V90H166Z" fill="#f8f5ef" stroke="#e8c6c4"/><path d="M22 56H50M185 27V85M171 56H199M36 27V85" stroke="#e8c6c4"/><ellipse cx="110" cy="138" rx="62" ry="7" fill="#c9b6aa" opacity=".3"/><path d="M74 119Q58 93 72 59Q81 31 110 35Q142 31 150 62Q161 91 146 119" fill="#db7f94" stroke="#ac5e79" stroke-width="1.5"/><ellipse cx="72" cy="86" rx="15" ry="23" fill="#e799aa"/><ellipse cx="149" cy="86" rx="15" ry="23" fill="#e799aa"/><path d="M77 70Q78 47 110 47Q140 48 143 71L136 94Q126 112 110 111Q91 109 82 94Z" fill="#f6d7bd"/><path d="M78 69Q95 63 106 49Q116 64 144 72L139 49L110 39L82 48Z" fill="#e799aa"/><path d="M77 47L84 25Q109 13 136 25L143 47Q110 40 77 47Z" fill="#fffdf8" stroke="#d7c7bb"/><path d="M106 25H114V32H121V39H114V45H106V39H99V32H106Z" fill="#cb7184"/><ellipse cx="97" cy="79" rx="3" ry="4" fill="#4d514b"/><ellipse cx="124" cy="79" rx="3" ry="4" fill="#4d514b"/><path d="M103 94Q111 99 119 93" fill="none" stroke="#a76261" stroke-width="2" stroke-linecap="round"/><ellipse cx="89" cy="89" rx="6" ry="3" fill="#eaa59b" opacity=".6"/><ellipse cx="132" cy="89" rx="6" ry="3" fill="#eaa59b" opacity=".6"/><path d="M68 142Q69 113 95 107L110 119L125 107Q150 113 152 142Z" fill="#f0adbd"/><path d="M95 108L110 119L125 108L133 142H87Z" fill="#fffdf8"/><path d="M98 105L110 117L102 124L91 111M122 105L110 117L118 124L129 111" fill="#fffdf8" stroke="#d9c6bc" stroke-width=".7"/></svg></div><h4>Welcome back, Trainer</h4><p class="dv-greeting">Nurse Joy is here to help you<br>get ready for the day.</p><div class="dv-team"><div class="dv-team-head"><b>Your team’s recovery</b><span>TIR LINKED</span></div><div class="dv-team-body"><svg viewBox="0 0 55 48" aria-label="Illustrative Pikachu icon" role="img"><path d="M14 22L7 2L18 8L23 20M34 20L40 2L48 5L41 25" fill="#e9c64d" stroke="#b59941"/><path d="M7 2L11 12L16 9ZM40 2L37 12L46 7Z" fill="#574a42"/><ellipse cx="28" cy="31" rx="19" ry="15" fill="#f1d05b"/><circle cx="21" cy="29" r="2" fill="#423d35"/><circle cx="35" cy="29" r="2" fill="#423d35"/><circle cx="15" cy="36" r="3" fill="#d98d68"/><circle cx="41" cy="36" r="3" fill="#d98d68"/><path d="M25 37Q28 40 31 37" fill="none" stroke="#635342"/></svg><div><b>Resting at the center</b><div class="dv-recovery-track"><span></span></div><p>Team healing follows<br>your time-in-range.</p></div></div></div><div class="dv-reminder"><span>◷</span><div><b>Sensor-change reminder</b><p>A little help with the routine</p></div></div><small>Illustrative reconstruction of the early concept</small></div><p class="dl-artifact-note"><strong>The appeal:</strong> familiar characters, a welcoming care space, and companionship through the daily routine.</p></div></div>
+        <div><div class="dv-label">02 · The design review</div><h3 class="dl-review-title">What felt engaging did not necessarily help</h3>
+          <div class="dl-item"><span class="dl-num">01</span><div><h4>Health became a performance</h4><p>Linking a Pokémon’s recovery to time-in-range risked making a child feel responsible for letting their team down.</p><span class="dl-anchor">Screen detail · Team recovery linked to glucose</span></div></div>
+          <div class="dl-item"><span class="dl-num">02</span><div><h4>Another relationship to manage</h4><p>Caring for a virtual team added demands to an already demanding routine. The companion created interactions without a clear benefit to the child’s care.</p><span class="dl-anchor">Design concern · More engagement, more friction</span></div></div>
+          <div class="dl-item"><span class="dl-num">03</span><div><h4>The wrong job for the brand</h4><p>The goal was to help kids live with their device. Gamifying health introduced shame and safety concerns instead of serving that job.</p><span class="dl-anchor">Decision · Remove the software companion</span></div></div>
+        </div>
+      </div>
+      <div class="dl-decision"><div><div class="dv-label">03 · The stronger direction</div><h3>Keep the expression. Remove the extra demand.</h3><p>We focused Pokémon on physical accessories, giving the device a personal identity without tying character wellbeing to glucose readings or adding another digital task.</p></div><img src="assets/dexcom/dexcom_pokeball_cgm_sensor.png" alt="Pokéball-inspired CGM accessory concept, the chosen physical design direction"></div>
+      <figcaption class="dl-caption">Figure 04 · Illustrative reconstruction of the early Nurse Joy concept, paired with the team’s accessory concept. This review explains risks we chose to design out, rather than measured patient outcomes.</figcaption>
+    </figure>
+    </section>
+
+    <!-- Section 6: Systems Takeaways & Project Stewardship -->
+    <section id="credits" style="border-top: 1px solid var(--border-strong); padding-top: 48px; margin-bottom: 56px;">
+      
+
+      <div  style="margin-bottom: 32px;">
+        <span class="section-eyebrow">05 / Systems Blueprint</span>
+        <h2 class="section-heading">Systems Takeaways &amp; Project Stewardship</h2>
+      </div>
+
+      <div class="v1-split-grid">
+        <!-- Left: Editorial List of 3 Distinct Engineering Pillars -->
+        <div class="v1-takeaways-list">
+          <div class="v1-takeaway-item">
+            <div class="v1-takeaway-num">01 /</div>
+            <div class="v1-takeaway-content">
+              <span class="v1-takeaway-tag">Restraint · Regulatory De-Risking</span>
+              <h3 class="v1-takeaway-title">Knowing What Not to Design</h3>
+              <p class="v1-takeaway-body">
+                True human factors engineering requires strategic restraint. Killing digital gamification protected young patients from metabolic guilt and bypassed costly FDA SaMD 510(k) re-clearance.
+              </p>
+            </div>
+          </div>
+
+          <div class="v1-takeaway-item">
+            <div class="v1-takeaway-num">02 /</div>
+            <div class="v1-takeaway-content">
+              <span class="v1-takeaway-tag">Brand Strategy · Shared Culture</span>
+              <h3 class="v1-takeaway-title">Cohesion Over Isolated Products</h3>
+              <p class="v1-takeaway-body">
+                Brand identity is never cosmetic packaging. Connecting medical hardware form factors to a shared cultural narrative turns a clinical chore into everyday playground dignity.
+              </p>
+            </div>
+          </div>
+
+          <div class="v1-takeaway-item">
+            <div class="v1-takeaway-num">03 /</div>
+            <div class="v1-takeaway-content">
+              <span class="v1-takeaway-tag">Business Value · Adherence &amp; Retention</span>
+              <h3 class="v1-takeaway-title">Empathy Protects Long-Term Retention</h3>
+              <p class="v1-takeaway-body">
+                In medical subscriptions, clinical precision means nothing if patients hide the device. Solving social friction is what drives daily wear adherence and keeps families loyal.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Vertical Colophon & Stewardship Rail -->
+        <aside class="v1-colophon-rail">
+          <div class="v1-rail-header">Project Stewardship &amp; Collaborators</div>
+
+          <div class="v1-rail-block">
+            <span class="v1-rail-label">Biomedical Lead &amp; Brand Strategist</span>
+            <div class="v1-rail-name">Simon Rhode</div>
+            <div class="v1-rail-sub">Northwestern EDI · Michigan Tech BME · Regulatory scope de-risking, hardware accessory architecture, and clinical human factors evaluation</div>
+          </div>
+
+          <div class="v1-rail-block">
+            <span class="v1-rail-label">Co-Creator &amp; Design Strategist</span>
+            <div class="v1-rail-name">William Ryan</div>
+            <div class="v1-rail-sub">Northwestern EDI Cohort · Narrative strategy, museum and experiential design framing, and pediatric cultural translation</div>
+          </div>
+
+          <div class="v1-rail-block" style="border-top: 1px solid var(--border); padding-top: 12px;">
+            <span class="v1-rail-label">Faculty Guidance</span>
+            <div class="v1-rail-name">Prof. Ron Clark</div>
+            <div class="v1-rail-sub">Northwestern Segal Design Institute · Course direction, strategic brand critique, and commercial partnership frameworks</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Next Project Banner -->
+    <a href="case_study_gi_needfinding.html" class="next-banner">
+      <div>
+        <div class="next-label">Next Flagship · Project 01</div>
+        <div class="next-title">Northwestern Medicine GI Needfinding</div>
+        <div style="font-size: 13px; color: var(--ink-muted); margin-top: 4px;">Clinical Systems, Health Economics & Triage Translation</div>
+      </div>
+      <div class="next-arrow">→</div>
+    </a>
+
+  </main>
+
+  <!-- Footer -->
+    <!-- ============================================== -->
+  <!-- FOOTER ARCHITECTURAL LEDGER (STANDARDIZED)     -->
+  <!-- ============================================== -->
+  <footer id="contact" class="site-footer">
+    <div class="footer-unified-ledger">
+      <!-- Left: Identity & Location Anchor -->
+      <div class="footer-col-identity">
+        <span class="footer-name">Simon M. Rhode</span>
+        <span class="footer-sep">/</span>
+        <span class="footer-loc">Active in Chicago &amp; Evanston, IL</span>
+      </div>
+
+      <!-- Center: Direct Line & Outlets -->
+      <div class="footer-col-contact">
+        <a href="mailto:simonrhode2027@u.northwestern.edu" class="footer-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>simonrhode2027@u.northwestern.edu</span>
+        </a>
+        <span class="footer-dot">&middot;</span>
+        <a href="tel:6518953832" class="footer-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>(651) 895-3832</span>
+        </a>
+        <span class="footer-dot">&middot;</span>
+        <a href="https://www.linkedin.com/in/simon-rhode" target="_blank" rel="noopener" class="footer-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+
+      <!-- Right: Documents & Navigation -->
+      <div class="footer-col-actions">
+        <a href="assets/Simon_Rhode_Resume.pdf" target="_blank" class="footer-link" id="footer-resume-link">
+          <span>Resume (PDF)</span>
+          <span class="link-icon">&darr;</span>
+        </a>
+        <span class="footer-dot">&middot;</span>
+        <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="back-to-top">
+          <span>Back to Top</span>
+          <span>&uarr;</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.switchHeroSetting = function(mode, btnEl) {
+      const img = document.getElementById('dexcom-hero-final-img');
+      const ref = document.getElementById('dexcom-hero-ref');
+      if (!img) return;
+
+      const nav = document.getElementById('dexcom-hero-nav');
+      if (nav) {
+        nav.querySelectorAll('.slider-quick-btn').forEach(b => b.classList.remove('active'));
+      }
+      if (btnEl) btnEl.classList.add('active');
+
+      img.style.opacity = '0.35';
+      setTimeout(() => {
+        if (mode === 'playground') {
+          img.src = 'assets/dexcom/dexcom_hero_playground.png';
+          if (ref) ref.innerText = 'FIG. 01 : PEDIATRIC TRICEPS CGM (PLAYGROUND LAWN)';
+        } else {
+          img.src = 'assets/dexcom/dexcom_hero_final.png';
+          if (ref) ref.innerText = 'FIG. 01 : PEDIATRIC TRICEPS CGM (STUDIO WHITE)';
+        }
+        img.style.opacity = '1';
+      }, 100);
+    };
+
+    
+    // Dexcom Hero Framing Calibration Controller
+    const calibDefaults = {
+      height: 540,
+      posX: 50,
+      posY: 50,
+      scale: 1.0,
+      offsetX: 0,
+      offsetY: 0
+    };
+
+    const calibPresets = {
+      default: { height: 540, posX: 50, posY: 50, scale: 1.0, offsetX: 0, offsetY: 0 },
+      sensor_focus: { height: 550, posX: 62, posY: 42, scale: 1.25, offsetX: 0, offsetY: 0 },
+      cinematic: { height: 460, posX: 50, posY: 52, scale: 1.05, offsetX: 0, offsetY: 0 },
+      tight_crop: { height: 580, posX: 58, posY: 38, scale: 1.40, offsetX: 0, offsetY: 0 }
+    };
+
+    function updateCalib(isPreset) {
+      const slot = document.getElementById('dexcom-hero-slot');
+      const img = document.getElementById('dexcom-hero-final-img');
+      if (!slot || !img) return;
+
+      const height = document.getElementById('slider-height').value;
+      const posX = document.getElementById('slider-pos-x').value;
+      const posY = document.getElementById('slider-pos-y').value;
+      const scale = parseFloat(document.getElementById('slider-scale').value).toFixed(2);
+      const offsetX = document.getElementById('slider-offset-x').value;
+      const offsetY = document.getElementById('slider-offset-y').value;
+
+      // Update badges
+      document.getElementById('val-height').textContent = height + 'px';
+      document.getElementById('val-pos-x').textContent = posX + '%';
+      document.getElementById('val-pos-y').textContent = posY + '%';
+      document.getElementById('val-scale').textContent = scale + 'x';
+      document.getElementById('val-offset-x').textContent = offsetX + 'px';
+      document.getElementById('val-offset-y').textContent = offsetY + 'px';
+
+      // Apply styles
+      slot.style.height = height + 'px';
+      img.style.objectFit = 'cover';
+      img.style.objectPosition = posX + '% ' + posY + '%';
+      img.style.transformOrigin = posX + '% ' + posY + '%';
+      img.style.transform = 'scale(' + scale + ') translate(' + offsetX + 'px, ' + offsetY + 'px)';
+
+      // Update CSS preview code
+      const cssStr = '#dexcom-hero-slot { height: ' + height + 'px; }\n#dexcom-hero-final-img { object-fit: cover; object-position: ' + posX + '% ' + posY + '%; transform: scale(' + scale + ') translate(' + offsetX + 'px, ' + offsetY + 'px); }';
+      document.getElementById('calib-css-code').textContent = cssStr;
+
+      // Clear active preset buttons if user moved sliders manually
+      if (!isPreset) {
+        document.querySelectorAll('.calib-preset-btn').forEach(b => b.classList.remove('active'));
+      }
+
+      // Save to localStorage
+      try {
+        const state = { height, posX, posY, scale, offsetX, offsetY };
+        localStorage.setItem('dexcom_hero_framing', JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function applyCalibPreset(presetKey, btnEl) {
+      const p = calibPresets[presetKey] || calibDefaults;
+      document.getElementById('slider-height').value = p.height;
+      document.getElementById('slider-pos-x').value = p.posX;
+      document.getElementById('slider-pos-y').value = p.posY;
+      document.getElementById('slider-scale').value = p.scale;
+      document.getElementById('slider-offset-x').value = p.offsetX;
+      document.getElementById('slider-offset-y').value = p.offsetY;
+
+      document.querySelectorAll('.calib-preset-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      updateCalib(true);
+    }
+
+    function resetCalib() {
+      applyCalibPreset('default');
+      const defaultBtn = document.querySelector('.calib-preset-btn');
+      if (defaultBtn) defaultBtn.classList.add('active');
+    }
+
+    function copyCalibCSS() {
+      const codeEl = document.getElementById('calib-css-code');
+      const btn = document.getElementById('btn-copy-css');
+      if (!codeEl) return;
+      navigator.clipboard.writeText(codeEl.textContent).then(() => {
+        btn.textContent = '✓ Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = 'Copy CSS';
+          btn.classList.remove('copied');
+        }, 1800);
+      }).catch(() => {
+        btn.textContent = 'Selected!';
+      });
+    }
+
+    let calibCollapsed = false;
+    function toggleCalibBody() {
+      const body = document.getElementById('calib-body');
+      const btn = document.getElementById('btn-toggle-calib-body');
+      calibCollapsed = !calibCollapsed;
+      if (calibCollapsed) {
+        body.style.display = 'none';
+        btn.textContent = 'Show Controls ▼';
+      } else {
+        body.style.display = 'block';
+        btn.textContent = 'Hide Controls ▲';
+      }
+    }
+
+    // Restore saved calibration on load
+    (function initDexcomCalib() {
+      try {
+        const saved = localStorage.getItem('dexcom_hero_framing');
+        if (saved) {
+          const s = JSON.parse(saved);
+          if (s.height) document.getElementById('slider-height').value = s.height;
+          if (s.posX) document.getElementById('slider-pos-x').value = s.posX;
+          if (s.posY) document.getElementById('slider-pos-y').value = s.posY;
+          if (s.scale) document.getElementById('slider-scale').value = s.scale;
+          if (s.offsetX) document.getElementById('slider-offset-x').value = s.offsetX;
+          if (s.offsetY) document.getElementById('slider-offset-y').value = s.offsetY;
+          updateCalib(false);
+          return;
+        }
+      } catch (e) {}
+      updateCalib(true);
+    })();
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Under Armour: Own Day 1 | Simon M. Rhode</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --canvas: #f2eee9;
+      --card: #f8f5ef;
+      --card-accent: #fcfbf9;
+      --border: #ded6ca;
+      --border-strong: #cfc5b5;
+      --ink: #1c1917;
+      --ink-muted: #57534e;
+      --ink-faint: #78716c;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --accent-subtle: #ffe4e6;
+      --accent-glow: rgba(225, 29, 72, 0.10);
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    body {
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .top-accent-line {
+      height: 3px;
+      background: var(--accent);
+      width: 100%;
+    }
+
+    /* Masthead Navigation */
+    .masthead-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(248, 245, 239, 0.94);
+      border-bottom: 1.5px solid var(--border-strong);
+    }
+    .masthead {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+    .brand-slash {
+      color: var(--accent);
+      font-weight: 400;
+      font-size: 14px;
+    }
+    .masthead-breadcrumb-switcher {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(28, 25, 23, 0.04);
+      padding: 3px 4px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      margin-left: 2px;
+    }
+    .masthead-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .masthead-pill:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.6);
+    }
+    .masthead-pill.active {
+      background: #ffffff;
+      color: var(--accent);
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-item {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 2px;
+      transition: color 0.15s ease;
+    }
+    .nav-item:hover { color: var(--ink); }
+    .resume-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--ink);
+      border: 1px solid var(--ink);
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .resume-pill:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 48px 24px 88px;
+    }
+
+    /* Hero */
+    .hero-section {
+      margin-bottom: 56px;
+    }
+    .hero-eyebrow-line {
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .eyebrow-accent {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .eyebrow-muted {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-faint);
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 46px;
+      line-height: 1.12;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .hero-subhead {
+      font-size: 19px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      max-width: 860px;
+      margin-bottom: 24px;
+    }
+    .meta-shelf {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 36px;
+      padding: 20px 0;
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .meta-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-faint);
+      margin-bottom: 4px;
+    }
+    .meta-val {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .meta-sub {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+    .meta-jump-link {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 3px;
+    }
+    .meta-jump-link:hover { color: var(--accent); }
+
+    /* Key Proof Stat Strip */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      border-radius: 5px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .stat-top {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stat-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .stat-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .stat-desc {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* Section Headings */
+    .story-section {
+      margin-bottom: 68px;
+    }
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+    }
+    .section-lead {
+      font-size: 15.5px;
+      color: var(--ink-muted);
+      max-width: 820px;
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+
+    /* Interactive Switcher Bar */
+    .switcher-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .switcher-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .switch-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      padding: 7px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .switch-btn:hover {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+    .switch-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+    .switcher-hint {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-faint);
+    }
+
+    /* Visual Frames */
+    .visual-frame {
+      background: #18181b;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px 6px 0 0;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 16 / 9;
+      cursor: zoom-in;
+    }
+    .visual-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #18181b;
+      transition: transform 0.25s ease;
+    }
+    .visual-frame:hover img {
+      transform: scale(1.01);
+    }
+    .zoom-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(24, 24, 27, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+    .caption-strip {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-top: none;
+      border-radius: 0 0 6px 6px;
+      padding: 14px 18px;
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+    .caption-strip strong {
+      color: var(--ink);
+    }
+
+    /* Interactive 4-Insight Explorer */
+    .insight-shell {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .insight-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .insight-tab {
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid transparent;
+      border-radius: 5px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .insight-tab:hover {
+      background: #ffffff;
+      border-color: var(--border-strong);
+    }
+    .insight-tab.active {
+      background: #ffffff;
+      border-color: var(--border-strong);
+      border-left-color: var(--accent);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    }
+    .insight-tab-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+      display: block;
+    }
+    .insight-tab-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .insight-detail {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .insight-quote-box {
+      background: var(--card);
+      border-left: 3px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 4px;
+    }
+    .insight-quote {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+    .insight-persona {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .insight-story {
+      font-size: 15px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .evidence-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 12px 14px;
+    }
+    .evidence-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-faint);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .evidence-text {
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    /* Business Case 3-Column Strip */
+    .biz-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .biz-card {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .biz-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .biz-card h4 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .biz-card p {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    /* My Take Callout */
+    .my-take-box {
+      margin-top: 24px;
+      padding: 20px 24px;
+      background: rgba(225, 29, 72, 0.05);
+      border: 1px solid rgba(225, 29, 72, 0.22);
+      border-left: 3px solid var(--accent);
+      border-radius: 5px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    /* Takeaways + Colophon Split */
+    .v1-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 44px;
+      align-items: start;
+      margin-bottom: 56px;
+    }
+    .v1-takeaways-list {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .v1-takeaway-item {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .v1-takeaway-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .v1-takeaway-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .v1-takeaway-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-faint);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .v1-takeaway-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .v1-takeaway-body {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+    .v1-colophon-rail {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .v1-rail-header {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .v1-rail-block { display: flex; flex-direction: column; gap: 4px; }
+    .v1-rail-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .v1-rail-name {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .v1-rail-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* Next Project Banner */
+    .next-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 32px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .next-banner:hover {
+      border-color: #2563eb;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    }
+    .next-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #2563eb;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    .next-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .next-arrow {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      color: #2563eb;
+    }
+
+    /* Canonical Footer */
+    .site-footer {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 44px 24px 60px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink-faint);
+    }
+    .footer-unified-ledger {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-col-identity,
+    .footer-col-contact,
+    .footer-col-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .footer-name { color: var(--ink); font-weight: 700; }
+    .footer-sep { color: var(--accent); font-weight: 700; }
+    .footer-loc { color: var(--ink-muted); font-size: 12px; }
+    .footer-link {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .footer-link:hover { color: var(--accent); }
+    .footer-dot { color: var(--border-strong); user-select: none; }
+    .back-to-top {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Lightbox Modal */
+    .lightbox-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(15, 13, 12, 0.94);
+      backdrop-filter: blur(10px);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox-modal.active { display: flex; }
+    .lightbox-content {
+      max-width: 95vw;
+      max-height: 90vh;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      cursor: default;
+    }
+    .lightbox-close-btn {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 6px 14px;
+      cursor: pointer;
+    }
+    .lightbox-close-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    @media (max-width: 860px) {
+      .hero-title { font-size: 32px; }
+      .stat-strip, .insight-shell, .evidence-grid, .biz-grid, .v1-split-grid {
+        grid-template-columns: 1fr;
+      }
+      .masthead-pill:not(.active) { display: none; }
+      .nav-links { gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-accent-line"></div>
+
+  <header class="masthead-wrapper">
+    <div class="masthead">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <a href="home_preview.html" class="brand-group">
+          <span class="brand-name">Simon M. Rhode</span>
+          <span class="brand-slash">/</span>
+        </a>
+        <nav class="masthead-breadcrumb-switcher" aria-label="Flagship Project Switcher">
+          <a href="case_study_gi_needfinding.html" class="masthead-pill" title="01: Northwestern Medicine GI">01 GI</a>
+          <a href="case_study_under_armour.html" class="masthead-pill active" title="02: Under Armour Day 1 Club">02 Under Armour</a>
+          <a href="case_study_proxica.html" class="masthead-pill" title="03: Proxica">03 Proxica</a>
+          <a href="case_study_dexcom.html" class="masthead-pill" title="04: Dexcom">04 Dexcom</a>
+        </nav>
+      </div>
+      <nav class="nav-links">
+        <a href="home_preview.html" class="nav-item">Work</a>
+        <a href="about_preview.html" class="nav-item">About</a>
+        <a href="contact_preview.html" class="nav-item">Contact</a>
+        <a href="assets/Simon_Rhode_Resume.pdf" class="resume-pill" target="_blank">Resume (PDF) ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero -->
+    <section class="hero-section">
+      <div class="hero-eyebrow-line">
+        <span class="eyebrow-accent">02 / Design &amp; Innovation Strategy</span>
+        <span class="eyebrow-muted">· Brand Repositioning, Product Ecosystem &amp; Business Case</span>
+      </div>
+      <h1 class="hero-title">Under Armour: Own Day 1</h1>
+      <p class="hero-subhead">
+        In 2025, the U.S. sporting goods market grew 3.7% while Under Armour fell 7.9% and lost nearly $500M. Instead of pitching another fabric gimmick or celebrity ad, our team built Day 1 Club: a product and gym-partnership ecosystem designed to win first-time gym-goers before brand loyalty ever forms.
+      </p>
+
+      <div class="meta-shelf">
+        <div>
+          <div class="meta-label">My Role</div>
+          <div class="meta-val">Pseudo Team Lead · Strategy &amp; Synthesis <span class="meta-sub">(6-person team; shared work across research, concepting, and business case)</span></div>
+        </div>
+        <div>
+          <div class="meta-label">Context</div>
+          <div class="meta-val">Northwestern MS EDI · Design Strategy <span class="meta-sub">(Fall 2026)</span></div>
+        </div>
+        <div>
+          <div class="meta-label">Team &amp; Sources</div>
+          <div class="meta-val"><a href="#credits" class="meta-jump-link">6 Collaborators · FY2026 Financials &amp; Primary Interviews &darr;</a></div>
+        </div>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-num">+3.7% vs -7.9%</span>
+            <span class="stat-tag">Market Gap</span>
+          </div>
+          <p class="stat-desc">People did not stop buying athletic gear. The U.S. category grew while UA contracted and posted -$495.6M net income in FY2026.</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-num">56.7%</span>
+            <span class="stat-tag">Wholesale Share</span>
+          </div>
+          <p class="stat-desc">Over half of UA sales happen in someone else's store, sitting on shared racks next to Nike, Adidas, and Lululemon with no clear story.</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-num">81M</span>
+            <span class="stat-tag">U.S. Gym Members</span>
+          </div>
+          <p class="stat-desc">Planet Fitness alone added 1.1M net new members in 2025. Brands fight over pros, while almost nobody shows up for Day 1 beginners.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: The Diagnosis -->
+    <section class="story-section">
+      <span class="section-eyebrow">01 / The Diagnosis</span>
+      <h2 class="section-heading">What Made Under Armour Special Is Now Everywhere</h2>
+      <p class="section-lead">
+        Under Armour started in 1996 with one breakthrough idea: a sweat-wicking football compression shirt (Prototype #0037). Thirty years later, every brand sells breathable tech gear, flagship athletes like Stephen Curry, The Rock, Tom Brady, and Michael Phelps have walked away, and Under Armour is stuck competing on performance specs shoppers cannot tell apart on a rack.
+      </p>
+
+      <div class="switcher-bar">
+        <div class="switcher-pills" role="tablist" aria-label="Diagnosis Visual Switcher">
+          <button type="button" class="switch-btn active" onclick="switchDiagnosis('matrix', this)">2x2 Opportunity Map</button>
+          <button type="button" class="switch-btn" onclick="switchDiagnosis('growth', this)">Market vs. UA (-7.9%)</button>
+          <button type="button" class="switch-btn" onclick="switchDiagnosis('income', this)">Net Income Drop (-$495.6M)</button>
+        </div>
+        <span class="switcher-hint">Click any slide to inspect full screen</span>
+      </div>
+
+      <div class="visual-frame" onclick="openLightbox(document.getElementById('diag-img').src, document.getElementById('diag-img').alt)">
+        <img id="diag-img" src="assets/under_armour/ua_market_matrix.png" alt="2x2 positioning matrix plotting interviewed athletes, everyday movers, Under Armour today, and Nora in the underserved New Starter quadrant" loading="eager">
+        <div class="zoom-badge">⤢ Click to Inspect</div>
+      </div>
+      <div class="caption-strip" id="diag-caption">
+        <strong>Where UA is missing:</strong> Mapping our interview participants across seriousness (Everyday to Serious) and buying driver (Function to Identity) showed UA trapped in serious function while ignoring <strong>Nora (The New Starter)</strong>: everyday people who want to start moving and feel like they belong.
+      </div>
+    </section>
+
+    <!-- Section 02: Research & Interactive 4 Insights -->
+    <section class="story-section">
+      <span class="section-eyebrow">02 / Field Research &amp; Insights</span>
+      <h2 class="section-heading">Why Shoppers Walk Past the Rack</h2>
+      <p class="section-lead">
+        We did not want a strategy built only on earnings calls. We paired financial filings with primary interviews across four groups: pro hockey players in the U.S. and Finland, Northwestern varsity athletes, everyday gym-goers and Kellogg MBAs, and retail insiders (including a Patagonia employee), plus in-store observation and logo card sorts. Click through the four insights we synthesized.
+      </p>
+
+      <div class="insight-shell">
+        <div class="insight-tabs" role="tablist" aria-label="Research Insights">
+          <button type="button" class="insight-tab active" onclick="selectInsight(0, this)">
+            <span class="insight-tab-num">INSIGHT 01 · MESSAGE</span>
+            <div class="insight-tab-title">Right Gear. Wrong Message.</div>
+          </button>
+          <button type="button" class="insight-tab" onclick="selectInsight(1, this)">
+            <span class="insight-tab-num">INSIGHT 02 · PRODUCT LINE</span>
+            <div class="insight-tab-title">Everything's for Someone. None of It Says It's for Her.</div>
+          </button>
+          <button type="button" class="insight-tab" onclick="selectInsight(2, this)">
+            <span class="insight-tab-num">INSIGHT 03 · DESIRABILITY</span>
+            <div class="insight-tab-title">UA Has the Heroes, Not the Hype.</div>
+          </button>
+          <button type="button" class="insight-tab" onclick="selectInsight(3, this)">
+            <span class="insight-tab-num">INSIGHT 04 · RELATIONSHIP</span>
+            <div class="insight-tab-title">Loyalty Is Built, Not Bought.</div>
+          </button>
+        </div>
+
+        <div class="insight-detail" id="insight-panel">
+          <div>
+            <div class="insight-quote-box">
+              <div class="insight-quote" id="ins-quote">"I don't know what I need, and UA isn't telling me."</div>
+              <div class="insight-persona" id="ins-persona">Nora, 35 · First-Time Gym-Goer</div>
+            </div>
+            <p class="insight-story" id="ins-story" style="margin-top: 18px;">
+              People already respect UA's fabric quality, yet Under Armour markets gear through pro uniforms and elite intensity. Even its HeatGear description assumes you wear it "under a uniform." A beginner walking into a store gets zero guidance on what actually fits her first workout.
+            </p>
+          </div>
+          <div class="evidence-grid">
+            <div class="evidence-pill">
+              <div class="evidence-label" id="ins-ev1-label">Field Evidence</div>
+              <div class="evidence-text" id="ins-ev1-text">Ryan (pro hockey player) uses "under armour" as a generic term for any base layer under pads, not the brand itself.</div>
+            </div>
+            <div class="evidence-pill">
+              <div class="evidence-label" id="ins-ev2-label">Executive Confirmation</div>
+              <div class="evidence-text" id="ins-ev2-text">"We just never told anybody why they should buy it." Kevin Plank, UA CEO, Q2 FY26 earnings call (Nov 2025).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: The Product & Ecosystem -->
+    <section class="story-section">
+      <span class="section-eyebrow">03 / The Strategic Concept</span>
+      <h2 class="section-heading">Day 1 Club: Removing the Guesswork of Starting</h2>
+      <p class="section-lead">
+        Every established athlete had a Day 1. For Nora, the real barrier is not laziness; it is four basic questions she types into Google before she ever steps inside a gym: <em>What do I wear? Where do I go? What do I do when I get there? Am I doing this right?</em> Day 1 Club connects Under Armour gear, Planet Fitness access, guided workouts, and earned drops into one welcoming entry point.
+      </p>
+
+      <div class="switcher-bar">
+        <div class="switcher-pills" role="tablist" aria-label="Day 1 Club Ecosystem Switcher">
+          <button type="button" class="switch-btn active" onclick="switchProduct('kit', this)">01 · Starter Kit</button>
+          <button type="button" class="switch-btn" onclick="switchProduct('app', this)">02 · Guided App</button>
+          <button type="button" class="switch-btn" onclick="switchProduct('drops', this)">03 · Earned Drops (UA × Stussy)</button>
+          <button type="button" class="switch-btn" onclick="switchProduct('campus', this)">04 · Campus Club Expansion</button>
+        </div>
+        <span class="switcher-hint">Click any artifact to zoom</span>
+      </div>
+
+      <div class="visual-frame" onclick="openLightbox(document.getElementById('prod-img').src, document.getElementById('prod-img').alt)">
+        <img id="prod-img" src="assets/under_armour/ua_starter_kit.png" alt="Day 1 Club Starter Kit flat lay with Tech Tee, leggings, hoodie, shorts, compression layer, socks, water bottle, and duffle bag" loading="lazy">
+        <div class="zoom-badge">⤢ Click to Inspect</div>
+      </div>
+      <div class="caption-strip" id="prod-caption">
+        <strong>01 · Curated Starter Kit (Existing SKUs, Zero New Tooling):</strong> Bundles proven UA essentials (Tech Tee, leggings, hoodie, shorts, compression layer, socks, bottle, duffle) with a 25% off Planet Fitness membership code so Nora walks in feeling dressed for the room.
+      </div>
+    </section>
+
+    <!-- Section 04: Business Case & Staged Pilot -->
+    <section class="story-section">
+      <span class="section-eyebrow">04 / Business Case &amp; Pilot Architecture</span>
+      <h2 class="section-heading">How Day 1 Club Pays Off Without Betting the Company</h2>
+      <p class="section-lead">
+        A brand story only works if the math holds up for both Under Armour and its gym partner. We structured a 5-year Step, Stretch, Leap rollout, mapped every dollar and handoff in a stakeholder Value Web, and scoped a single-market pilot that tests demand before scaling.
+      </p>
+
+      <div class="switcher-bar">
+        <div class="switcher-pills" role="tablist" aria-label="Business Case Visual Switcher">
+          <button type="button" class="switch-btn active" onclick="switchBiz('roadmap', this)">Step / Stretch / Leap Roadmap</button>
+          <button type="button" class="switch-btn" onclick="switchBiz('valueweb', this)">Stakeholder Value Web</button>
+        </div>
+        <span class="switcher-hint">Click diagram to inspect</span>
+      </div>
+
+      <div class="visual-frame" onclick="openLightbox(document.getElementById('biz-img').src, document.getElementById('biz-img').alt)">
+        <img id="biz-img" src="assets/under_armour/ua_roadmap_ssl.png" alt="Step, Stretch, Leap 5-year strategic roadmap from discounted gym membership and AI workout guide to starter kit bundles and milestone-exclusive drops" loading="lazy">
+        <div class="zoom-badge">⤢ Click to Inspect</div>
+      </div>
+      <div class="caption-strip" id="biz-caption">
+        <strong>Step (0 to 12m) -> Stretch (12 to 36m) -> Leap (3 to 5yr):</strong> Start lean with gym access and beginner workout guidance, layer in the curated Starter Package and milestone gear discounts, then unlock high-margin limited collaborations earned through consistency.
+      </div>
+
+      <div class="biz-grid">
+        <div class="biz-card">
+          <span class="biz-tag">Feasibility</span>
+          <h4>Built on Existing Operations</h4>
+          <p>UA owns the kit using current apparel, checkout, and fulfillment. Planet Fitness owns local gym sign-up and onboarding. Early digital guidance launches with simple offer codes before heavy app integration.</p>
+        </div>
+        <div class="biz-card">
+          <span class="biz-tag">Partner Give &amp; Get</span>
+          <h4>Why Planet Fitness Says Yes</h4>
+          <p>Planet Fitness gains qualified new beginner sign-ups, shared marketing reach, and higher 30-day return visits from members who actually know what to do on the gym floor.</p>
+        </div>
+        <div class="biz-card">
+          <span class="biz-tag">Staged Pilot Gate</span>
+          <h4>Prove Unit Economics First</h4>
+          <p>Launch in one test market. Measure first visits and 30-day return visits, then compare 90-day contribution and 180-day repeat purchases against a control group before funding national rollout.</p>
+        </div>
+      </div>
+
+      <div class="my-take-box">
+        <strong>The Core Strategy Call:</strong> Most teams try to fix a struggling product brand by inventing a flashy new feature. Here, Under Armour's fabrics were never the bottleneck. Their bottleneck was relevance. Repackaging existing SKUs into a beginner ecosystem gave UA an uncontested entry ramp into 81 million gym-goers while keeping R&amp;D risk near zero.
+      </div>
+    </section>
+
+    <!-- Section 05: Takeaways & Colophon -->
+    <section class="v1-split-grid" id="credits">
+      <div class="v1-takeaways-list">
+        <div>
+          <span class="section-eyebrow">05 / Strategic Takeaways</span>
+          <h2 class="section-heading" style="margin-bottom: 18px;">What I Carried Out of This Project</h2>
+        </div>
+
+        <div class="v1-takeaway-item">
+          <div class="v1-takeaway-num">01 /</div>
+          <div>
+            <span class="v1-takeaway-tag">Honest Diagnosis</span>
+            <h3 class="v1-takeaway-title">Solve the Perception Gap Before Designing New SKUs</h3>
+            <p class="v1-takeaway-body">Hearing a pro hockey player use "under armour" as a generic noun while UA's own CEO admitted cutting 25% of products made the diagnosis obvious: more product variety was making the brand harder to buy, not easier.</p>
+          </div>
+        </div>
+
+        <div class="v1-takeaway-item">
+          <div class="v1-takeaway-num">02 /</div>
+          <div>
+            <span class="v1-takeaway-tag">Ecosystem Thinking</span>
+            <h3 class="v1-takeaway-title">Partnerships Beat Going Alone</h3>
+            <p class="v1-takeaway-body">Under Armour did not need to build gyms or compete with Lululemon's boutiques. Pairing UA's performance credibility with Planet Fitness's beginner footprint created value neither brand could capture solo.</p>
+          </div>
+        </div>
+
+        <div class="v1-takeaway-item">
+          <div class="v1-takeaway-num">03 /</div>
+          <div>
+            <span class="v1-takeaway-tag">Decision Discipline</span>
+            <h3 class="v1-takeaway-title">Name the Risks Before an Executive Does</h3>
+            <p class="v1-takeaway-body">Documenting the four biggest open questions (beginner demand, 180-day repeat margin, partner funding terms, and checkout-to-gym handoffs) turned a classroom pitch into an actionable pilot plan.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="v1-colophon-rail">
+        <div class="v1-rail-header">Project Colophon · Day 1 Club</div>
+
+        <div class="v1-rail-block">
+          <span class="v1-rail-label">My Role</span>
+          <span class="v1-rail-name">Simon M. Rhode</span>
+          <span class="v1-rail-sub">Pseudo team lead across a 6-person collaborative sprint. Contributed across research, concepting, and business case, with primary ownership of synthesizing Insights 1 through 4.</span>
+        </div>
+
+        <div class="v1-rail-block">
+          <span class="v1-rail-label">Collaborators (MS EDI)</span>
+          <span class="v1-rail-name">6-Person Strategy Team</span>
+          <span class="v1-rail-sub">Shin Hu, Tate Mazer, Andrea Vargas Cabrera, Michelle Behshid, Simon Rhode, and Lyn Zheng.</span>
+        </div>
+
+        <div class="v1-rail-block">
+          <span class="v1-rail-label">Research &amp; Data Base</span>
+          <span class="v1-rail-name">Primary + Financial Audit</span>
+          <span class="v1-rail-sub">Under Armour FY2026 Annual Report, Q4 FY24 &amp; Q2 FY26 earnings calls, SFIA 2026 Report, HFA 2026 Survey, Planet Fitness FY25 Results, plus primary interviews across 4 athlete and retail cohorts.</span>
+        </div>
+      </aside>
+    </section>
+
+    <a href="case_study_proxica.html" class="next-banner">
+      <div>
+        <div class="next-label">Next Flagship · Project 03</div>
+        <div class="next-title">Proxica: Wearable Compliance Architecture</div>
+        <div style="font-size: 13.5px; color: var(--ink-muted); margin-top: 4px;">FDA-partnered multiphysics R&amp;D, IEC 60601-1 testing, and 3rd Place Overall university-wide</div>
+      </div>
+      <div class="next-arrow">→</div>
+    </a>
+
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="footer-unified-ledger">
+      <div class="footer-col-identity">
+        <span class="footer-name">Simon M. Rhode</span>
+        <span class="footer-sep">/</span>
+        <span class="footer-loc">Active in Chicago &amp; Evanston, IL</span>
+      </div>
+      <div class="footer-col-contact">
+        <a href="mailto:simonrhode2027@u.northwestern.edu" class="footer-link">simonrhode2027@u.northwestern.edu</a>
+        <span class="footer-dot">&middot;</span>
+        <a href="tel:6518953832" class="footer-link">(651) 895-3832</a>
+        <span class="footer-dot">&middot;</span>
+        <a href="https://www.linkedin.com/in/simon-rhode" target="_blank" rel="noopener" class="footer-link">LinkedIn</a>
+      </div>
+      <div class="footer-col-actions">
+        <a href="assets/Simon_Rhode_Resume.pdf" target="_blank" class="footer-link">Resume (PDF) &darr;</a>
+        <span class="footer-dot">&middot;</span>
+        <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="back-to-top">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox-modal" id="lightbox-modal" onclick="closeLightbox()">
+    <button type="button" class="lightbox-close-btn" onclick="closeLightbox()">✕ Close Preview</button>
+    <img class="lightbox-content" id="lightbox-img" src="" alt="" onclick="event.stopPropagation()">
+  </div>
+
+  <script>
+    function openLightbox(src, alt) {
+      const modal = document.getElementById('lightbox-modal');
+      const img = document.getElementById('lightbox-img');
+      img.src = src;
+      img.alt = alt || '';
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    const diagViews = {
+      matrix: {
+        src: 'assets/under_armour/ua_market_matrix.png',
+        alt: '2x2 opportunity matrix showing Under Armour trapped in serious function while Nora sits in the underserved New Starter quadrant',
+        caption: '<strong>Where UA is missing:</strong> Mapping our interview participants across seriousness (Everyday to Serious) and buying driver (Function to Identity) showed UA trapped in serious function while ignoring <strong>Nora (The New Starter)</strong>: everyday people who want to start moving and feel like they belong.'
+      },
+      growth: {
+        src: 'assets/under_armour/ua_market_growth.png',
+        alt: 'U.S. Sporting Goods grew 3.7 percent in 2025 while Under Armour declined 7.9 percent',
+        caption: '<strong>The category is growing, UA is not:</strong> U.S. sporting goods grew +3.7% in 2025 while Under Armour declined -7.9% (SFIA 2026 &amp; UA Annual Reports). The problem is not consumer demand; it is preference and relevance.'
+      },
+      income: {
+        src: 'assets/under_armour/ua_net_income.png',
+        alt: 'Under Armour worldwide net income falling from +386.77M in 2023 to -495.6M in 2026',
+        caption: '<strong>Financial urgency:</strong> Worldwide net income dropped sharply from +$386.77M in FY2023 to -$495.6M in FY2026. UA needed a credible commercial growth engine, not a cosmetic rebrand.'
+      }
+    };
+
+    function switchDiagnosis(key, btn) {
+      const data = diagViews[key];
+      document.getElementById('diag-img').src = data.src;
+      document.getElementById('diag-img').alt = data.alt;
+      document.getElementById('diag-caption').innerHTML = data.caption;
+      btn.parentElement.querySelectorAll('.switch-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    const insights = [
+      {
+        quote: '"I don\'t know what I need, and UA isn\'t telling me."',
+        persona: 'Nora, 35 · First-Time Gym-Goer',
+        story: 'People already respect UA\'s fabric quality, yet Under Armour markets gear through pro uniforms and elite intensity. Even its HeatGear description assumes you wear it "under a uniform." A beginner walking into a store gets zero guidance on what actually fits her first workout.',
+        ev1Label: 'Field Evidence',
+        ev1Text: 'Ryan (pro hockey player) uses "under armour" as a generic term for any base layer under pads, not the brand itself.',
+        ev2Label: 'Executive Confirmation',
+        ev2Text: '"We just never told anybody why they should buy it." Kevin Plank, UA CEO, Q2 FY26 earnings call (Nov 2025).'
+      },
+      {
+        quote: '"Is this for running? Lifting? I just need something for the gym."',
+        persona: 'Nora, 35 · First-Time Gym-Goer',
+        story: 'Everyday movers want simple, comfortable gear that works for everything, while serious athletes want sport-specific tools. Trying to serve both at once bloated UA\'s lineup until nothing on the rack clearly signaled who it was made for.',
+        ev1Label: 'Field Evidence',
+        ev1Text: 'Recreational gym-goers prioritized comfort and simplicity, while Northwestern varsity tennis players felt sport-specific depth was still lacking.',
+        ev2Label: 'SKU Bloat Proof',
+        ev2Text: 'UA CEO Kevin Plank announced cutting 25% of products to "sell much more of much fewer products" (Q4 FY24 earnings call).'
+      },
+      {
+        quote: '"I want to look like I know what I\'m doing, even if I don\'t."',
+        persona: 'Nora, 35 · First-Time Gym-Goer',
+        story: 'Beginners buy gear to feel confident walking through the gym doors. UA relied on famous athletes who lived in ads rather than everyday gym culture, and then lost major ambassadors including Stephen Curry (Nov 2025), Tom Brady, Michael Phelps, and The Rock.',
+        ev1Label: 'Cultural Shift',
+        ev1Text: '"When I was little, everyone either wore UA or Dri-FIT." Patagonia retail employee (30), pointing to how UA lost everyday cultural pull.',
+        ev2Label: 'Aspirational Gap',
+        ev2Text: 'Gym-goers told us they choose Nike and newer gym brands because people they relate to actually wear them in everyday workouts.'
+      },
+      {
+        quote: '"I don\'t want to spend a fortune just to figure out what works for me."',
+        persona: 'Nora, 35 · First-Time Gym-Goer',
+        story: 'Once someone finds gear that works and becomes routine, they rarely switch. Nike captures college athletes early with free gear. Nobody shows up for the massive wave of everyday adults taking their very first step into a gym.',
+        ev1Label: 'Early Loyalty Proof',
+        ev1Text: 'Ryan received free Nike gear through college (ages 19 to 24) and kept buying Nike afterward: "If you find something that works, you\'re not gonna change."',
+        ev2Label: 'Durability Proof',
+        ev2Text: 'Mikko (Finnish hockey player) received UA running shoes through his team and wore them for five years, cementing lasting trust in the brand.'
+      }
+    ];
+
+    function selectInsight(idx, btn) {
+      const item = insights[idx];
+      document.getElementById('ins-quote').textContent = item.quote;
+      document.getElementById('ins-persona').textContent = item.persona;
+      document.getElementById('ins-story').textContent = item.story;
+      document.getElementById('ins-ev1-label').textContent = item.ev1Label;
+      document.getElementById('ins-ev1-text').textContent = item.ev1Text;
+      document.getElementById('ins-ev2-label').textContent = item.ev2Label;
+      document.getElementById('ins-ev2-text').textContent = item.ev2Text;
+      document.querySelectorAll('.insight-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    const productViews = {
+      kit: {
+        src: 'assets/under_armour/ua_starter_kit.png',
+        alt: 'Day 1 Club Starter Kit flat lay with Tech Tee, leggings, hoodie, shorts, compression gear, socks, bottle, and duffle bag',
+        caption: '<strong>01 · Curated Starter Kit (Existing SKUs, Zero New Tooling):</strong> Bundles proven UA essentials (Tech Tee, leggings, hoodie, shorts, compression layer, socks, bottle, duffle) with a 25% off Planet Fitness membership code so Nora walks in feeling dressed for the room.'
+      },
+      app: {
+        src: 'assets/under_armour/ua_app_screens.png',
+        alt: 'Inside Day 1 Club mobile screens inside the Planet Fitness app showing Guided Workouts, Weekly Goals, and First Milestones',
+        caption: '<strong>02 · Guided Onboarding in the Planet Fitness App:</strong> Unlocks one year of beginner workouts ("Full Body Basics", 20 min, warm-up to machine intro), low-pressure weekly goals, and clear first milestones so Nora always knows what to do next.'
+      },
+      drops: {
+        src: 'assets/under_armour/ua_stussy_drop.png',
+        alt: 'Under Armour x Stussy milestone-unlocked limited capsule and locked next drop',
+        caption: '<strong>03 · Earned Drops ("Earned. Not Given."):</strong> Showing up unlocks real rewards: a free Day 1 Club tote at Month 1, and milestone-gated collaborations like Under Armour x Stussy that rebuild cultural heat without alienating everyday beginners.'
+      },
+      campus: {
+        src: 'assets/under_armour/ua_campus_club.png',
+        alt: 'Day 1 Club x Northwestern campus recreation welcome tent activation concept',
+        caption: '<strong>04 · Campus Club Expansion:</strong> The exact same beginner-first entry model scales directly into university orientation and campus rec centers, reaching students the week they form independent fitness habits.'
+      }
+    };
+
+    function switchProduct(key, btn) {
+      const data = productViews[key];
+      document.getElementById('prod-img').src = data.src;
+      document.getElementById('prod-img').alt = data.alt;
+      document.getElementById('prod-caption').innerHTML = data.caption;
+      btn.parentElement.querySelectorAll('.switch-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    const bizViews = {
+      roadmap: {
+        src: 'assets/under_armour/ua_roadmap_ssl.png',
+        alt: 'Step, Stretch, Leap 5-year strategic roadmap for Day 1 Club',
+        caption: '<strong>Step (0 to 12m) -> Stretch (12 to 36m) -> Leap (3 to 5yr):</strong> Start lean with gym access and beginner workout guidance, layer in the curated Starter Package and milestone gear discounts, then unlock high-margin limited collaborations earned through consistency.'
+      },
+      valueweb: {
+        src: 'assets/under_armour/ua_value_web.png',
+        alt: 'Stakeholder Value Web mapping cash flows, gear kits, membership referrals, and royalties across Under Armour, Planet Fitness, Consumers, and Designers',
+        caption: '<strong>Stakeholder Value Web:</strong> Maps every exchange of money, gear, and customer leads across Under Armour, Planet Fitness, the consumer, and collaboration designers so partner incentives stay aligned.'
+      }
+    };
+
+    function switchBiz(key, btn) {
+      const data = bizViews[key];
+      document.getElementById('biz-img').src = data.src;
+      document.getElementById('biz-img').alt = data.alt;
+      document.getElementById('biz-caption').innerHTML = data.caption;
+      btn.parentElement.querySelectorAll('.switch-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>

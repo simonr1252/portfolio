@@ -1,0 +1,2808 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Northwestern Medicine GI Needfinding | Simon M. Rhode</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --canvas: #f2eee9;
+      --card: #f8f5ef;
+      --card-accent: #fcfbf9;
+      --border: #ded6ca;
+      --border-strong: #cfc5b5;
+      --ink: #1c1917;         /* Deep high-contrast espresso */
+      --ink-muted: #57534e;   /* Warm charcoal body text */
+      --ink-faint: #78716c;   /* Subtle metadata */
+      --accent: #c2410c;      /* Terracotta Rust */
+      --accent-hover: #9a3412;
+      --accent-subtle: #fbeee5;
+      --accent-glow: rgba(194, 65, 12, 0.12);
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    body {
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* Top Accent Line */
+    .top-accent-line {
+      height: 3px;
+      background: var(--accent);
+      width: 100%;
+    }
+
+    /* Masthead Navigation */
+    .masthead-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(248, 245, 239, 0.94);
+      border-bottom: 1.5px solid var(--border-strong);
+    }
+    .masthead {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+    .brand-slash {
+      color: var(--accent);
+      font-weight: 400;
+      font-size: 14px;
+    }
+    .brand-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-faint);
+      letter-spacing: 0.02em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-item {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 2px;
+      transition: color 0.15s ease;
+    }
+    .nav-item:hover { color: var(--ink); }
+    .nav-item.active { color: var(--ink); font-weight: 700; }
+    .nav-item.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 1px;
+    }
+    .resume-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--ink);
+      border: 1px solid var(--ink);
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .resume-pill:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Layout Container */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+    }
+
+    /* Section 1: Hero & Header */
+    .hero-section {
+      margin-bottom: 64px;
+    }
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .domain-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-subtle);
+      border: 1px solid rgba(194, 65, 12, 0.25);
+      padding: 4px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .setting-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-faint);
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 44px;
+      line-height: 1.15;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .hero-subhead {
+      font-size: 20px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+      max-width: 880px;
+      margin-bottom: 36px;
+    }
+    .meta-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      padding: 22px 28px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      margin-bottom: 36px;
+    }
+    @media (max-width: 820px) {
+      .meta-bar {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .meta-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-faint);
+    }
+    .meta-val {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .meta-val a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 3px;
+      transition: color 0.15s ease;
+    }
+    .meta-val a:hover {
+      color: var(--accent);
+    }
+
+    /* Monospace Metric Badges Strip */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-bottom: 0;
+    }
+    .metric-card.stat-split {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 24px 26px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+    .metric-card.stat-split .metric-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .metric-card.stat-split .stat-value {
+      font-family: var(--font-sans);
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .metric-card.stat-split .stat-value.accented {
+      color: var(--accent);
+    }
+    .metric-card.stat-split .stat-unit {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .metric-card.stat-split .stat-desc {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.48;
+      font-family: var(--font-sans);
+    }
+
+    /* Visual Artifact Containers & Placeholders */
+    .artifact-wrapper {
+      margin-bottom: 64px;
+    }
+    .artifact-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+    .artifact-title {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .artifact-title::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 1px;
+    }
+    .artifact-ref {
+      display: none !important;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-faint);
+    }
+
+    /* Section & Content Rhythm (Unified Case Study Rhythm) */
+    section {
+      margin-bottom: 64px;
+    }
+    .section-eyebrow {
+      display: inline-block;
+      margin-bottom: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.22;
+      letter-spacing: -0.015em;
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+    .section-lede {
+      font-size: 15px;
+      color: var(--ink-muted);
+      max-width: 100%;
+      line-height: 1.6;
+      margin-top: 0;
+      margin-bottom: 28px;
+    }
+
+    .visual-slot {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 6px 6px 0 0;
+      overflow: hidden;
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      line-height: 0;
+      box-shadow: none;
+    }
+    .visual-slot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 5px 5px 0 0;
+      margin: 0;
+      padding: 0;
+    }
+    .visual-slot.macro {
+      background: #ffffff;
+    }
+    .visual-slot.split {
+      background: #ffffff;
+    }
+    .visual-slot.gallery {
+      min-height: 240px;
+      background: #ebe6de;
+    }
+
+    .slot-icon {
+      width: 44px;
+      height: 44px;
+      color: var(--accent);
+      margin-bottom: 12px;
+      opacity: 0.85;
+    }
+    .slot-label {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .slot-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      max-width: 540px;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+    .slot-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 3px;
+      background: rgba(28, 25, 23, 0.08);
+      color: var(--ink-muted);
+      border: 1px dashed var(--border-strong);
+    }
+
+    /* 3-Line Technical Caption Standard (Seamless Join) */
+    .caption-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: none;
+      padding: 20px 26px;
+      border-radius: 0 0 6px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .caption-row {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      align-items: baseline;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .caption-tag {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+    }
+    .caption-text {
+      color: var(--ink-muted);
+    }
+
+    /* Editorial Takeaway Caption (High-Hierarchy) */
+    .caption-editorial {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: none;
+      padding: 18px 22px;
+      border-radius: 0 0 6px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .caption-editorial-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .caption-editorial-headline {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .caption-editorial-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+      margin-top: 2px;
+    }
+
+    /* Style C: Callout Quote */
+    .caption-hybrid {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-left: 3px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 0 0 6px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .caption-hybrid-title {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .caption-hybrid-body {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* Style D: Clean A+C Hybrid (Only 2 types of text: Bold Title + Clear Subtext, with accent edge) */
+    .caption-hybrid-ac {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-left: 3px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 0 0 6px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .caption-hybrid-ac .cap-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .caption-hybrid-ac .cap-body {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* Style E: Clean 2-Tier Standard (No left accent line, just clean bold title + subtext) */
+    .caption-clean-2tier {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: none;
+      padding: 16px 22px;
+      border-radius: 0 0 6px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .caption-clean-2tier .cap-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .caption-clean-2tier .cap-body {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+
+
+    /* Section 3: Split Layout (Harmonized Heights & Flush Baseline) */
+    .split-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: stretch;
+      margin-bottom: 64px;
+    }
+    .split-visual-col {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .split-visual-col .artifact-header {
+      margin-bottom: 10px;
+    }
+    .split-visual-col .visual-slot {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      height: auto;
+      border-radius: 6px 6px 0 0;
+      border: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      display: block;
+      line-height: 0;
+      background: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+    .split-visual-col .visual-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      margin: 0;
+      padding: 0;
+    }
+    .split-visual-col .caption-box {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 0 0 6px 6px;
+      padding: 16px 20px;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: none;
+      margin-top: 0;
+    }
+    .split-text-col {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .split-text-col .section-eyebrow {
+      margin-bottom: 10px;
+    }
+    .split-text-col .section-heading {
+      font-size: 26px;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+    .split-text-col .section-lede {
+      font-size: 13.5px;
+      line-height: 1.55;
+      margin-bottom: 14px;
+      color: var(--ink-muted);
+    }
+    .bullet-card-group {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex-grow: 1;
+      justify-content: space-between;
+      margin-top: 0;
+    }
+    .bullet-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      padding: 11px 14px;
+      border-radius: 4px;
+      transition: border-left-color 0.15s ease, background 0.15s ease;
+    }
+    .bullet-card:hover {
+      background: #ffffff;
+    }
+    .bullet-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .bullet-card-body {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    /* Section 4: Multi-Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 20px;
+      margin-bottom: 56px;
+    }
+    .gallery-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .gallery-item .visual-slot {
+      border-radius: 6px 6px 0 0;
+    }
+    .gallery-item .caption-box {
+      border-radius: 0 0 6px 6px;
+      padding: 12px 14px;
+    }
+
+    /* Section 4 Option A: 2-Up Prominent Showcase */
+    .ehr-callout-strip {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 18px 24px;
+      margin-bottom: 24px;
+    }
+    .ehr-callout-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+    .ehr-callout-body {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .two-up-showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-bottom: 0;
+      align-items: stretch;
+    }
+    @media (max-width: 820px) {
+      .two-up-showcase-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .showcase-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .showcase-card .artifact-header {
+      height: 24px;
+      min-height: 24px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      white-space: nowrap;
+    }
+    .showcase-card .visual-slot {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      height: auto;
+      min-height: 0;
+      max-height: none;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 6px 6px 0 0;
+      padding: 0;
+      margin: 0;
+      line-height: 0;
+      overflow: hidden;
+      display: block;
+    }
+    .showcase-card .visual-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      margin: 0;
+      padding: 0;
+    }
+    .showcase-card .caption-hybrid-ac {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 8px;
+      border-radius: 0 0 6px 6px;
+      padding: 18px 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-left: 3px solid var(--accent);
+      margin-top: 0;
+    }
+
+    /* Section 5: Native Health Economics Simulation Board (FIG. 04) */
+    .sim-board {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px 6px 0 0;
+      padding: 24px;
+      margin-bottom: 0;
+    }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 768px) {
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .sim-card {
+      background: var(--card-warm, #faf7f2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .sim-card.alternative {
+      background: #ffffff;
+      border: 1px solid var(--accent);
+      border-top: 3px solid var(--accent);
+    }
+    .sim-card.status-quo {
+      border-top: 3px solid var(--ink-faint);
+    }
+    .sim-card-header {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .sim-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .sim-card.alternative .sim-eyebrow {
+      color: var(--accent);
+    }
+    .sim-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .sim-hero-metric {
+      background: rgba(0, 0, 0, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .sim-card.alternative .sim-hero-metric {
+      background: rgba(194, 65, 12, 0.05);
+      border-color: rgba(194, 65, 12, 0.2);
+    }
+    .sim-num {
+      font-family: var(--font-mono);
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .sim-card.alternative .sim-num {
+      color: var(--accent);
+    }
+    .sim-metric-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .sim-metric-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .sim-card.alternative .sim-metric-title {
+      color: var(--accent);
+    }
+    .sim-metric-sub {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .sim-card.alternative .sim-metric-sub {
+      color: var(--accent);
+    }
+    .sim-funnel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sim-funnel-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 13px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .sim-funnel-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .sim-funnel-key {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .sim-funnel-val {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .sim-card.alternative .sim-funnel-val.highlight {
+      color: var(--accent);
+    }
+    .sim-strip {
+      background: var(--card-warm, #faf7f2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .sim-strip-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sim-strip-item.accent {
+      color: var(--accent);
+    }
+    .sim-strip-item.muted {
+      color: var(--ink-muted);
+    }
+
+    /* Section 5 Option A: Telemetry Delta Shelf */
+    .delta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 0;
+    }
+    @media (max-width: 820px) {
+      .delta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .delta-card {
+      background: #faf8f5;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .delta-card.highlight {
+      border-left: 3px solid var(--accent);
+      background: #fff8f5;
+    }
+    .delta-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-faint);
+    }
+    .delta-val {
+      font-family: var(--font-sans);
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .delta-card.highlight .delta-val {
+      color: var(--accent);
+    }
+    .delta-arrow {
+      color: var(--ink-faint);
+      font-weight: 400;
+      font-size: 20px;
+    }
+    .delta-unit {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .delta-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+    .delta-takeaway {
+      margin-top: 20px;
+      padding: 16px 20px;
+      background: rgba(194, 65, 12, 0.04);
+      border: 1px solid rgba(194, 65, 12, 0.2);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+
+
+    /* Section 6: Retrospective Blueprint */
+    .blueprint-section {
+      margin-bottom: 64px;
+      border-top: 1px solid var(--border-strong);
+      padding-top: 48px;
+    }
+    .blueprint-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .blueprint-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 24px 20px;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .blueprint-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .blueprint-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .blueprint-body {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* Project Credits & Colophon Shelf */
+    .credits-section {
+      margin-bottom: 56px;
+      border-top: 1px solid var(--border-strong);
+      padding-top: 48px;
+    }
+    .credits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .credit-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 20px;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s ease;
+    }
+    .credit-card:hover {
+      border-color: var(--accent);
+    }
+    .credit-role {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .credit-name {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .credit-name a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--border-strong);
+      text-underline-offset: 3px;
+      transition: color 0.15s, text-decoration-color 0.15s;
+    }
+    .credit-name a:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+    .credit-affil {
+      font-size: 12px;
+      color: var(--ink-faint);
+      line-height: 1.4;
+    }
+    .credit-desc {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+      margin-top: 4px;
+    }
+
+    .meta-jump-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.15s;
+    }
+    .meta-jump-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Next Project Banner */
+    .next-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 32px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .next-banner:hover {
+      border-color: #e11d48;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    }
+    .next-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #e11d48;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    .next-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .next-arrow {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      color: #e11d48;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 24px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-faint);
+      background: var(--card);
+    }
+
+    /* ======================================================== */
+    /* SECTION 06: EDITORIAL SPLIT (LOCKED LAYOUT)              */
+    /* ======================================================== */
+    .v1-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 48px;
+      align-items: start;
+      margin-bottom: 56px;
+    }
+    .v1-takeaways-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .v1-takeaway-item {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .v1-takeaway-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .v1-takeaway-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .v1-takeaway-content {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .v1-takeaway-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+    .v1-takeaway-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .v1-takeaway-body {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+    .v1-colophon-rail {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .v1-rail-header {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .v1-rail-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .v1-rail-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-faint);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .v1-rail-name {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .v1-rail-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    /* Ari / GI View Comparison Dock & Switcher */
+    
+    
+    
+    
+    .gi-toggle-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* View Mode Toggles & MacBook Legibility Scale */
+    . { display: block; }
+    . { display: flex; }
+    .baseline-block { display: none !important; }
+    .baseline-flex { display: none !important; }
+
+    body.view-decluttered .baseline-block,
+    body.view-decluttered .baseline-flex {
+      display: none !important;
+    }
+    body.view-decluttered . {
+      display: block !important;
+    }
+    body.view-decluttered . {
+      display: flex !important;
+    }
+    body.view-decluttered .artifact-ref {
+      display: none !important;
+      display: none !important;
+    }
+
+    /* High-DPI / MacBook Screen Legibility Upgrades (Decluttered Mode) */
+    body.view-decluttered .hero-title {
+      font-size: 46px;
+      line-height: 1.15;
+    }
+    body.view-decluttered .hero-subhead {
+      font-size: 20px !important;
+      line-height: 1.6 !important;
+      color: var(--ink-muted);
+    }
+    body.view-decluttered .section-heading {
+      font-size: 28px !important;
+      line-height: 1.25 !important;
+    }
+    body.view-decluttered .section-eyebrow {
+      font-size: 12px !important;
+      letter-spacing: 0.08em !important;
+    }
+    body.view-decluttered p {
+      font-size: 15.5px !important;
+      line-height: 1.65 !important;
+    }
+    body.view-decluttered .caption-box {
+      font-size: 13.5px !important;
+      line-height: 1.55 !important;
+    }
+    body.view-decluttered .caption-text {
+      font-size: 13.5px !important;
+      line-height: 1.55 !important;
+    }
+    body.view-decluttered .bullet-card-title {
+      font-size: 15.5px !important;
+      margin-bottom: 6px;
+    }
+    body.view-decluttered .bullet-card-body {
+      font-size: 14.5px !important;
+      line-height: 1.6 !important;
+    }
+    body.view-decluttered .intervention-card h4 {
+      font-size: 17px !important;
+      margin-bottom: 8px;
+    }
+    body.view-decluttered .intervention-card p {
+      font-size: 14.5px !important;
+      line-height: 1.6 !important;
+    }
+    body.view-decluttered .v1-takeaway-title {
+      font-size: 18px !important;
+    }
+    body.view-decluttered .v1-takeaway-body {
+      font-size: 14.5px !important;
+      line-height: 1.6 !important;
+    }
+    body.view-decluttered .v1-takeaway-tag {
+      font-size: 12px !important;
+    }
+    body.view-decluttered .v1-rail-label {
+      font-size: 12px !important;
+    }
+    body.view-decluttered .v1-rail-name {
+      font-size: 16px !important;
+    }
+    body.view-decluttered .v1-rail-sub {
+      font-size: 13.5px !important;
+      line-height: 1.5 !important;
+    }
+
+    @media (max-width: 860px) {
+      .hero-title { font-size: 32px; }
+      .metrics-strip { grid-template-columns: 1fr; }
+      .split-layout { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .blueprint-grid { grid-template-columns: 1fr; }
+      .credits-grid { grid-template-columns: 1fr; }
+      .intervention-text-block { grid-template-columns: 1fr; }
+      .v1-split-grid { grid-template-columns: 1fr; gap: 32px; }
+      
+    }
+  
+
+    /* ======================================================== */
+    /* STANDARDIZED CANONICAL FOOTER (HOMEPAGE LEDGER)          */
+    /* ======================================================== */
+    .site-footer {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 48px 24px 64px 24px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink-faint);
+      width: 100%;
+      box-sizing: border-box;
+      position: relative;
+      z-index: 2;
+    }
+    .footer-unified-ledger {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-col-identity {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-name {
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12.5px;
+      letter-spacing: -0.01em;
+    }
+    .footer-sep {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .footer-loc {
+      color: var(--ink-muted);
+      font-size: 12px;
+    }
+    .footer-col-contact,
+    .footer-col-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .footer-link {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.15s ease;
+    }
+    .footer-link:hover {
+      color: var(--accent);
+    }
+    .footer-link .link-icon {
+      color: var(--accent);
+      font-size: 12px;
+    }
+    .footer-dot {
+      color: var(--border-strong);
+      font-size: 12px;
+      user-select: none;
+    }
+    .back-to-top {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: opacity 0.15s ease;
+    }
+    .back-to-top:hover {
+      opacity: 0.75;
+    }
+    @media (max-width: 860px) {
+      .footer-unified-ledger {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+    }
+  
+
+        /* Masthead Breadcrumb Switcher */
+    .masthead-breadcrumb-switcher {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(28, 25, 23, 0.04);
+      padding: 3px 4px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      margin-left: 2px;
+    }
+    .masthead-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .masthead-pill:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.6);
+    }
+    .masthead-pill.active {
+      background: #ffffff;
+      color: var(--accent);
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    @media (max-width: 860px) {
+      .masthead-pill:not(.active) {
+        display: none;
+      }
+    }
+  
+        /* === SECTION 02: SCANNABLE MICRO-BADGE MATRIX === */
+    /* Common Executive TL;DR Banner */
+    .tldr-banner {
+      background: rgba(194, 65, 12, 0.06);
+      border-left: 3.5px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+    .tldr-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+    .tldr-body {
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .tldr-body strong {
+      color: var(--ink);
+    }
+
+    /* Scannable Micro-Badge Matrix */
+    .micro-matrix-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(28, 25, 23, 0.04);
+    }
+    .micro-table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .micro-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+    .micro-table th {
+      background: rgba(248, 245, 239, 0.85);
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      border-bottom: 1.5px solid var(--border-strong);
+      text-align: left;
+    }
+    .micro-table th.status-quo-th {
+      background: rgba(194, 65, 12, 0.08);
+      border-left: 2px solid var(--accent);
+      border-right: 2px solid var(--accent);
+      border-top: 3px solid var(--accent);
+    }
+    .micro-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      font-size: 13.5px;
+    }
+    .micro-table td.status-quo-td {
+      background: rgba(194, 65, 12, 0.02);
+      border-left: 2px solid var(--accent);
+      border-right: 2px solid var(--accent);
+    }
+    .micro-table tr:last-child td { border-bottom: none; }
+    .cell-chunk {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .chunk-badge {
+      display: inline-block;
+      width: fit-content;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    .pill-yes { background: #dcfce7 !important; color: #15803d !important; }
+    .pill-no { background: #fee2e2 !important; color: #b91c1c !important; }
+    .pill-partial { background: #ffedd5 !important; color: #c2410c !important; }
+    .pill-quo { background: var(--accent) !important; color: #ffffff !important; }
+    .chunk-lead {
+      font-weight: 600;
+      color: var(--ink);
+      font-size: 13.5px;
+    }
+
+    /* Clinical Stakes Narrative Bridge */
+    .clinical-stakes-bridge {
+      background: #ffffff;
+      border: 1.5px solid var(--border-strong);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 3px 12px rgba(28, 25, 23, 0.03);
+    }
+    .stakes-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .stakes-label-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .stakes-badge {
+      background: var(--accent);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .stakes-subhead {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .stakes-stat-split {
+      display: flex;
+      align-items: baseline;
+      gap: 20px;
+    }
+    .stakes-stat-item {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .stakes-stat-num {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .stakes-stat-num.accented {
+      color: var(--accent);
+    }
+    .stakes-stat-desc {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .stakes-narrative-text {
+      font-size: 14.5px;
+      color: var(--ink);
+      line-height: 1.55;
+      margin: 0;
+    }
+    .stakes-narrative-text strong {
+      color: var(--ink);
+    }
+
+  
+    /* === SECTION 03: COMPARISON TUNER & HIGH-IMPACT CAPACITY FUNNEL === */
+    
+
+    /* Proposed High-Impact Capacity Funnel Card */
+    .funnel-hero-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 28px;
+      box-shadow: 0 4px 16px rgba(28, 25, 23, 0.04);
+      margin-bottom: 24px;
+    }
+    .funnel-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .funnel-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .funnel-scope {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-faint);
+    }
+
+    /* Cascade Grid: Left Funnel Stages, Right Brick Wall Callout */
+    .funnel-grid-layout {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .funnel-grid-layout { grid-template-columns: 1fr; }
+    }
+
+    .funnel-steps-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .funnel-step {
+      background: #faf8f5;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      transition: border-color 0.15s ease;
+    }
+    .funnel-step.step-wall {
+      background: rgba(194, 65, 12, 0.04);
+      border: 1.5px solid var(--accent);
+    }
+    .funnel-step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .funnel-step-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .funnel-step-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #e7e5e4;
+      color: var(--ink);
+    }
+    .funnel-step-badge.surge-badge {
+      background: #fed7aa;
+      color: #9a3412;
+    }
+    .funnel-step-badge.wall-badge {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .funnel-step-num {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.1;
+      margin-bottom: 2px;
+    }
+    .funnel-step-num.accented {
+      color: var(--accent);
+    }
+    .funnel-step-desc {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    /* Capacity Wall Graphic Container (Right Column) */
+    .capacity-wall-box {
+      background: #faf8f5;
+      border: 1.5px solid var(--accent);
+      border-radius: 8px;
+      padding: 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    .wall-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+    .wall-giant-num {
+      font-family: var(--font-serif);
+      font-size: 64px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .wall-label {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .wall-stat-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+      margin-bottom: 14px;
+    }
+    .wall-stat-pill {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+    }
+    .wall-stat-pill strong {
+      color: var(--accent);
+    }
+    .wall-caption {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+      text-align: left;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      width: 100%;
+    }
+
+    /* 3 Mapped Root-Cause Cards */
+    .root-causes-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 860px) {
+      .root-causes-row { grid-template-columns: 1fr; }
+    }
+    .root-cause-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 16px rgba(28, 25, 23, 0.04);
+      border-top: 3.5px solid var(--border-strong);
+    }
+    .root-cause-card { border-top: 3.5px solid var(--border-strong); }
+    .root-cause-card:hover { border-top-color: var(--accent); }
+
+    .rc-mapping-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+    .rc-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .rc-body {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .rc-body strong {
+      color: var(--ink);
+    }
+
+  
+    
+
+  
+    /* === SECTION 05: NATIVE SIMULATION COMPONENT === */
+
+    /* Native Scenario Simulation Grid */
+    .sim-card-wrapper {
+      background: #ffffff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 28px;
+      box-shadow: 0 4px 16px rgba(28, 25, 23, 0.04);
+      margin-bottom: 24px;
+    }
+    .sim-meta-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .sim-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .sim-scope-desc {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-faint);
+    }
+
+    .sim-scenarios-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 860px) {
+      .sim-scenarios-grid { grid-template-columns: 1fr; }
+    }
+
+    .sim-scenario-box {
+      background: #faf8f5;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .sim-scenario-box.highlight-scenario {
+      background: #ffffff;
+      border: 2px solid var(--accent);
+      border-top-width: 4px;
+      box-shadow: 0 6px 20px rgba(194, 65, 12, 0.08);
+    }
+    .sim-scenario-box.quo-scenario {
+      border-top: 4px solid #a8a29e;
+    }
+
+    .sim-scenario-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+    .quo-scenario .sim-scenario-tag { color: var(--ink-muted); }
+    .highlight-scenario .sim-scenario-tag { color: var(--accent); }
+
+    .sim-scenario-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+    .sim-scenario-subtitle {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+      margin-bottom: 18px;
+    }
+
+    /* Giant Stat Highlight Container */
+    .sim-stat-banner {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .highlight-scenario .sim-stat-banner {
+      background: rgba(194, 65, 12, 0.04);
+      border-color: #fed7aa;
+    }
+    .sim-giant-num {
+      font-family: var(--font-serif);
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .quo-scenario .sim-giant-num { color: #57534e; }
+    .highlight-scenario .sim-giant-num { color: var(--accent); }
+
+    .sim-stat-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .sim-stat-meta-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+    }
+    .sim-stat-meta-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+    .highlight-scenario .sim-stat-meta-sub strong {
+      color: var(--accent);
+    }
+
+    /* Scenario Bullet Lists */
+    .sim-bullets-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .sim-bullet-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+      font-size: 13.5px;
+    }
+    .sim-bullet-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .sim-bullet-lead {
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sim-bullet-sub {
+      font-size: 12.5px;
+      color: var(--ink-faint);
+      padding-left: 16px;
+    }
+
+    /* Scenario Bottom Badges */
+    .sim-outcome-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: center;
+    }
+    .pill-waste {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+    }
+    .pill-multiplier {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+
+    /* Summary Bar below both cards */
+    .sim-summary-strip {
+      background: #faf8f5;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink);
+    }
+    .sim-summary-strip strong {
+      color: var(--accent);
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Top Accent Line -->
+  <div class="top-accent-line"></div>
+
+  <!-- Masthead Navigation -->
+  <header class="masthead-wrapper">
+    <div class="masthead">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <a href="home_preview.html" class="brand-group">
+          <span class="brand-name">Simon M. Rhode</span>
+          <span class="brand-slash">/</span>
+        </a>
+        <nav class="masthead-breadcrumb-switcher" aria-label="Flagship Project Switcher">
+          <a href="case_study_gi_needfinding.html" class="masthead-pill active" title="01: Northwestern Medicine GI">01 GI</a>
+          <a href="case_study_under_armour.html" class="masthead-pill" title="02: Under Armour Day 1 Club">02 Under Armour</a>
+          <a href="case_study_proxica.html" class="masthead-pill" title="03: Proxica">03 Proxica</a>
+          <a href="case_study_dexcom.html" class="masthead-pill" title="04: Dexcom">04 Dexcom</a>
+        </nav>
+      </div>
+      <nav class="nav-links">
+        <a href="home_preview.html" class="nav-item">Work</a>
+        <a href="about_preview.html" class="nav-item">About</a>
+        <a href="contact_preview.html" class="nav-item">Contact</a>
+        <a href="assets/Simon_Rhode_Resume.pdf" class="resume-pill" target="_blank">Resume (PDF) ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  
+
+  <main class="container">
+
+    <!-- Section 1: Hero & Audited Metrics Bar -->
+    <section class="hero-section">
+
+      
+
+      
+
+      <div >
+        <div style="margin-bottom: 14px;">
+          <span style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase;">01 / Clinical Health Economics</span>
+          <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint); margin-left: 8px;">· Northwestern Memorial Hospital</span>
+        </div>
+        <h1 class="hero-title">Northwestern Medicine GI Screening Triage</h1>
+        <p class="hero-subhead">
+          Resolving an acute hospital screening bottleneck by modeling staff-led clinical workflows, aligning physician incentives, and surging pre-cancer detection yield by 380%.
+        </p>
+
+        <!-- Open Hairline Metadata Shelf (Zero Box Cages) -->
+        <div style="display: flex; flex-wrap: wrap; gap: 40px; padding: 20px 0; border-top: 1px solid var(--border-strong); border-bottom: 1px solid var(--border); margin-top: 24px; margin-bottom: 36px;">
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); margin-bottom: 4px;">My Role</div>
+            <div style="font-size: 15px; font-weight: 600; color: var(--ink);">Clinical Investigator · Health Economics Modeling</div>
+          </div>
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); margin-bottom: 4px;">Clinical Sites</div>
+            <div style="font-size: 15px; font-weight: 600; color: var(--ink);">Lavin GI Lab · Galter Clinic · High-Risk Suite</div>
+          </div>
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); margin-bottom: 4px;">Timeline</div>
+            <div style="font-size: 15px; font-weight: 600; color: var(--ink);"><a href="#credits" class="meta-jump-link">10-Week Clinical Intensive ↓</a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audited Metric Badges Strip -->
+      <div class="metrics-strip">
+        <div class="metric-card stat-split">
+          <div class="metric-header">
+            <span class="stat-value">33</span>
+            <span class="stat-unit">Shifts Shadowed</span>
+          </div>
+          <div class="stat-desc">Direct field observation of procedural suites, prep bays, and recovery across 3 hospital sites.</div>
+        </div>
+        <div class="metric-card stat-split">
+          <div class="metric-header">
+            <span class="stat-value">16</span>
+            <span class="stat-unit">Field Interviews</span>
+          </div>
+          <div class="stat-desc">Primary interviews with GI division chiefs, clinic directors, procedural nurses, and commercial device executives.</div>
+        </div>
+        <div class="metric-card stat-split">
+          <div class="metric-header">
+            <span class="stat-value accented">4.8x</span>
+            <span class="stat-unit">Detection Surge</span>
+          </div>
+          <div class="stat-desc">Modeled staff-administered triage protocol that surged Barrett's pre-cancer yield from 20 to 96 cases with zero added physician hours.</div>
+        </div>
+      </div>
+    </section>
+
+        <!-- Section 2: The Macro Visual Anchor (3 Recruiter-Scannable Formats) -->
+    <section class="artifact-wrapper" id="section-02-landscape">
+
+      <div style="margin-bottom: 20px;">
+        <span class="section-eyebrow">01 / The Screening Landscape</span>
+        <h2 class="section-heading" style="margin-top: 4px; margin-bottom: 8px;">The Alternative Screening Technology Landscape</h2>
+        <p style="font-size: 15.5px; color: var(--ink-muted); max-width: 820px; line-height: 1.6;">
+          Benchmarking diagnostic capability against operational scalability across point-of-care screening modalities for Northwestern Medicine.
+        </p>
+      </div>
+
+      <!-- Clinical Stakes Narrative Bridge (Tightened Scannable) -->
+        <div class="clinical-stakes-bridge">
+          <div class="stakes-top-row">
+            <div class="stakes-label-group">
+              <span class="stakes-badge">The Clinical Stakes</span>
+            </div>
+            <div class="stakes-stat-split">
+              <div class="stakes-stat-item">
+                <span class="stakes-stat-num accented">+80%</span>
+                <span class="stakes-stat-desc">Early-Stage Cure Rate</span>
+              </div>
+              <span style="color: var(--border-strong); font-weight: 300;">|</span>
+              <div class="stakes-stat-item">
+                <span class="stakes-stat-num">&lt;&nbsp;20%</span>
+                <span class="stakes-stat-desc">Screened in Time</span>
+              </div>
+            </div>
+          </div>
+          <p class="stakes-narrative-text">
+            Early detection of precursor Barrett's esophagus yields a +80% cure rate before progression to invasive adenocarcinoma. Yet hospitals miss the majority of at-risk patients because screening still demands a scarce, sedated surgical bottleneck: standard upper endoscopy (EGD).
+          </p>
+        </div>
+        <!-- 2-Second Recruiter TL;DR Callout -->
+        <div class="tldr-banner">
+          <div class="tldr-tag">The 2-Second Executive Takeaway:</div>
+          <div class="tldr-body">
+            Standard Endoscopy is the <strong>only tool with both 4K visual inspection and tissue biopsy</strong>. Because hospitals force all screening volume through it, <strong>90% of sedated surgical scopes find zero disease</strong> while 94% of at-risk patients remain unmonitored.
+          </div>
+        </div>
+
+        <div class="micro-matrix-card">
+          <div class="micro-table-wrapper">
+            <table class="micro-table">
+              <thead>
+                <tr>
+                  <th style="width: 22%;">Screening Metric</th>
+                  <th class="status-quo-th" style="width: 26%;">
+                    <span class="chunk-badge pill-quo">Hospital Status Quo</span><br>
+                    Standard Endoscopy (EGD)
+                  </th>
+                  <th style="width: 26%;">
+                    <span class="chunk-badge pill-partial">Cellular Triage</span><br>
+                    Cytosponge (EsoGuard)
+                  </th>
+                  <th style="width: 26%;">
+                    <span class="chunk-badge pill-partial">Optical Triage</span><br>
+                    NaviCam Tethered Capsule
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="dim-label">1. Visual Imaging</div>
+                    Mucosal Landmarks
+                  </td>
+                  <td class="status-quo-td">
+                    <div class="cell-chunk">
+                      <span class="chunk-badge pill-yes">Full 4K Video</span>
+                      <span class="chunk-lead">Direct Z-line optical inspection</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="cell-chunk">
+                      <span class="chunk-badge pill-no">None (Blind)</span>
+                      <span class="chunk-lead">Zero visual landmarks</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="cell-chunk">
+                      <span class="chunk-badge pill-yes">Live Stream</span>
+                      <span class="chunk-lead">Real-time esophageal video</span>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="dim-label">2. Tissue Pathology</div>
+                    Dysplasia Staging
+                  </td>
+                  <td class="status-quo-td">
+                    <div class="cell-chunk">
+                      <span class="chunk-badge pill-yes">Forceps Biopsy</span>
+                      <span class="chunk-lead">Definitive histological staging</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="cell-chunk">
+                      <span class="chunk-badge pill-yes">1M+ Cells</span>
+                      <span class="chunk-lead">TFF3 laboratory biomarkers</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="cell-chunk">
+                      <span class="chunk-badge pill-no">Zero Tissue</span>
+                      <span class="chunk-lead">Cannot sample cells</span>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="dim-label">3. Therapeutic Action</div>
+                    Immediate Intervention
+                  </td>
+                  <td class="status-quo-td">
+                    <div class="cell-chunk">
+                      <span class="chunk-badge pill-yes">Immediate Treatment</span>
+                      <span class="chunk-lead">Ablate or resect in same visit</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="cell-chunk">
+                      <span class="chunk-badge pill-no">Diagnostic Only</span>
+                      <span class="chunk-lead">Secondary surgical referral</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="cell-chunk">
+                      <span class="chunk-badge pill-no">Diagnostic Only</span>
+                      <span class="chunk-lead">Secondary surgical referral</span>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="dim-label">4. Operational Scale</div>
+                    Staff &amp; Facility Cost
+                  </td>
+                  <td class="status-quo-td">
+                    <div class="cell-chunk">
+                      <span class="chunk-badge pill-no">Caps at 6% Demand</span>
+                      <span class="chunk-lead">OR suite + anesthesia team</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="cell-chunk">
+                      <span class="chunk-badge pill-yes">7-Min Nurse Visit</span>
+                      <span class="chunk-lead">Standard exam room (No sedation)</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="cell-chunk">
+                      <span class="chunk-badge pill-partial">Exam Room Sieve</span>
+                      <span class="chunk-lead">Unsedated, but retrieval anxiety</span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+    </section>
+
+    <!-- Section 3: The Systemic Bottleneck (Comparison Tuner) -->
+    <section class="artifact-wrapper" id="section-03-capacity">
+      <div style="margin-bottom: 20px;">
+        <span class="section-eyebrow">02 / The Root Cause</span>
+        <h2 class="section-heading" style="margin-top: 4px; margin-bottom: 8px;">Why Healthcare Innovation Stalls at the Suite Door</h2>
+        <p style="font-size: 15.5px; color: var(--ink-muted); max-width: 820px; line-height: 1.6; margin-bottom: 0;">
+          Forensic epidemiological modeling proving why clinical guidelines collided with an insurmountable 6% procedural ceiling.
+        </p>
+      </div>
+
+      <!-- Full-Width Funnel Card -->
+      <div class="funnel-hero-card">
+        <div class="funnel-meta-bar">
+          <div class="funnel-tag">FIG. 02 / Epidemiological Capacity Model</div>
+          <div class="funnel-scope">US Adult Population vs. Hospital Endoscopy Throughput</div>
+        </div>
+
+        <div class="funnel-grid-layout">
+          <!-- Left: The 3 Funnel Stages -->
+          <div class="funnel-steps-col">
+            <!-- Stage 1 -->
+            <div class="funnel-step">
+              <div class="funnel-step-header">
+                <span class="funnel-step-title">1. Total US Reflux Baseline</span>
+                <span class="funnel-step-badge">Baseline Pool</span>
+              </div>
+              <div class="funnel-step-num">120,000,000</div>
+              <div class="funnel-step-desc">Adult US population presenting with chronic GERD symptoms.</div>
+            </div>
+
+            <!-- Stage 2 -->
+            <div class="funnel-step">
+              <div class="funnel-step-header">
+                <span class="funnel-step-title">2. Guideline Screening Target</span>
+                <span class="funnel-step-badge surge-badge">25% of Reflux Cohort</span>
+              </div>
+              <div class="funnel-step-num">30,000,000</div>
+              <div class="funnel-step-desc">High-risk cohort indicated for endoscopy under expanded clinical guidelines (3+ risk factors).</div>
+            </div>
+
+            <!-- Stage 3 -->
+            <div class="funnel-step step-wall">
+              <div class="funnel-step-header">
+                <span class="funnel-step-title" style="color: var(--accent);">3. Annual Procedural Suite Capacity</span>
+                <span class="funnel-step-badge wall-badge">The Capacity Wall</span>
+              </div>
+              <div class="funnel-step-num accented">1,800,000 / Year</div>
+              <div class="funnel-step-desc">Total procedural volume possible across all US hospital endoscopy suites.</div>
+            </div>
+          </div>
+
+          <!-- Right: The Brick Wall Metric Anchor -->
+          <div class="capacity-wall-box">
+            <div class="wall-kicker">The Procedural Ceiling</div>
+            <div class="wall-giant-num">6.0%</div>
+            <div class="wall-label">Maximum Guideline Demand Covered</div>
+
+            <div class="wall-stat-pills">
+              <div class="wall-stat-pill">
+                <span>Deficit Ratio:</span>
+                <strong>16.7x National Shortfall</strong>
+              </div>
+              <div class="wall-stat-pill">
+                <span>Unscreened Patients:</span>
+                <strong>28.2M Left Behind (94%)</strong>
+              </div>
+            </div>
+
+            <div class="wall-caption">
+              Even if 100% of hospital endoscopy suites dedicated their entire procedural schedule exclusively to screening, they can satisfy only 6% of guideline demand.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Mapped Root Causes in Row (Front-Loaded F-Pattern) -->
+      <div class="root-causes-row">
+        <!-- Card 1 -->
+        <div class="root-cause-card">
+          <h3 class="rc-title" style="margin-top: 0; margin-bottom: 8px;">1. Guideline Demand Shock</h3>
+          <div class="rc-body">
+            Clinical societies expanded screening criteria to catch cancer early, but flooded hospital waitlists with millions of at-risk reflux patients overnight.
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="root-cause-card">
+          <h3 class="rc-title" style="margin-top: 0; margin-bottom: 8px;">2. Sedation &amp; Suite Friction</h3>
+          <div class="rc-body">
+            Standard EGD burns scarce surgical suites and anesthesia teams on screening, even though 90% of procedures find healthy tissue.
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="root-cause-card">
+          <h3 class="rc-title" style="margin-top: 0; margin-bottom: 8px;">3. The Cannibalization Dilemma</h3>
+          <div class="rc-body">
+            Gastroenterologists feared non-invasive triage tools would cannibalize their fee-for-service procedural schedules, creating institutional resistance.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Clinical Ethnography & Adoption Barriers -->
+    <section class="artifact-wrapper" id="section-04-ethnography">
+      <div style="margin-bottom: 24px;">
+        <span class="section-eyebrow">03 / Field Ethnography</span>
+        <h2 class="section-heading" style="margin-top: 4px; margin-bottom: 8px;">Shadowing 33 Shifts on the Hospital Floor</h2>
+        <p style="font-size: 15.5px; color: var(--ink-muted); max-width: 820px; line-height: 1.6; margin-bottom: 0;">
+          Observing procedural prep, endoscopy suites, and recovery bays to uncover frontline workflow barriers.
+        </p>
+      </div>
+
+      <div class="two-up-showcase-grid">
+        <!-- Card 1: Provider Truth & Commercial Translation Gap -->
+        <div class="showcase-card">
+          <div class="artifact-header">
+            <div class="artifact-title">The Commercial Translation Divide</div>
+          </div>
+          <div class="visual-slot">
+            <img src="assets/gi/simon_clinician_interview.jpg" alt="Simon Rhode observing live endoscopic mucosal video with Northwestern Medicine GI clinical team" style="transform-origin: center center !important; transform: translate(9.1%, 6.3%) scale(1.20) !important; width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important;">
+          </div>
+          <div class="caption-hybrid-ac">
+            <div class="cap-title">Collaborative team inquiry across 33 shifts and 16 stakeholder interviews.</div>
+            <div class="cap-body">Shadowing live procedures revealed why breakthrough devices stall: commercial founders pitched diagnostic sensitivity to executives, while clinic chiefs were constrained by room turnover, sedation staffing, and fee-for-service schedule margins.</div>
+          </div>
+        </div>
+
+        <!-- Card 2: Patient Truth & Unsedated Swallowing Paradox -->
+        <div class="showcase-card">
+          <div class="artifact-header">
+            <div class="artifact-title">The Unsedated Swallowing Paradox</div>
+          </div>
+          <div class="visual-slot">
+            <img src="assets/gi/fig03b_product_showcase.svg" alt="FIG. 03B : The Two Modalities of Outpatient Triage - NaviCam vs Cytosponge">
+          </div>
+          <div class="caption-hybrid-ac">
+            <div class="cap-title">Trading surgical suite sedation for conscious patient anxiety.</div>
+            <div class="cap-body">While unsedated point-of-care tools (Cytosponge, NaviCam) eliminate surgical suite overhead on paper, they shift the physical burden onto conscious patients. Gag-reflex panic and tether retrieval anxiety cause high patient drop-off in multi-year surveillance.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: The Quantitative Core Invention (The Triage Model) -->
+    <section class="intervention-section">
+      
+
+      <div  style="margin-bottom: 24px;">
+        <span class="section-eyebrow">04 / Health Economics Model</span>
+        <h2 class="section-heading" style="margin-top: 4px; margin-bottom: 8px;">The Single-Doctor Health Economics Model</h2>
+        <p style="font-size: 15.5px; color: var(--ink-muted); max-width: 820px; line-height: 1.6; margin-bottom: 0;">
+          Bridging the commercial divide: an economic simulation proving staff triage multiplies procedural revenue rather than cannibalizing physician schedules.
+        </p>
+      </div>
+
+      
+      <div class="artifact-header ">
+        <div class="artifact-title">The Status Quo vs. The Triage Advantage</div>
+      </div>
+
+      <!-- Native Responsive Simulation Component -->
+        <div class="sim-card-wrapper">
+          <div class="sim-meta-header">
+            <div class="sim-tag">FIG. 04 / Single-Doctor Practice Simulation</div>
+            <div class="sim-scope-desc">Annual Model: 1,200 Procedures &bull; 200 Dedicated Barrett's Slots</div>
+          </div>
+
+          <div class="sim-scenarios-grid">
+            <!-- Scenario A: Status Quo -->
+            <div class="sim-scenario-box quo-scenario">
+              <div>
+                <div class="sim-scenario-tag">Scenario A &bull; The Status Quo</div>
+                <h3 class="sim-scenario-title">Direct Unfiltered Endoscopy</h3>
+                <div class="sim-scenario-subtitle">Invasive procedural suite used blindly for primary screening.</div>
+
+                <div class="sim-stat-banner">
+                  <div class="sim-giant-num">20</div>
+                  <div class="sim-stat-meta">
+                    <div class="sim-stat-meta-title">Barrett's Cases Found</div>
+                    <div class="sim-stat-meta-sub">From 200 procedural suite slots (10% detection yield)</div>
+                  </div>
+                </div>
+
+                <div class="sim-bullets-list">
+                  <div class="sim-bullet-item">
+                    <div class="sim-bullet-lead"><span style="color: #78716c;">&bull;</span> 200 Available Procedure Slots</div>
+                    <div class="sim-bullet-sub">Hard annual procedural cap for attending gastroenterologist.</div>
+                  </div>
+                  <div class="sim-bullet-item">
+                    <div class="sim-bullet-lead"><span style="color: #78716c;">&bull;</span> 200 Patients Screened</div>
+                    <div class="sim-bullet-sub">100% of screening forced into costly hospital surgical suites.</div>
+                  </div>
+                  <div class="sim-bullet-item">
+                    <div class="sim-bullet-lead"><span style="color: #b91c1c;">&bull;</span> 180 Scopes Wasted (90% Negative)</div>
+                    <div class="sim-bullet-sub">150 physician hours spent operating on non-pathological tissue.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sim-outcome-pill pill-waste">
+                High Procedural Waste &bull; 90% Yield No Pathology
+              </div>
+            </div>
+
+            <!-- Scenario B: The Triage Advantage -->
+            <div class="sim-scenario-box highlight-scenario">
+              <div>
+                <div class="sim-scenario-tag">Scenario B &bull; The Alternative</div>
+                <h3 class="sim-scenario-title">The Triage Advantage</h3>
+                <div class="sim-scenario-subtitle">Upstream nurse-led screening enriches procedural suite yield.</div>
+
+                <div class="sim-stat-banner">
+                  <div class="sim-giant-num">96</div>
+                  <div class="sim-stat-meta">
+                    <div class="sim-stat-meta-title">Barrett's Cases Found</div>
+                    <div class="sim-stat-meta-sub"><strong>4.8x Detection Surge &bull; +380% Yield</strong></div>
+                  </div>
+                </div>
+
+                <div class="sim-bullets-list">
+                  <div class="sim-bullet-item">
+                    <div class="sim-bullet-lead"><span style="color: #15803d;">&bull;</span> 200 Procedure Slots Preserved (Zero Loss)</div>
+                    <div class="sim-bullet-sub">Attending endoscopy revenue protected with zero cannibalization.</div>
+                  </div>
+                  <div class="sim-bullet-item">
+                    <div class="sim-bullet-lead"><span style="color: #15803d;">&bull;</span> 1,136 Patients Screened Upstream by Staff</div>
+                    <div class="sim-bullet-sub">200 enriched positives sent to EGD; 936 in routine monitoring.</div>
+                  </div>
+                  <div class="sim-bullet-item">
+                    <div class="sim-bullet-lead"><span style="color: #15803d;">&bull;</span> 0 Added Physician Hours</div>
+                    <div class="sim-bullet-sub">100% staff-administered in outpatient exam rooms before EGD.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sim-outcome-pill pill-multiplier">
+                Zero Cannibalization &bull; Pipeline Multiplier
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-summary-strip">
+            <span><strong>+380% Detection Yield</strong></span>
+            <span>&bull;</span>
+            <span><strong>Zero Physician Cannibalization</strong></span>
+            <span>&bull;</span>
+            <span><strong>1,136 Patients Reached</strong></span>
+          </div>
+        </div>
+
+      <!-- Telemetry Delta Shelf (70/30 Rule) -->
+      <div class="delta-grid">
+        <div class="delta-card">
+          <div class="delta-label">ANNUAL PATIENT VOLUME</div>
+          <div class="delta-val">200 <span class="delta-arrow">→</span> 1,136</div>
+          <div class="delta-sub">+468% total patients screened via staff triage</div>
+        </div>
+        <div class="delta-card highlight">
+          <div class="delta-label">BIOPSY &amp; TREATMENT YIELD</div>
+          <div class="delta-val">20 <span class="delta-arrow">→</span> 96</div>
+          <div class="delta-sub">+380% actionable pre-cancer cases (4.8x)</div>
+        </div>
+        <div class="delta-card">
+          <div class="delta-label">ADDED PHYSICIAN HOURS</div>
+          <div class="delta-val">0 <span class="delta-unit">HOURS</span></div>
+          <div class="delta-sub">100% staff-administered in exam rooms</div>
+        </div>
+      </div>
+
+      <div class="delta-takeaway">
+        <strong>Institutional Conviction:</strong> Defended before Dr. Srinadh Komanduri, Dr. John Pandolfino, and GI operations leadership on May 28, this model resolved physician revenue concerns by demonstrating that alternative screening acts as a procedural pipeline multiplier. Following the defense, Northwestern Medicine clinical operations began adoption of the simulated framework to evaluate dedicated preventative screening pathways.
+      </div>
+    </section>
+
+    <!-- Section 6: Retrospective Blueprint & Project Stewardship (Option 1 Locked) -->
+    <section class="blueprint-section" id="credits" style="border-top: 1px solid var(--border-strong); padding-top: 48px; margin-bottom: 56px;">
+      
+
+      <div  style="margin-bottom: 32px;">
+        <span class="section-eyebrow">05 / Systems Blueprint</span>
+        <h2 class="section-heading">Systems Takeaways &amp; Project Stewardship</h2>
+      </div>
+
+      <div class="v1-split-grid">
+        <!-- Left: Editorial List of 3 Distinct Engineering Pillars -->
+        <div class="v1-takeaways-list">
+          <div class="v1-takeaway-item">
+            <div class="v1-takeaway-num">01 /</div>
+            <div class="v1-takeaway-content">
+              <span class="v1-takeaway-tag">Capacity Architecture · Upstream Leverage</span>
+              <h3 class="v1-takeaway-title">Upstream Triage Over Local Optimization</h3>
+              <p class="v1-takeaway-body">
+                Clinicians cannot outwork a mathematical capacity deficit. With 90% of invasive EGDs wasted on benign tissue, real leverage comes from moving screening upstream into nurse-led triage, reserving procedural suites for biopsy and intervention.
+              </p>
+            </div>
+          </div>
+
+          <div class="v1-takeaway-item">
+            <div class="v1-takeaway-num">02 /</div>
+            <div class="v1-takeaway-content">
+              <span class="v1-takeaway-tag">Health Economics · Incentive Alignment</span>
+              <h3 class="v1-takeaway-title">The Economic Incentive Engine</h3>
+              <p class="v1-takeaway-body">
+                Altruism alone does not scale clinical innovation. Novel screeners only achieve hospital adoption when mathematically proven to feed high-margin procedural pipelines rather than cannibalize specialist fee-for-service revenue.
+              </p>
+            </div>
+          </div>
+
+          <div class="v1-takeaway-item">
+            <div class="v1-takeaway-num">03 /</div>
+            <div class="v1-takeaway-content">
+              <span class="v1-takeaway-tag">Clinical Ergonomics · Human Factors</span>
+              <h3 class="v1-takeaway-title">The Procedural Ceiling in the Trenches</h3>
+              <p class="v1-takeaway-body">
+                Technology fails if it ignores cognitive overload. In high-density suites where teams operate at their physical documentation limit (scope bowing, nurse-physician snare lag, charting fatigue), new tools must eliminate procedural steps rather than add checkboxes.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Vertical Colophon & Stewardship Rail -->
+        <aside class="v1-colophon-rail">
+          <div class="v1-rail-header">Project Stewardship &amp; Setting</div>
+
+          <div class="v1-rail-block">
+            <span class="v1-rail-label">Clinical Mentorship</span>
+            <div class="v1-rail-name">Dr. Srinadh Komanduri &amp; Dr. John Pandolfino</div>
+            <div class="v1-rail-sub">Northwestern Medicine · Division of Gastroenterology &amp; Hepatology</div>
+          </div>
+
+          <div class="v1-rail-block">
+            <span class="v1-rail-label">Faculty Direction</span>
+            <div class="v1-rail-name">Amy O'Keefe &amp; Shamil Hargovan</div>
+            <div class="v1-rail-sub">Segal Design Institute &amp; Farley Center · Healthcare Innovation Strategy</div>
+          </div>
+
+          <div class="v1-rail-block">
+            <span class="v1-rail-label">Academic Context</span>
+            <div class="v1-rail-name">DSGN/BME 495: Clinical Needfinding</div>
+            <div class="v1-rail-sub">Northwestern University · M.S. EDI &amp; BME Graduate Cohort</div>
+          </div>
+
+          <div class="v1-rail-block" style="border-top: 1px solid var(--border); padding-top: 12px;">
+            <span class="v1-rail-label">Field Observation Scope</span>
+            <div class="v1-rail-sub" style="font-family: var(--font-mono); font-size: 12px; color: var(--ink);">
+              33 direct shifts · Lavin &amp; Galter Endoscopy Pavilions · 16 stakeholder interviews
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Next Project Teaser -->
+    <a href="case_study_under_armour.html" class="next-banner">
+      <div>
+        <div class="next-label">Next Flagship · Project 02</div>
+        <div class="next-title">Under Armour: Own Day 1</div>
+        <div style="font-size: 13px; color: var(--ink-muted); margin-top: 4px;">Design &amp; Innovation Strategy, Brand Repositioning &amp; Product Ecosystem</div>
+      </div>
+      <div class="next-arrow">→</div>
+    </a>
+
+  </main>
+
+  <!-- ============================================== -->
+  <!-- FOOTER ARCHITECTURAL LEDGER (STANDARDIZED)     -->
+  <!-- ============================================== -->
+  <footer id="contact" class="site-footer">
+    <div class="footer-unified-ledger">
+      <!-- Left: Identity & Location Anchor -->
+      <div class="footer-col-identity">
+        <span class="footer-name">Simon M. Rhode</span>
+        <span class="footer-sep">/</span>
+        <span class="footer-loc">Active in Chicago &amp; Evanston, IL</span>
+      </div>
+
+      <!-- Center: Direct Line & Outlets -->
+      <div class="footer-col-contact">
+        <a href="mailto:simonrhode2027@u.northwestern.edu" class="footer-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>simonrhode2027@u.northwestern.edu</span>
+        </a>
+        <span class="footer-dot">&middot;</span>
+        <a href="tel:6518953832" class="footer-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>(651) 895-3832</span>
+        </a>
+        <span class="footer-dot">&middot;</span>
+        <a href="https://www.linkedin.com/in/simon-rhode" target="_blank" rel="noopener" class="footer-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+
+      <!-- Right: Documents & Navigation -->
+      <div class="footer-col-actions">
+        <a href="assets/Simon_Rhode_Resume.pdf" target="_blank" class="footer-link" id="footer-resume-link">
+          <span>Resume (PDF)</span>
+          <span class="link-icon">&darr;</span>
+        </a>
+        <span class="footer-dot">&middot;</span>
+        <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="back-to-top">
+          <span>Back to Top</span>
+          <span>&uarr;</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    </script>
+
+  
+
+
+  
+
+  
+
+  
+
+
+  
+
+
+  
+
+</body>
+</html>
